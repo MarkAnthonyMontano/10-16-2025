@@ -15,10 +15,14 @@ import {
 import { useNavigate } from "react-router-dom";
 
 // ✅ Icons
+import SchoolIcon from '@mui/icons-material/School';
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import PersonIcon from "@mui/icons-material/Person";
 import DescriptionIcon from "@mui/icons-material/Description";
 import PsychologyIcon from "@mui/icons-material/Psychology";
+import HowToRegIcon from '@mui/icons-material/HowToReg';
+import UploadFileIcon from '@mui/icons-material/UploadFile';
+
 import SearchIcon from "@mui/icons-material/Search";
 
 const PhysicalNeuroExam = () => {
@@ -42,15 +46,16 @@ const PhysicalNeuroExam = () => {
     });
 
     const navigate = useNavigate();
-    const [activeStep, setActiveStep] = useState(3);
+    const [activeStep, setActiveStep] = useState(5);
 
     const tabs1 = [
         { label: "Medical Applicant List", to: "/medical_applicant_list", icon: <ListAltIcon /> },
+        { label: "Applicant Form", to: "/medical_dashboard1", icon: <HowToRegIcon /> },
+        { label: "Submitted Documents", to: "/medical_requirements", icon: <UploadFileIcon /> }, // updated icon
         { label: "Medical History", to: "/medical_requirements_form", icon: <PersonIcon /> },
         { label: "Dental Assessment", to: "/dental_assessment", icon: <DescriptionIcon /> },
-        { label: "Physical & Neurological Exam", to: "/physical_neuro_exam", icon: <PsychologyIcon /> },
+        { label: "Physical and Neurological Examination", to: "/physical_neuro_exam", icon: <SchoolIcon /> },
     ];
-
     // 🧠 Auto-fetch record
     useEffect(() => {
         if (studentNumber.trim().length >= 9) {
@@ -234,7 +239,7 @@ const PhysicalNeuroExam = () => {
                         margin="dense"
                     />
                     <Typography fontWeight={600} mb={0.5}>
-                      RECOMMENDATIONS:
+                        RECOMMENDATIONS:
                     </Typography>
                     <TextField
                         label="Recommendations"

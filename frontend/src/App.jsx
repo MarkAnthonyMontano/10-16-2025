@@ -110,6 +110,14 @@ import MedicalRequirementsForm from './registrar/MedicalRequirementsForm';
 import DentalAssessment from './registrar/DentalAssessment';
 import TranscriptOfRecords from './registrar/TranscriptOfRecords';
 import PhysicalNeuroExam from './registrar/PhysicalNeuroExam';
+import MedicalDashboard1 from './registrar/MedicalDashboard1';
+import MedicalDashboard2 from './registrar/MedicalDashboard2';
+import MedicalDashboard3 from './registrar/MedicalDashboard3';
+import MedicalDashboard4 from './registrar/MedicalDashboard4';
+import MedicalDashboard5 from './registrar/MedicalDashboard5';
+import MedicalRequirements from './registrar/MedicalRequirements';
+
+
 
 // APPLICANT FOLDER
 import Dashboard1 from './applicant/Dashboard1';
@@ -321,6 +329,14 @@ function App() {
               <Route path="/registrar_dashboard3" element={<ProtectedRoute><RegistrarDashboard3 /></ProtectedRoute>} />
               <Route path="/registrar_dashboard4" element={<ProtectedRoute><RegistrarDashboard4 /></ProtectedRoute>} />
               <Route path="/registrar_dashboard5" element={<ProtectedRoute><RegistrarDashboard5 /></ProtectedRoute>} />
+
+              <Route path="/medical_dashboard1" element={<ProtectedRoute><MedicalDashboard1 /></ProtectedRoute>} />
+              <Route path="/medical_dashboard2" element={<ProtectedRoute><MedicalDashboard2 /></ProtectedRoute>} />
+              <Route path="/medical_dashboard3" element={<ProtectedRoute><MedicalDashboard3 /></ProtectedRoute>} />
+              <Route path="/medical_dashboard4" element={<ProtectedRoute><MedicalDashboard4 /></ProtectedRoute>} />
+              <Route path="/medical_dashboard5" element={<ProtectedRoute><MedicalDashboard5 /></ProtectedRoute>} />
+              <Route path="/medical_requirements" element={<ProtectedRoute><MedicalRequirements /></ProtectedRoute>} />
+
 
               <Route path="/medical_requirements_form" element={<ProtectedRoute><MedicalRequirementsForm /></ProtectedRoute>} />
               <Route path="/dental_assessment" element={<ProtectedRoute><DentalAssessment /></ProtectedRoute>} />

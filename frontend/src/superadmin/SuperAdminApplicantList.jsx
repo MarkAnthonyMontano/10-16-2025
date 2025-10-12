@@ -46,14 +46,24 @@ import FactCheckIcon from '@mui/icons-material/FactCheck';  // For Qualifying Ex
 const socket = io("http://localhost:5000");
 
 const ApplicantList = () => {
-    const documentOptions = [
-        { label: 'PSA Birth Certificate', key: 'BirthCertificate' },
-        { label: 'Form 138 (4th Quarter / No failing Grades)', key: 'Form138' },
-        { label: 'Certificate of Good Moral Character', key: 'GoodMoralCharacter' },
-        { label: 'Certificate Belonging to Graduating Class', key: 'CertificateOfGraduatingClass' },
-        { label: 'Copy of Vaccine Card (1st and 2nd Dose)', key: 'VaccineCard' }
-    ];
+    const [documentOptions, setDocumentOptions] = useState([]);
 
+    useEffect(() => {
+        const fetchRequirements = async () => {
+            try {
+                const res = await axios.get("http://localhost:5000/requirements");
+                // Transform to match your previous structure
+                const formatted = res.data.map(r => ({
+                    label: r.description,
+                    key: r.short_label || r.description.replace(/\s+/g, "")
+                }));
+                setDocumentOptions(formatted);
+            } catch (err) {
+                console.error("Error fetching requirements:", err);
+            }
+        };
+        fetchRequirements();
+    }, []);
 
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
@@ -1634,8 +1644,12 @@ const ApplicantList = () => {
                     </TableBody>
 
 
-
-                    <Dialog open={openDialog} onClose={handleCloseDialog}>
+                    <Dialog
+                        open={openDialog}
+                        onClose={handleCloseDialog}
+                        fullWidth
+                        maxWidth="sm"
+                    >
                         <DialogTitle
                             sx={{
                                 fontWeight: "bold",
@@ -1657,41 +1671,68 @@ const ApplicantList = () => {
                                 : "Mark Missing Documents"}
                         </DialogTitle>
 
-                        <DialogContent>
-                            {documentOptions.map((doc) => {
-                                const selectedArray = Array.isArray(activePerson?.missing_documents)
-                                    ? activePerson.missing_documents
-                                    : [];
+                        <DialogContent
+                            sx={{
+                                maxHeight: 400,
+                                overflowY: "auto",
+                                p: 2,
+                            }}
+                        >
+                            {documentOptions.length === 0 ? (
+                                <Typography sx={{ textAlign: "center", color: "gray", mt: 2 }}>
+                                    No requirements found in database.
+                                </Typography>
+                            ) : (
+                                <Box
+                                    sx={{
+                                        display: "grid",
+                                        gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                                        gap: 1.5,
+                                        alignItems: "center",
+                                    }}
+                                >
+                                    {documentOptions.map((doc) => {
+                                        const selectedArray = Array.isArray(activePerson?.missing_documents)
+                                            ? activePerson.missing_documents
+                                            : [];
 
-                                // 👉 Completed lang kung walang missing docs + naka-submit
-                                const isCompleted =
-                                    selectedArray.length === 0 &&
-                                    activePerson?.submitted_documents === 1 &&
-                                    activePerson?.registrar_status === 1;
+                                        const isCompleted =
+                                            selectedArray.length === 0 &&
+                                            activePerson?.submitted_documents === 1 &&
+                                            activePerson?.registrar_status === 1;
 
-                                return (
-                                    <FormControlLabel
-                                        key={doc.key}
-                                        control={
-                                            <Checkbox
-                                                checked={isCompleted ? true : selectedArray.includes(doc.key)}
-                                                disabled={isCompleted} // disable only kapag completed talaga
-                                                onChange={(e) => {
-                                                    if (isCompleted) return; // block changes if completed
-                                                    const updated = e.target.checked
-                                                        ? [...selectedArray, doc.key]
-                                                        : selectedArray.filter((x) => x !== doc.key);
+                                        return (
+                                            <FormControlLabel
+                                                key={doc.key}
+                                                control={
+                                                    <Checkbox
+                                                        checked={isCompleted ? true : selectedArray.includes(doc.key)}
+                                                        disabled={isCompleted}
+                                                        onChange={(e) => {
+                                                            if (isCompleted) return;
+                                                            const updated = e.target.checked
+                                                                ? [...selectedArray, doc.key]
+                                                                : selectedArray.filter((x) => x !== doc.key);
 
-                                                    setActivePerson((prev) =>
-                                                        prev ? { ...prev, missing_documents: updated } : prev
-                                                    );
+                                                            setActivePerson((prev) =>
+                                                                prev ? { ...prev, missing_documents: updated } : prev
+                                                            );
+                                                        }}
+                                                    />
+                                                }
+                                                label={doc.label}
+                                                sx={{
+                                                    backgroundColor: "#fdfdfd",
+                                                    borderRadius: "8px",
+                                                    px: 1,
+                                                    py: 0.5,
+                                                    border: "1px solid #ddd",
                                                 }}
                                             />
-                                        }
-                                        label={doc.label}
-                                    />
-                                );
-                            })}
+                                        );
+                                    })}
+                                </Box>
+                            )}
                         </DialogContent>
 
                         <DialogActions>
@@ -1712,7 +1753,6 @@ const ApplicantList = () => {
                                 )}
                         </DialogActions>
                     </Dialog>
-
 
 
                 </Table>

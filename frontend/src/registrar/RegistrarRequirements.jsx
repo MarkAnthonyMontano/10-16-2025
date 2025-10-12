@@ -20,7 +20,6 @@ import {
     TableRow,
     MenuItem
 } from '@mui/material';
-import NotificationsIcon from '@mui/icons-material/Notifications';
 import Search from '@mui/icons-material/Search';
 import { Link, useLocation } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
@@ -34,7 +33,6 @@ import MeetingRoomIcon from "@mui/icons-material/MeetingRoom";
 import ScheduleIcon from "@mui/icons-material/Schedule";
 import PersonSearchIcon from "@mui/icons-material/PersonSearch";
 import PeopleIcon from "@mui/icons-material/People";
-import AssignmentTurnedInIcon from "@mui/icons-material/AssignmentTurnedIn";
 
 
 
@@ -43,22 +41,20 @@ const socket = io("http://localhost:5000");
 
 
 
-const requiredDocs = [
-    { label: 'PSA Birth Certificate', key: 'BirthCertificate' },
-    { label: 'Form 138 (4th Quarter / No failing Grades)', key: 'Form138' },
-    { label: 'Certificate of Good Moral Character', key: 'GoodMoralCharacter' },
-    { label: 'Certificate Belonging to Graduating Class', key: 'CertificateOfGraduatingClass' }
-];
+
 
 const tabs = [
-    { label: "Admission Process For College", to: "/applicant_list", icon: <SchoolIcon fontSize="large" /> },
-    { label: "Applicant Form", to: "/registrar_dashboard1", icon: <AssignmentIcon fontSize="large" /> },
-    { label: "Student Requirements", to: "/registrar_requirements", icon: <AssignmentTurnedInIcon fontSize="large" /> },
-    { label: "Interview Room Assignment", to: "/assign_interview_exam", icon: <MeetingRoomIcon fontSize="large" /> },
-    { label: "Interview Schedule Management", to: "/assign_schedule_applicants_interview", icon: <ScheduleIcon fontSize="large" /> },
-    { label: "Interviewer Applicant's List", to: "/interviewer_applicant_list", icon: <PeopleIcon fontSize="large" /> },
-    { label: "Qualifying Exam Score", to: "/qualifying_exam_scores", icon: <PersonSearchIcon fontSize="large" /> },
-    { label: "Student Numbering", to: "/student_numbering_per_college", icon: <DashboardIcon fontSize="large" /> },
+    {
+        label: <>Admission Process for <br /> Registrar</>,
+        to: "/applicant_list_admin",
+        icon: <SchoolIcon fontSize="large" />
+    },
+    { label: "Applicant Form", to: "/admin_dashboard1", icon: <DashboardIcon fontSize="large" /> },
+    { label: "Student Requirements", to: "/student_requirements", icon: <AssignmentIcon fontSize="large" /> },
+    { label: "Entrance Exam Room Assignment", to: "/assign_entrance_exam", icon: <MeetingRoomIcon fontSize="large" /> },
+    { label: "Entrance Exam Schedule Management", to: "/assign_schedule_applicant", icon: <ScheduleIcon fontSize="large" /> },
+    { label: "Examination Profile", to: "/registrar_examination_profile", icon: <PersonSearchIcon fontSize="large" /> },
+    { label: "Proctor's Applicant List", to: "/proctor_applicant_list", icon: <PeopleIcon fontSize="large" /> },
 ];
 
 
@@ -157,6 +153,23 @@ const RegistrarRequirements = () => {
     const [clickedSteps, setClickedSteps] = useState(Array(tabs.length).fill(false));
     const socketRef = useRef(null);
 
+
+    // ------------------------------------
+    const [requirements, setRequirements] = useState([]);
+
+    useEffect(() => {
+        axios.get("http://localhost:5000/api/requirements")
+            .then((res) => setRequirements(res.data))
+            .catch((err) => console.error("Error loading requirements:", err));
+    }, []);
+    // -------------------------------------
+
+
+
+
+
+
+
     const [snackbar, setSnackbar] = useState({
         open: false,
         message: "",
@@ -218,20 +231,9 @@ const RegistrarRequirements = () => {
         applicant_number: "",
     });
     const [editingRemarkId, setEditingRemarkId] = useState(null);
-    const [notifications, setNotifications] = useState([]);
-    const [showNotifications, setShowNotifications] = useState(false);
     const [newRemarkMode, setNewRemarkMode] = useState({}); // { [upload_id]: true|false }
     const [documentStatus, setDocumentStatus] = useState("");
 
-
-
-    useEffect(() => {
-        const socket = io("http://localhost:5000");
-        socket.on("notification", (data) => {
-            setNotifications((prev) => [data, ...prev]);
-        });
-        return () => socket.disconnect();
-    }, []);
 
 
 
@@ -505,15 +507,19 @@ const RegistrarRequirements = () => {
                 }
             );
 
-            // ✅ Refresh evaluator right after update
+            // ✅ Refresh evaluator and document status
             await fetchDocumentStatus(person.applicant_number);
 
-            console.log("Document status updated successfully!");
+            // ✅ Also refresh uploads list to update row values in the table
+            if (person.applicant_number) {
+                await fetchUploadsByApplicantNumber(person.applicant_number);
+            }
+
+            console.log("Document status updated and UI refreshed!");
         } catch (err) {
             console.error("Error updating document status:", err);
         }
     };
-
 
 
     const handleUploadSubmit = async () => {
@@ -575,20 +581,9 @@ const RegistrarRequirements = () => {
     };
 
 
-    useEffect(() => {
-        socket.on("notification", (data) => {
-            console.log("📢 Notification:", data);
-            if (selectedPerson?.applicant_number) {
-                fetchUploadsByApplicantNumber(selectedPerson.applicant_number);
-            }
-        });
-
-        return () => socket.off("notification");
-    }, [selectedPerson]);
-
 
     const renderRow = (doc) => {
-        const uploaded = uploads.find((u) => u.short_label === doc.key);
+        const uploaded = uploads.find((u) => u.description === doc.label);
 
         const uploadId = uploaded?.upload_id;
 
@@ -760,10 +755,9 @@ const RegistrarRequirements = () => {
                                 <Typography sx={{ fontWeight: 'bold' }}>Rejected</Typography>
                             </Box>
                         ) : (
-                            <Box
-                                disabled
-                                display="flex" justifyContent="center" gap={1}>
+                            <Box display="flex" justifyContent="center" gap={1}>
                                 <Button
+                                    disabled
                                     variant="contained"
                                     onClick={() => handleStatusChange(uploaded.upload_id, '1')}
                                     sx={{ ...buttonStyle, backgroundColor: 'green', color: 'white' }}
@@ -771,6 +765,7 @@ const RegistrarRequirements = () => {
                                     Verified
                                 </Button>
                                 <Button
+                                    disabled
                                     variant="contained"
                                     onClick={() => handleStatusChange(uploaded.upload_id, '2')}
                                     sx={{ ...buttonStyle, backgroundColor: 'red', color: 'white' }}
@@ -802,53 +797,52 @@ const RegistrarRequirements = () => {
                     <Box display="flex" justifyContent="center" gap={1}>
                         {uploaded ? (
                             <>
-                                {/* Disabled Edit Button - gray style */}
                                 <Button
                                     disabled
                                     variant="contained"
                                     size="small"
                                     sx={{
-                                        backgroundColor: '#d3d3d3', // light gray when disabled
-                                        color: '#808080', // dark gray text
-                                        cursor: 'not-allowed',
-                                        '&.Mui-disabled': {
-                                            backgroundColor: '#d3d3d3',
-                                            color: '#808080',
-                                        },
+                                        backgroundColor: 'green',
+                                        color: 'white',
+                                        '&:hover': {
+                                            backgroundColor: '#006400'
+                                        }
+                                    }}
+                                    onClick={() => {
+                                        setEditingRemarkId(uploaded.upload_id);
+                                        setRemarksMap((prev) => ({
+                                            ...prev,
+                                            [uploaded.upload_id]: uploaded.remarks || "",
+                                        }));
                                     }}
                                 >
                                     Edit
                                 </Button>
 
-                                {/* Active Preview Button */}
                                 <Button
                                     variant="contained"
-                                    sx={{
-                                        backgroundColor: '#1976d2',
-                                        color: 'white',
-                                        '&:hover': { backgroundColor: '#115293' },
-                                    }}
+                                    sx={{ backgroundColor: '#1976d2', color: 'white' }}
                                     href={`http://localhost:5000/uploads/${uploaded.file_path}`}
                                     target="_blank"
                                 >
                                     Preview
                                 </Button>
 
-                                {/* Disabled Delete Button - gray style */}
                                 <Button
-                                    disabled
+                                    onClick={() => handleConfirmDelete(uploaded)}
                                     sx={{
-                                        backgroundColor: '#d3d3d3',
-                                        color: '#808080',
-                                        cursor: 'not-allowed',
-                                        '&.Mui-disabled': {
-                                            backgroundColor: '#d3d3d3',
-                                            color: '#808080',
+                                        backgroundColor: uploaded.canDelete ? 'maroon' : 'lightgray',
+                                        color: uploaded.canDelete ? 'white' : '#888',
+                                        cursor: uploaded.canDelete ? 'pointer' : 'not-allowed',
+                                        '&:hover': {
+                                            backgroundColor: uploaded.canDelete ? '#600000' : 'lightgray',
                                         },
                                     }}
                                 >
                                     Delete
                                 </Button>
+
+
                             </>
                         ) : null}
                     </Box>
@@ -866,51 +860,7 @@ const RegistrarRequirements = () => {
     return (
         <Box sx={{ height: 'calc(100vh - 150px)', overflowY: 'auto', paddingRight: 1 }}>
             <Box sx={{ px: 2 }}>
-                <Box sx={{ position: 'absolute', top: 10, right: 24 }}>
-                    <Button
-                        sx={{ width: 65, height: 65, borderRadius: '50%', '&:hover': { backgroundColor: '#E8C999' } }}
-                        onClick={() => setShowNotifications(!showNotifications)}
-                    >
-                        <NotificationsIcon sx={{ fontSize: 50, color: 'white' }} />
-                        {notifications.length > 0 && (
-                            <Box sx={{
-                                position: 'absolute', top: 5, right: 5,
-                                background: 'red', color: 'white',
-                                borderRadius: '50%', width: 20, height: 20,
-                                display: 'flex', justifyContent: 'center', alignItems: 'center',
-                                fontSize: '12px'
-                            }}>
-                                {notifications.length}
-                            </Box>
-                        )}
-                    </Button>
 
-                    {showNotifications && (
-                        <Paper sx={{
-                            position: 'absolute',
-                            top: 70, right: 0,
-                            width: 300, maxHeight: 400,
-                            overflowY: 'auto',
-                            bgcolor: 'white',
-                            boxShadow: 3,
-                            zIndex: 10,
-                            borderRadius: 1
-                        }}>
-                            {notifications.length === 0 ? (
-                                <Typography sx={{ p: 2 }}>No notifications</Typography>
-                            ) : (
-                                notifications.map((notif, idx) => (
-                                    <Box key={idx} sx={{ p: 1, borderBottom: '1px solid #ccc' }}>
-                                        <Typography sx={{ fontSize: '14px' }}>{notif.message}</Typography>
-                                        <Typography sx={{ fontSize: '10px', color: '#888' }}>
-                                            {new Date(notif.timestamp).toLocaleString('en-PH', { timeZone: 'Asia/Manila' })}
-                                        </Typography>
-                                    </Box>
-                                ))
-                            )}
-                        </Paper>
-                    )}
-                </Box>
 
                 {/* Top header: DOCUMENTS SUBMITTED + Search */}
                 <Box
@@ -1044,7 +994,7 @@ const RegistrarRequirements = () => {
                                 SHS GWA:
                             </Typography>
                             <TextField
-                                disabled
+                                readOnly
                                 size="small"
                                 name="generalAverage1"
                                 value={person.generalAverage1 || ""}
@@ -1075,7 +1025,7 @@ const RegistrarRequirements = () => {
                                 Height:
                             </Typography>
                             <TextField
-                                disabled
+                                readOnly
                                 size="small"
                                 name="height"
                                 value={person.height || ""}
@@ -1125,7 +1075,7 @@ const RegistrarRequirements = () => {
                                     Applying As:
                                 </Typography>
                                 <TextField
-                                    disabled
+                               disabled   
                                     select
                                     size="small"
                                     name="applyingAs"
@@ -1160,7 +1110,7 @@ const RegistrarRequirements = () => {
                                     Document Status:
                                 </Typography>
                                 <TextField
-                                    disabled
+                                   disabled
                                     select
                                     size="small"
                                     name="document_status"
@@ -1173,10 +1123,10 @@ const RegistrarRequirements = () => {
                                     <MenuItem value="">
                                         <em>Select Document Status</em>
                                     </MenuItem>
-                                    <MenuItem value="On process">On process</MenuItem>
-                                    <MenuItem value="Disapproved">Disapproved</MenuItem>
-                                    <MenuItem value="Program Closed">Program Closed</MenuItem>
+                                    <MenuItem value="On Process">On Process</MenuItem>
                                     <MenuItem value="Documents Verified & ECAT">Documents Verified & ECAT</MenuItem>
+                                    <MenuItem value="Disapproved / Program Closed">Disapproved / Program Closed</MenuItem>
+
                                 </TextField>
 
                                 {person?.evaluator?.evaluator_email && (
@@ -1199,7 +1149,38 @@ const RegistrarRequirements = () => {
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 4, mb: 2 }}>
 
                                 {/* Document Type */}
-                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, }}>
+                                {/* <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, }}>
+                  <Typography sx={{ fontSize: "14px", fontFamily: "Arial Black", width: "90px" }}>
+                    Document Type:
+                  </Typography>
+                  <TextField
+                    select
+                    size="small"
+                    placeholder="Select Documents"
+                    value={selectedFiles.requirements_id || ''}
+                    onChange={(e) =>
+                      setSelectedFiles(prev => ({
+                        ...prev,
+                        requirements_id: e.target.value,
+                      }))
+                    }
+                    sx={{ width: 200 }} // match width
+                    InputProps={{ sx: { height: 38 } }} // match height
+                    inputProps={{ style: { padding: "4px 8px", fontSize: "12px" } }}
+                  >
+                    <MenuItem value="">
+                      <em>Select Documents</em>
+                    </MenuItem>
+                    <MenuItem value={1}>PSA Birth Certificate</MenuItem>
+                    <MenuItem value={2}>Form 138 (With at least 3rd Quarter posting / No failing grade)</MenuItem>
+                    <MenuItem value={3}>Certificate of Good Moral Character</MenuItem>
+                    <MenuItem value={4}>Certificate Belonging to Graduating Class</MenuItem>
+                  </TextField>
+                </Box> */}
+
+
+                                {/* ---------------------------------------------------------------------- */}
+                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                                     <Typography sx={{ fontSize: "14px", fontFamily: "Arial Black", width: "90px" }}>
                                         Document Type:
                                     </Typography>
@@ -1215,57 +1196,91 @@ const RegistrarRequirements = () => {
                                                 requirements_id: e.target.value,
                                             }))
                                         }
-                                        sx={{ width: 200 }} // match width
-                                        InputProps={{ sx: { height: 38 } }} // match height
+                                        sx={{ width: 200 }}
+                                        InputProps={{ sx: { height: 38 } }}
                                         inputProps={{ style: { padding: "4px 8px", fontSize: "12px" } }}
                                     >
                                         <MenuItem value="">
                                             <em>Select Documents</em>
                                         </MenuItem>
-                                        <MenuItem value={1}>PSA Birth Certificate</MenuItem>
-                                        <MenuItem value={2}>Form 138 (With at least 3rd Quarter posting / No failing grade)</MenuItem>
-                                        <MenuItem value={3}>Certificate of Good Moral Character</MenuItem>
-                                        <MenuItem value={4}>Certificate Belonging to Graduating Class</MenuItem>
-                                    </TextField>
-                                </Box>
-
-                                {/* Remarks */}
-                                {/* <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                    <Typography sx={{ fontSize: "14px", fontFamily: "Arial Black", width: "80px" }}>
-                                        Remarks
-                                    </Typography>
-                                    <TextField
-                                        disabled
-                                        select
-                                        size="small"
-                                        placeholder="Select Remarks"
-                                        value={selectedFiles.remarks || ''}
-                                        onChange={(e) =>
-                                            setSelectedFiles(prev => ({
-                                                ...prev,
-                                                remarks: e.target.value,
-                                            }))
-                                        }
-                                        sx={{ width: 250 }}
-                                        InputProps={{ sx: { height: 38 } }}
-                                        inputProps={{ style: { padding: "4px 8px", fontSize: "12px" } }}
-                                    >
-                                        <MenuItem value="">
-                                            <em>Select Remarks</em>
-                                        </MenuItem>
-                                        {remarksOptions.map((option, index) => (
-                                            <MenuItem key={index} value={option}>
-                                                {option}
+                                        {/* ✅ Dynamically map requirements from DB */}
+                                        {requirements.map((req) => (
+                                            <MenuItem key={req.id} value={req.id}>
+                                                {req.description}
                                             </MenuItem>
                                         ))}
                                     </TextField>
-                                </Box> */}
-
+                                </Box>
+                                {/* ---------------------------------------------------------------------- */}
+                                {/*
+                Remarks
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Typography sx={{ fontSize: "14px", fontFamily: "Arial Black", width: "80px" }}>
+                    Remarks
+                  </Typography>
+                  <TextField
+                    select
+                    size="small"
+                    placeholder="Select Remarks"
+                    value={selectedFiles.remarks || ''}
+                    onChange={(e) =>
+                      setSelectedFiles(prev => ({
+                        ...prev,
+                        remarks: e.target.value,
+                      }))
+                    }
+                    sx={{ width: 250 }}
+                    InputProps={{ sx: { height: 38 } }}
+                    inputProps={{ style: { padding: "4px 8px", fontSize: "12px" } }}
+                  >
+                    <MenuItem value="">
+                      <em>Select Remarks</em>
+                    </MenuItem>
+                    {remarksOptions.map((option, index) => (
+                      <MenuItem key={index} value={option}>
+                        {option}
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                </Box>
+*/}
                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, marginLeft: "-25px" }}>
-                                    <Typography sx={{ fontSize: "14px", fontFamily: "Arial Black", width: "100px", textAlign: "center" }}>
+                                    <Typography
+                                        sx={{
+                                            fontSize: "14px",
+                                            fontFamily: "Arial Black",
+                                            width: "100px",
+                                            textAlign: "center"
+                                        }}
+                                    >
                                         Document File:
                                     </Typography>
+
+                                    {/* 📂 Gray Box Always Visible */}
+                                    <Box
+                                        sx={{
+                                            backgroundColor: '#e0e0e0',
+                                            padding: '6px 12px',
+                                            borderRadius: '4px',
+                                            fontSize: '14px',
+                                            fontWeight: 'bold',
+                                            height: 38,
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            width: 250,
+                                            whiteSpace: 'nowrap',
+                                            overflow: 'hidden',
+                                            textOverflow: 'ellipsis'
+                                        }}
+                                        title={selectedFiles.file ? selectedFiles.file.name : "No file selected"}
+                                    >
+                                        {selectedFiles.file ? selectedFiles.file.name : "No file selected"}
+                                    </Box>
+
+                                    {/* 📁 Browse Button */}
                                     <Button
+                                        disabled
                                         variant="contained"
                                         startIcon={<CloudUploadIcon />}
                                         onClick={() => document.getElementById("fileInput").click()}
@@ -1273,18 +1288,17 @@ const RegistrarRequirements = () => {
                                             backgroundColor: '#1976d2',
                                             color: 'white',
                                             textTransform: 'none',
-                                            width: 450,
+                                            width: 250,
                                             height: 38,
                                             fontSize: "15px",
                                             fontWeight: 'bold',
-                                            justifyContent: "center", // center icon and text
-                                            '&:hover': {
-                                                backgroundColor: '#1565c0'
-                                            }
+                                            justifyContent: "center",
+                                            '&:hover': { backgroundColor: '#1565c0' }
                                         }}
                                     >
-                                        {selectedFiles.file ? selectedFiles.file.name : "Select File"}
+                                        Browse File
                                     </Button>
+
                                     <input
                                         id="fileInput"
                                         type="file"
@@ -1297,26 +1311,24 @@ const RegistrarRequirements = () => {
                                             }))
                                         }
                                     />
+
+                                    {/* 🟢 Submit Button */}
+                                    <Button
+                                        variant="contained"
+                                        color="success"
+                                        sx={{
+                                            textTransform: "none",
+                                            fontWeight: "bold",
+                                            height: 38,
+                                            width: 250
+                                        }}
+                                        onClick={() => handleConfirmUpload({ label: "New Document" })}
+                                        disabled={!selectedFiles.file}
+                                    >
+                                        Submit Documents
+                                    </Button>
                                 </Box>
-
                             </Box>
-
-
-                            <Button
-                                variant="contained"
-                                color="success"
-                                sx={{
-                                    ml: 2,
-                                    textTransform: "none",
-                                    fontWeight: "bold",
-                                    height: "35px",
-                                    width: "200px"
-                                }}
-                                onClick={() => handleConfirmUpload({ label: "New Document" })}
-                                disabled={!selectedFiles.requirements_id || !selectedFiles.file}
-                            >
-                                Submit Documents
-                            </Button>
                         </Box>
 
                         {/* Right side: ID Photo */}
@@ -1327,7 +1339,7 @@ const RegistrarRequirements = () => {
                                     height: "2.10in",
                                     border: "1px solid #ccc",
                                     overflow: "hidden",
-                                    marginTop: "-280px",
+                                    marginTop: "-250px",
                                     borderRadius: "4px",
                                 }}
                             >
@@ -1358,7 +1370,13 @@ const RegistrarRequirements = () => {
                                 </TableRow>
                             </TableHead>
                             <TableBody>
-                                {requiredDocs.map(doc => renderRow(doc))}
+                                {requirements.map((doc) =>
+                                    renderRow({
+                                        label: doc.description,
+                                        key: doc.short_label || doc.description.replace(/\s+/g, ""),
+                                        id: doc.id,
+                                    })
+                                )}
                             </TableBody>
                         </Table>
                     </TableContainer>

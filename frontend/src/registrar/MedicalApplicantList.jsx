@@ -34,14 +34,10 @@ import EaristLogo from "../assets/EaristLogo.png";
 import { Link } from "react-router-dom";
 import PersonIcon from "@mui/icons-material/Person";
 import DescriptionIcon from "@mui/icons-material/Description";
-import QuizIcon from '@mui/icons-material/Quiz';
-import AssignmentIcon from '@mui/icons-material/Assignment';
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import LocalHospitalIcon from "@mui/icons-material/LocalHospital";
 import HowToRegIcon from "@mui/icons-material/HowToReg";
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import SchoolIcon from '@mui/icons-material/School';        // For Entrance Examination Scores
-import FactCheckIcon from '@mui/icons-material/FactCheck';  // For Qualifying Examination Scores
+import UploadFileIcon from '@mui/icons-material/UploadFile'; 
 
 const socket = io("http://localhost:5000");
 
@@ -67,18 +63,17 @@ const MedicalApplicantList = () => {
         sessionStorage.setItem("admin_edit_person_id_ts", String(Date.now()));
 
         // ✅ Always pass person_id in the URL
-        navigate(`/admin_dashboard1?person_id=${person_id}`);
+        navigate(`/medical_dashboard1?person_id=${person_id}`);
     };
 
-    const tabs1 = [
-        { label: "Medical Applicant List", to: "/medical_applicant_list", icon: <ListAltIcon /> },
-        { label: "Medical History", to: "/medical_requirements_form", icon: <PersonIcon /> },
-        { label: "Dental Assessment", to: "/dental_assessment", icon: <DescriptionIcon /> },
-        { label: "Physical and Neurological Examination", to: "/physical_neuro_exam", icon: <SchoolIcon /> },
-       
-    ];
-
-
+const tabs1 = [
+    { label: "Medical Applicant List", to: "/medical_applicant_list", icon: <ListAltIcon /> },
+    { label: "Applicant Form", to: "/medical_dashboard1", icon: <HowToRegIcon /> },
+    { label: "Submitted Documents", to: "/medical_requirements", icon: <UploadFileIcon /> }, // updated icon
+    { label: "Medical History", to: "/medical_requirements_form", icon: <PersonIcon /> },
+    { label: "Dental Assessment", to: "/dental_assessment", icon: <DescriptionIcon /> },
+    { label: "Physical and Neurological Examination", to: "/physical_neuro_exam", icon: <SchoolIcon /> },
+];
 
     const navigate = useNavigate();
     const [activeStep, setActiveStep] = useState(0);
@@ -152,7 +147,7 @@ const MedicalApplicantList = () => {
         }
     }, [user]);
 
-  
+
 
 
     const [error, setError] = useState('');
@@ -688,8 +683,8 @@ const MedicalApplicantList = () => {
                 <Typography variant="h4" fontWeight="bold" color="maroon">
                     MEDICAL RECORDS
                 </Typography>
-               
-                 
+
+
                 <Box>
 
                     <TextField

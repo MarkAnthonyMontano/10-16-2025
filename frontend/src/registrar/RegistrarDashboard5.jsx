@@ -773,7 +773,7 @@ const RegistrarDashboard5 = () => {
                             <Button
                                 variant="contained"
                                 component={Link}
-                                to="/admin_dashboard4"
+                                to="/registrar_dashboard4"
                                 startIcon={
                                     <ArrowBackIcon
                                         sx={{
