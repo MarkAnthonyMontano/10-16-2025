@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 09, 2025 at 08:56 PM
+-- Generation Time: Oct 12, 2025 at 05:42 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -162,7 +162,7 @@ INSERT INTO `admission_exam` (`id`, `person_id`, `English`, `Science`, `Filipino
 (668, 115, 37, 33, 24, 25, 49, 34, '1', '2025-09-16'),
 (669, 116, 32, 37, 25, 32, 47, 35, '1', '2025-09-16'),
 (670, 117, 50, 35, 40, 21, 48, 39, '1', '2025-09-16'),
-(671, 118, 90, 90, 90, 90, 90, 90, 'markmontano522@gmail.com', '2025-09-25'),
+(671, 118, 89, 90, 90, 90, 90, 90, '61', '2025-10-11'),
 (672, 119, 46, 43, 28, 43, 38, 40, '1', '2025-09-16'),
 (673, 120, 42, 27, 34, 28, 42, 35, '1', '2025-09-16'),
 (674, 121, 48, 47, 24, 42, 50, 42, '1', '2025-09-16'),
@@ -519,7 +519,8 @@ INSERT INTO `applicant_numbering_table` (`applicant_number`, `person_id`, `qr_co
 ('2025100219', 328, '2025100219_qrcode.png'),
 ('2025100220', 329, '2025100220_qrcode.png'),
 ('2025100221', 330, '2025100221_qrcode.png'),
-('2025100222', 331, '2025100222_qrcode.png');
+('2025100222', 331, '2025100222_qrcode.png'),
+('2025100223', 332, '2025100223_qrcode.png');
 
 -- --------------------------------------------------------
 
@@ -797,7 +798,8 @@ INSERT INTO `exam_applicants` (`id`, `schedule_id`, `applicant_id`, `email_sent`
 (326, 23, '2025100218', 1),
 (327, 23, '2025100203', 1),
 (329, 23, '2025100220', 1),
-(330, 23, '2025100221', 1);
+(330, 23, '2025100221', 1),
+(331, 23, '2025100223', 1);
 
 -- --------------------------------------------------------
 
@@ -844,7 +846,7 @@ INSERT INTO `interview_applicants` (`id`, `schedule_id`, `applicant_id`, `email_
 (2, NULL, '2025100002', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (3, NULL, '2025100003', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (4, NULL, '2025100004', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
-(5, NULL, '2025100005', 0, 'Accepted', 1, '2025-09-17 05:47:54'),
+(5, NULL, '2025100005', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (6, NULL, '2025100006', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (7, NULL, '2025100007', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (8, NULL, '2025100008', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
@@ -879,7 +881,7 @@ INSERT INTO `interview_applicants` (`id`, `schedule_id`, `applicant_id`, `email_
 (37, NULL, '2025100037', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (38, NULL, '2025100038', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (39, NULL, '2025100039', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
-(40, NULL, '2025100040', 0, 'Accepted', 1, '2025-09-17 05:47:54'),
+(40, NULL, '2025100040', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (41, NULL, '2025100041', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (42, NULL, '2025100042', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (43, NULL, '2025100043', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
@@ -900,7 +902,7 @@ INSERT INTO `interview_applicants` (`id`, `schedule_id`, `applicant_id`, `email_
 (58, NULL, '2025100058', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (59, NULL, '2025100059', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (60, NULL, '2025100060', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
-(61, NULL, '2025100061', 0, 'Accepted', 1, '2025-09-17 05:47:54'),
+(61, NULL, '2025100061', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (62, NULL, '2025100062', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (63, NULL, '2025100063', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (64, NULL, '2025100064', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
@@ -952,12 +954,12 @@ INSERT INTO `interview_applicants` (`id`, `schedule_id`, `applicant_id`, `email_
 (110, NULL, '2025100110', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (111, NULL, '2025100111', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (112, NULL, '2025100112', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
-(113, 3, '2025100113', 1, 'Accepted', 1, '2025-09-17 05:47:54'),
+(113, NULL, '2025100113', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (114, NULL, '2025100114', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (115, NULL, '2025100115', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (116, NULL, '2025100116', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (117, NULL, '2025100117', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
-(118, 3, '2025100118', 1, 'Accepted', 1, '2025-09-17 05:47:54'),
+(118, NULL, '2025100118', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (119, NULL, '2025100119', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (120, NULL, '2025100120', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (121, NULL, '2025100121', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
@@ -1021,7 +1023,7 @@ INSERT INTO `interview_applicants` (`id`, `schedule_id`, `applicant_id`, `email_
 (179, NULL, '2025100179', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (180, NULL, '2025100180', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (181, NULL, '2025100181', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
-(182, NULL, '2025100182', 0, 'Accepted', 1, '2025-09-17 05:47:54'),
+(182, NULL, '2025100182', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (183, NULL, '2025100183', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (184, NULL, '2025100184', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (185, NULL, '2025100185', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
@@ -1037,27 +1039,28 @@ INSERT INTO `interview_applicants` (`id`, `schedule_id`, `applicant_id`, `email_
 (195, NULL, '2025100195', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (196, NULL, '2025100196', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (197, NULL, '2025100197', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
-(198, 3, '2025100198', 1, 'Accepted', 1, '2025-09-17 05:47:54'),
+(198, 3, '2025100198', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (199, NULL, '2025100199', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (200, NULL, '2025100200', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (201, NULL, '2025100201', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (202, NULL, '2025100202', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
-(203, NULL, '2025100203', 0, 'Accepted', 1, '2025-09-17 05:47:54'),
-(204, NULL, '2025100204', 0, 'Accepted', 1, '2025-09-17 05:47:54'),
+(203, NULL, '2025100203', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
+(204, NULL, '2025100204', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (205, NULL, '2025100205', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (206, NULL, '2025100206', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (207, NULL, '2025100207', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (208, NULL, '2025100208', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (209, NULL, '2025100209', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (210, NULL, '2025100213', 0, 'Waiting List', 0, '2025-10-01 07:59:35'),
-(211, 2, '2025100214', 1, 'Accepted', 1, '2025-10-01 08:01:19'),
+(211, NULL, '2025100214', 0, 'Waiting List', 0, '2025-10-01 08:01:19'),
 (212, NULL, '2025100216', 0, 'Waiting List', 0, '2025-10-01 09:13:11'),
 (213, NULL, '2025100217', 0, 'Waiting List', 0, '2025-10-02 08:43:35'),
 (214, NULL, '2025100218', 0, 'Waiting List', 0, '2025-10-02 08:46:01'),
 (215, NULL, '2025100219', 0, 'Waiting List', 0, '2025-10-02 08:58:33'),
 (216, NULL, '2025100220', 0, 'Waiting List', 0, '2025-10-03 07:43:00'),
-(217, NULL, '2025100221', 0, 'Waiting List', 0, '2025-10-07 06:53:10'),
-(218, NULL, '2025100222', 0, 'Waiting List', 0, '2025-10-07 07:31:55');
+(217, 3, '2025100221', 0, 'Waiting List', 0, '2025-10-07 06:53:10'),
+(218, NULL, '2025100222', 0, 'Waiting List', 0, '2025-10-07 07:31:55'),
+(219, NULL, '2025100223', 0, 'Waiting List', 0, '2025-10-09 23:32:51');
 
 -- --------------------------------------------------------
 
@@ -1085,29 +1088,6 @@ INSERT INTO `interview_exam_schedule` (`schedule_id`, `day_description`, `buildi
 (1, 'Monday', 'MIS Building', 'CSS 202', '10:00:00', '12:00:00', 'Dhani San Jose', '2025-09-08 11:27:55', 40),
 (2, 'Monday', 'MIS Building', 'CCS 203', '07:00:00', '21:00:00', 'James Bungay', '2025-09-08 17:58:28', 40),
 (3, '09/11/2025', 'MIS Building', 'CSS 202', '13:00:00', '15:00:00', 'Jovel Advincula', '2025-09-11 05:57:26', 40);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `medical_requirements`
---
-
-CREATE TABLE `medical_requirements` (
-  `id` int(11) NOT NULL,
-  `question` varchar(255) NOT NULL,
-  `answer_type` enum('yes_no','text','multiple_choice') DEFAULT 'yes_no',
-  `options` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`options`)),
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `medical_requirements`
---
-
-INSERT INTO `medical_requirements` (`id`, `question`, `answer_type`, `options`, `created_at`) VALUES
-(1, 'Xray', 'yes_no', '[\"Yes\",\"No\"]', '2025-10-08 05:08:26'),
-(2, 'Hello', 'text', NULL, '2025-10-08 05:08:39'),
-(3, 'HI', 'multiple_choice', NULL, '2025-10-08 05:08:48');
 
 -- --------------------------------------------------------
 
@@ -1750,7 +1730,137 @@ INSERT INTO `notifications` (`id`, `type`, `message`, `applicant_number`, `actor
 (650, 'update', '✏️ Document status for Applicant #2025100221 set to \"Disapproved / Program Closed\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-10 02:32:59'),
 (651, 'email', '📧 Interview schedule email sent for Applicant #2025100113 (Schedule #3)', '2025100113', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Mark Anthony Montano', '2025-10-10 02:45:35');
 INSERT INTO `notifications` (`id`, `type`, `message`, `applicant_number`, `actor_email`, `actor_name`, `timestamp`) VALUES
-(652, 'email', '📧 Interview schedule email sent for Applicant #2025100118 (Schedule #3)', '2025100118', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-10 02:48:31');
+(652, 'email', '📧 Interview schedule email sent for Applicant #2025100118 (Schedule #3)', '2025100118', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-10 02:48:31'),
+(653, 'update', '✏️ Document status for Applicant #2025100221 set to \"Disapproved / Program Closed\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-10 07:26:34'),
+(654, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-10 07:26:37'),
+(655, 'submit', '✅ Applicant #2025100223 - Montano, Bago P. submitted their form.', '2025100223', NULL, NULL, '2025-10-10 07:35:37'),
+(656, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-10 07:36:28'),
+(657, 'update', '✏️ Document status for Applicant #2025100223 set to \"On Process\"', '2025100223', NULL, 'Unknown - System', '2025-10-10 07:37:23'),
+(658, 'update', '✏️ Document status for Applicant #2025100223 set to \"Documents Verified & ECAT\"', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-10 07:37:27'),
+(659, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-10 07:38:10'),
+(660, 'email', '📧 Exam schedule email sent for Applicant #2025100218 (Schedule #23)', '2025100218', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-10 07:42:32'),
+(661, 'email', '📧 Exam schedule email sent for Applicant #2025100205 (Schedule #23)', '2025100205', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-10 07:42:32'),
+(662, 'email', '📧 Exam schedule email sent for Applicant #2025100203 (Schedule #23)', '2025100203', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-10 07:42:32'),
+(663, 'email', '📧 Exam schedule email sent for Applicant #2025100214 (Schedule #23)', '2025100214', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-10 07:42:33'),
+(664, 'email', '📧 Exam schedule email sent for Applicant #2025100201 (Schedule #23)', '2025100201', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-10 07:42:33'),
+(665, 'email', '📧 Exam schedule email sent for Applicant #2025100221 (Schedule #23)', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-10 07:42:36'),
+(666, 'email', '📧 Exam schedule email sent for Applicant #2025100223 (Schedule #23)', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-10 07:42:37'),
+(667, 'email', '📧 Exam schedule email sent for Applicant #2025100220 (Schedule #23)', '2025100220', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-10 07:42:37'),
+(668, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100147', '2025100147', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:40:11'),
+(669, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100147', '2025100147', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:40:14'),
+(670, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100147', '2025100147', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:40:16'),
+(671, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100141', '2025100141', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:40:20'),
+(672, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100040', '2025100040', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:54:24'),
+(673, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100040', '2025100040', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:54:26'),
+(674, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100040', '2025100040', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:54:28'),
+(675, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100118', '2025100118', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:54:31'),
+(676, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100118', '2025100118', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:54:33'),
+(677, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100188', '2025100188', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:54:34'),
+(678, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100040', '2025100040', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:54:36'),
+(679, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100040', '2025100040', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:54:38'),
+(680, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100057', '2025100057', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:54:41'),
+(681, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100057', '2025100057', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:54:43'),
+(682, 'update', '📝 Qualifying Exam Result, Interview Result updated for Applicant #2025100198', '2025100198', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:57:59'),
+(683, 'update', '📝 Interview Result updated for Applicant #2025100198', '2025100198', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 02:58:00'),
+(684, 'update', '📝 Qualifying Exam Result, Interview Result updated for Applicant #2025100113', '2025100113', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 03:05:08'),
+(685, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100113', '2025100113', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 03:05:09'),
+(686, 'update', '📝 Interview Result updated for Applicant #2025100113', '2025100113', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 03:05:14'),
+(687, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100113', '2025100113', 'system@earist.edu.ph', 'SYSTEM', '2025-10-11 03:05:53'),
+(688, 'update', '📝 Entrance Exam updated (English) for Applicant #2025100118', '2025100118', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-11 03:32:26'),
+(689, 'update', '📝 Qualifying Exam Result, Interview Result updated for Applicant #2025100118', '2025100118', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 05:10:37'),
+(690, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100118', '2025100118', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 05:10:37'),
+(691, 'update', '📝 Qualifying Exam Result updated for Applicant #2025100118', '2025100118', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 05:10:39'),
+(692, 'update', '📝 Interview Result updated for Applicant #2025100118', '2025100118', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 05:10:41'),
+(693, 'update', '📝 Interview Result updated for Applicant #2025100118', '2025100118', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 05:10:43'),
+(694, 'update', '📝 Interview Result updated for Applicant #2025100118', '2025100118', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 05:10:45'),
+(695, 'update', '📝 Qualifying Exam Result updated → Score: 10 for Applicant #2025100203', '2025100203', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:26:07'),
+(696, 'update', '📝 Interview Result updated → Score: 0 for Applicant #2025100203', '2025100203', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:26:07'),
+(697, 'update', '📝 Qualifying Exam Result updated → Score: 100 for Applicant #2025100203', '2025100203', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:26:07'),
+(698, 'update', '📝 Interview Result updated → Score: 5 for Applicant #2025100203', '2025100203', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:26:09'),
+(699, 'update', '📝 Interview Result updated → Score: 50 for Applicant #2025100203', '2025100203', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:26:11'),
+(700, 'update', '📝 Qualifying Exam Result: 1 | Interview Result: 0 updated for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:27:34'),
+(701, 'update', '📝 Qualifying Exam Result: 10 updated for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:27:35'),
+(702, 'update', '📝 Interview Result: 1 updated for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:27:36'),
+(703, 'update', '📝 Interview Result: 10 updated for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:27:36'),
+(704, 'update', '📝 Interview Result: 100 updated for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:27:36'),
+(705, 'update', '📝 Interview Result: 1000 updated for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:27:36'),
+(706, 'update', '📝 Interview Result: 100 updated for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:27:40'),
+(707, 'update', '📝 Qualifying Exam Result: 1 updated for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:27:43'),
+(708, 'update', '📝 Qualifying Exam Result: 0 updated for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:27:43'),
+(709, 'update', '📝 Qualifying Exam Result: 9 updated for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:27:43'),
+(710, 'update', '📝 Qualifying Exam Result: 99 updated for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-11 06:27:44'),
+(711, 'update', '📝 Qualifying Exam Result: 50 | Interview Result: 0 updated for Applicant #2025100206', '2025100206', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 06:28:57'),
+(712, 'update', '📝 Interview Result: 4 updated for Applicant #2025100206', '2025100206', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 06:28:58'),
+(713, 'update', '📝 Interview Result: 45 updated for Applicant #2025100206', '2025100206', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 06:28:59'),
+(714, 'update', '📝 Qualifying Exam Result: 90 | Interview Result: 0 updated for Applicant #2025100204', '2025100204', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 06:30:52'),
+(715, 'update', '📝 Interview Result: 5 updated for Applicant #2025100204', '2025100204', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 06:30:54'),
+(716, 'update', '📝 Interview Result: 50 updated for Applicant #2025100204', '2025100204', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 06:30:54'),
+(717, 'update', '📝 Qualifying Exam Result: 10 | Interview Result: 0 updated for Applicant #2025100205', '2025100205', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 06:31:06'),
+(718, 'update', '📝 Qualifying Exam Result: 100 updated for Applicant #2025100205', '2025100205', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 06:31:07'),
+(719, 'update', '📝 Interview Result: 9 updated for Applicant #2025100205', '2025100205', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 06:31:07'),
+(720, 'update', '📝 Interview Result: 98 updated for Applicant #2025100205', '2025100205', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 06:31:08'),
+(721, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-11 08:45:37'),
+(722, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 08:45:37'),
+(723, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-11 08:57:47'),
+(724, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 08:57:47'),
+(725, 'update', '✏️ Document status for Applicant #2025100223 set to \"Documents Verified & ECAT\"', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 12:33:14'),
+(726, 'update', '✏️ Document status for Applicant #2025100223 set to \"Documents Verified & ECAT\"', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 12:33:14'),
+(727, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 23:08:45'),
+(728, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 23:09:24'),
+(729, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 23:09:32'),
+(730, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 23:09:46'),
+(731, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 23:09:47'),
+(732, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 23:10:17'),
+(733, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 23:10:23'),
+(734, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 23:10:31'),
+(735, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 23:16:20'),
+(736, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-11 23:16:40'),
+(737, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 23:16:40'),
+(738, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 23:20:30'),
+(739, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-11 23:22:54'),
+(740, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-11 23:22:56'),
+(741, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-11 23:22:56'),
+(742, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-11 23:22:57'),
+(743, 'update', '✏️ Document status for Applicant #2025100223 set to \"Documents Verified & ECAT\"', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 00:10:43'),
+(744, 'update', '✏️ Document status for Applicant #2025100223 set to \"Documents Verified & ECAT\"', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 00:10:44'),
+(745, 'update', '✏️ Document status for Applicant #2025100223 set to \"Documents Verified & ECAT\"', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 00:11:53'),
+(746, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-12 09:49:24'),
+(747, 'update', '✏️ Document status for Applicant #2025100061 set to \"On Process\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 11:14:54'),
+(748, 'update', '✏️ Document status for Applicant #2025100061 set to \"On Process\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 11:14:55'),
+(749, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 11:15:21'),
+(750, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 11:15:33'),
+(751, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 11:15:47'),
+(752, 'update', '✏️ Document status for Applicant #2025100223 set to \"Documents Verified & ECAT\"', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 11:40:17'),
+(753, 'update', '✏️ Document status for Applicant #2025100223 set to \"Documents Verified & ECAT\"', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 11:40:17'),
+(754, 'submit_medical', '✅ Medical submitted (Applicant #2025100223 - Montano, Bago P.)', '2025100223', 'earistmis@gmail.com', 'SYSTEM', '2025-10-12 17:53:39'),
+(755, 'submit_medical', '✅ Medical submitted (Applicant #2025100223 - Montano, Bago P.)', '2025100223', 'earistmis@gmail.com', 'SYSTEM', '2025-10-12 17:55:30'),
+(756, 'submit_medical', '✅ Medical submitted (Applicant #2025100223 - Montano, Bago P.)', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-12 19:01:30'),
+(757, 'submit_medical', '✅ Medical submitted (Applicant #2025100223 - Montano, Bago P.)', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-12 19:03:10'),
+(758, 'submit_medical', '✅ Medical submitted (Applicant #2025100223 - Montano, Bago P.)', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-12 19:03:47'),
+(759, 'submit_medical', '✅ Medical submitted (Applicant #2025100221 - Pedro, Penduco J.)', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-12 19:04:04'),
+(760, 'submit_medical', '✅ Medical submitted (Applicant #2025100221 - Pedro, Penduco J.)', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-12 19:17:14'),
+(761, 'update', '✏️ Document status for Applicant #2025100223 set to \"Documents Verified & ECAT\"', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 19:40:34'),
+(762, 'update', '✏️ Document status for Applicant #2025100223 set to \"Documents Verified & ECAT\"', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 19:40:35'),
+(763, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 19:40:50'),
+(764, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 19:40:50'),
+(765, 'submit', '✅ Applicant #2025100221 - Pedro, Penduco J. submitted all requirements.', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-12 20:15:38'),
+(766, 'submit', '✅ Applicant #2025100223 - Montano, Bago P. submitted all requirements.', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-12 20:15:48'),
+(767, 'unsubmit', '↩️ Applicant #2025100223 - Montano, Bago P. was unsubmitted.', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-12 20:27:41'),
+(768, 'submit', '✅ Applicant #2025100223 - Montano, Bago P. submitted all requirements.', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-12 20:27:49'),
+(769, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 20:39:28'),
+(770, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 20:39:28'),
+(771, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 20:49:12'),
+(772, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 20:49:12'),
+(773, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 20:49:26'),
+(774, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 20:49:26'),
+(775, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 20:54:01'),
+(776, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 20:54:01'),
+(777, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 20:54:07'),
+(778, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 20:54:08'),
+(779, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 20:54:20'),
+(780, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 20:54:20'),
+(781, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 21:07:32'),
+(782, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-12 21:07:32');
 
 -- --------------------------------------------------------
 
@@ -1778,227 +1888,228 @@ CREATE TABLE `person_status_table` (
 --
 
 INSERT INTO `person_status_table` (`id`, `person_id`, `applicant_id`, `exam_status`, `interview_status`, `requirements`, `residency`, `student_registration_status`, `exam_result`, `hs_ave`, `qualifying_result`, `interview_result`) VALUES
-(1, 1, 2025100001, NULL, NULL, NULL, NULL, NULL, 99, NULL, 97, 100),
-(2, 2, 2025100002, NULL, NULL, NULL, NULL, NULL, 90, NULL, 91, 89),
-(3, 3, 2025100003, NULL, NULL, NULL, NULL, NULL, 87, NULL, 90, 83),
-(4, 4, 2025100004, NULL, NULL, NULL, NULL, NULL, 92, NULL, 94, 90),
-(5, 5, 2025100005, NULL, NULL, NULL, NULL, NULL, 93, NULL, 85, 100),
-(6, 6, 2025100006, NULL, NULL, NULL, NULL, NULL, 94, NULL, 94, 93),
-(7, 7, 2025100007, NULL, NULL, NULL, NULL, NULL, 95, NULL, 91, 98),
-(8, 8, 2025100008, NULL, NULL, NULL, NULL, NULL, 83, NULL, 81, 84),
-(9, 9, 2025100009, NULL, NULL, NULL, NULL, NULL, 89, NULL, 92, 86),
-(10, 10, 2025100010, NULL, NULL, NULL, NULL, NULL, 87, NULL, 94, 80),
-(11, 11, 2025100011, NULL, NULL, NULL, NULL, NULL, 86, NULL, 81, 90),
-(12, 12, 2025100012, NULL, NULL, NULL, NULL, NULL, 85, NULL, 93, 76),
-(13, 13, 2025100013, NULL, NULL, NULL, NULL, NULL, 86, NULL, 82, 90),
-(14, 14, 2025100014, NULL, NULL, NULL, NULL, NULL, 89, NULL, 86, 91),
-(15, 15, 2025100015, NULL, NULL, NULL, NULL, NULL, 93, NULL, 87, 98),
-(16, 16, 2025100016, NULL, NULL, NULL, NULL, NULL, 94, NULL, 95, 93),
-(17, 17, 2025100017, NULL, NULL, NULL, NULL, NULL, 92, NULL, 90, 93),
-(18, 18, 2025100018, NULL, NULL, NULL, NULL, NULL, 88, NULL, 91, 84),
-(19, 19, 2025100019, NULL, NULL, NULL, NULL, NULL, 87, NULL, 83, 91),
-(20, 20, 2025100020, NULL, NULL, NULL, NULL, NULL, 85, NULL, 93, 77),
-(21, 21, 2025100021, NULL, NULL, NULL, NULL, NULL, 95, NULL, 92, 98),
-(22, 22, 2025100022, NULL, NULL, NULL, NULL, NULL, 89, NULL, 85, 93),
-(23, 23, 2025100023, NULL, NULL, NULL, NULL, NULL, 83, NULL, 90, 76),
-(24, 24, 2025100024, NULL, NULL, NULL, NULL, NULL, 80, NULL, 80, 80),
-(25, 25, 2025100025, NULL, NULL, NULL, NULL, NULL, 96, NULL, 91, 100),
-(26, 26, 2025100026, NULL, NULL, NULL, NULL, NULL, 88, NULL, 96, 79),
-(27, 27, 2025100027, NULL, NULL, NULL, NULL, NULL, 83, NULL, 89, 76),
-(28, 28, 2025100028, NULL, NULL, NULL, NULL, NULL, 82, NULL, 80, 84),
-(29, 29, 2025100029, NULL, NULL, NULL, NULL, NULL, 86, NULL, 85, 86),
-(30, 30, 2025100030, NULL, NULL, NULL, NULL, NULL, 82, NULL, 85, 79),
-(31, 31, 2025100031, NULL, NULL, NULL, NULL, NULL, 94, NULL, 96, 92),
-(32, 32, 2025100032, NULL, NULL, NULL, NULL, NULL, 86, NULL, 83, 88),
-(33, 33, 2025100033, NULL, NULL, NULL, NULL, NULL, 83, NULL, 86, 79),
-(34, 34, 2025100034, NULL, NULL, NULL, NULL, NULL, 86, NULL, 92, 80),
-(35, 35, 2025100035, NULL, NULL, NULL, NULL, NULL, 87, NULL, 96, 78),
-(36, 36, 2025100036, NULL, NULL, NULL, NULL, NULL, 91, NULL, 91, 91),
-(37, 37, 2025100037, NULL, NULL, NULL, NULL, NULL, 86, NULL, 84, 87),
-(38, 38, 2025100038, NULL, NULL, NULL, NULL, NULL, 89, NULL, 81, 97),
-(39, 39, 2025100039, NULL, NULL, NULL, NULL, NULL, 88, NULL, 88, 87),
-(40, 40, 2025100040, NULL, NULL, NULL, NULL, NULL, 94, NULL, 93, 95),
-(41, 41, 2025100041, NULL, NULL, NULL, NULL, NULL, 88, NULL, 87, 89),
-(42, 42, 2025100042, NULL, NULL, NULL, NULL, NULL, 95, NULL, 96, 93),
-(43, 43, 2025100043, NULL, NULL, NULL, NULL, NULL, 88, NULL, 84, 91),
-(44, 44, 2025100044, NULL, NULL, NULL, NULL, NULL, 83, NULL, 83, 82),
-(45, 45, 2025100045, NULL, NULL, NULL, NULL, NULL, 88, NULL, 80, 96),
-(46, 46, 2025100046, NULL, NULL, NULL, NULL, NULL, 97, NULL, 95, 99),
-(47, 47, 2025100047, NULL, NULL, NULL, NULL, NULL, 86, NULL, 82, 90),
-(48, 48, 2025100048, NULL, NULL, NULL, NULL, NULL, 88, NULL, 88, 87),
-(49, 49, 2025100049, NULL, NULL, NULL, NULL, NULL, 84, NULL, 83, 84),
-(50, 50, 2025100050, NULL, NULL, NULL, NULL, NULL, 92, NULL, 86, 98),
-(51, 51, 2025100051, NULL, NULL, NULL, NULL, NULL, 86, NULL, 92, 80),
-(52, 52, 2025100052, NULL, NULL, NULL, NULL, NULL, 90, NULL, 93, 87),
-(53, 53, 2025100053, NULL, NULL, NULL, NULL, NULL, 83, NULL, 83, 83),
-(54, 54, 2025100054, NULL, NULL, NULL, NULL, NULL, 82, NULL, 89, 75),
-(55, 55, 2025100055, NULL, NULL, NULL, NULL, NULL, 82, NULL, 84, 80),
-(56, 56, 2025100056, NULL, NULL, NULL, NULL, NULL, 93, NULL, 96, 89),
-(57, 57, 2025100057, NULL, NULL, NULL, NULL, NULL, 95, NULL, 92, 97),
-(58, 58, 2025100058, NULL, NULL, NULL, NULL, NULL, 91, NULL, 86, 95),
-(59, 59, 2025100059, NULL, NULL, NULL, NULL, NULL, 92, NULL, 91, 92),
-(60, 60, 2025100060, NULL, NULL, NULL, NULL, NULL, 95, NULL, 95, 94),
-(61, 61, 2025100061, NULL, NULL, NULL, NULL, NULL, 90, NULL, 91, 89),
-(62, 62, 2025100062, NULL, NULL, NULL, NULL, NULL, 85, NULL, 83, 87),
-(63, 63, 2025100063, NULL, NULL, NULL, NULL, NULL, 92, NULL, 91, 93),
-(64, 64, 2025100064, NULL, NULL, NULL, NULL, NULL, 89, NULL, 81, 96),
-(65, 65, 2025100065, NULL, NULL, NULL, NULL, NULL, 89, NULL, 85, 93),
-(66, 66, 2025100066, NULL, NULL, NULL, NULL, NULL, 91, NULL, 94, 87),
-(67, 67, 2025100067, NULL, NULL, NULL, NULL, NULL, 91, NULL, 85, 97),
-(68, 68, 2025100068, NULL, NULL, NULL, NULL, NULL, 79, NULL, 81, 76),
-(69, 69, 2025100069, NULL, NULL, NULL, NULL, NULL, 92, NULL, 93, 91),
-(70, 70, 2025100070, NULL, NULL, NULL, NULL, NULL, 97, NULL, 95, 98),
-(71, 71, 2025100071, NULL, NULL, NULL, NULL, NULL, 89, NULL, 90, 87),
-(72, 72, 2025100072, NULL, NULL, NULL, NULL, NULL, 85, NULL, 88, 81),
-(73, 73, 2025100073, NULL, NULL, NULL, NULL, NULL, 83, NULL, 87, 79),
-(74, 74, 2025100074, NULL, NULL, NULL, NULL, NULL, 94, NULL, 92, 96),
-(75, 75, 2025100075, NULL, NULL, NULL, NULL, NULL, 90, NULL, 96, 84),
-(76, 76, 2025100076, NULL, NULL, NULL, NULL, NULL, 83, NULL, 88, 78),
-(77, 77, 2025100077, NULL, NULL, NULL, NULL, NULL, 82, NULL, 88, 76),
-(78, 78, 2025100078, NULL, NULL, NULL, NULL, NULL, 79, NULL, 80, 77),
-(79, 79, 2025100079, NULL, NULL, NULL, NULL, NULL, 83, NULL, 83, 82),
-(80, 80, 2025100080, NULL, NULL, NULL, NULL, NULL, 81, NULL, 85, 77),
-(81, 81, 2025100081, NULL, NULL, NULL, NULL, NULL, 81, NULL, 87, 75),
-(82, 82, 2025100082, NULL, NULL, NULL, NULL, NULL, 86, NULL, 88, 84),
-(83, 83, 2025100083, NULL, NULL, NULL, NULL, NULL, 85, NULL, 89, 80),
-(84, 84, 2025100084, NULL, NULL, NULL, NULL, NULL, 87, NULL, 93, 81),
-(85, 85, 2025100085, NULL, NULL, NULL, NULL, NULL, 91, NULL, 94, 88),
-(86, 86, 2025100086, NULL, NULL, NULL, NULL, NULL, 92, NULL, 83, 100),
-(87, 87, 2025100087, NULL, NULL, NULL, NULL, NULL, 91, NULL, 84, 97),
-(88, 88, 2025100088, NULL, NULL, NULL, NULL, NULL, 95, NULL, 90, 99),
-(89, 89, 2025100089, NULL, NULL, NULL, NULL, NULL, 83, NULL, 83, 82),
-(90, 90, 2025100090, NULL, NULL, NULL, NULL, NULL, 84, NULL, 93, 75),
-(91, 91, 2025100091, NULL, NULL, NULL, NULL, NULL, 86, NULL, 93, 78),
-(92, 92, 2025100092, NULL, NULL, NULL, NULL, NULL, 89, NULL, 80, 97),
-(93, 93, 2025100093, NULL, NULL, NULL, NULL, NULL, 92, NULL, 96, 88),
-(94, 94, 2025100094, NULL, NULL, NULL, NULL, NULL, 84, NULL, 82, 86),
-(95, 95, 2025100095, NULL, NULL, NULL, NULL, NULL, 85, NULL, 92, 78),
-(96, 96, 2025100096, NULL, NULL, NULL, NULL, NULL, 83, NULL, 91, 75),
-(97, 97, 2025100097, NULL, NULL, NULL, NULL, NULL, 90, NULL, 93, 86),
-(98, 98, 2025100098, NULL, NULL, NULL, NULL, NULL, 92, NULL, 95, 89),
-(99, 99, 2025100099, NULL, NULL, NULL, NULL, NULL, 96, NULL, 96, 95),
-(100, 100, 2025100100, NULL, NULL, NULL, NULL, NULL, 88, NULL, 86, 89),
-(101, 101, 2025100101, NULL, NULL, NULL, NULL, NULL, 95, NULL, 92, 98),
-(102, 102, 2025100102, NULL, NULL, NULL, NULL, NULL, 81, NULL, 85, 76),
-(103, 103, 2025100103, NULL, NULL, NULL, NULL, NULL, 82, NULL, 84, 80),
-(104, 104, 2025100104, NULL, NULL, NULL, NULL, NULL, 84, NULL, 80, 88),
-(105, 105, 2025100105, NULL, NULL, NULL, NULL, NULL, 81, NULL, 81, 80),
-(106, 106, 2025100106, NULL, NULL, NULL, NULL, NULL, 92, NULL, 91, 92),
-(107, 107, 2025100107, NULL, NULL, NULL, NULL, NULL, 85, NULL, 80, 90),
-(108, 108, 2025100108, NULL, NULL, NULL, NULL, NULL, 84, NULL, 89, 79),
-(109, 109, 2025100109, NULL, NULL, NULL, NULL, NULL, 82, NULL, 80, 84),
-(110, 110, 2025100110, NULL, NULL, NULL, NULL, NULL, 82, NULL, 84, 79),
-(111, 111, 2025100111, NULL, NULL, NULL, NULL, NULL, 89, NULL, 91, 87),
-(112, 112, 2025100112, NULL, NULL, NULL, NULL, NULL, 78, NULL, 80, 76),
-(113, 113, 2025100113, NULL, NULL, NULL, NULL, NULL, 100, NULL, 99, 100),
-(114, 114, 2025100114, NULL, NULL, NULL, NULL, NULL, 84, NULL, 92, 76),
-(115, 115, 2025100115, NULL, NULL, NULL, NULL, NULL, 87, NULL, 94, 80),
-(116, 116, 2025100116, NULL, NULL, NULL, NULL, NULL, 91, NULL, 85, 97),
-(117, 117, 2025100117, NULL, NULL, NULL, NULL, NULL, 92, NULL, 93, 90),
-(118, 118, 2025100118, NULL, NULL, NULL, NULL, NULL, 93, NULL, 93, 93),
-(119, 119, 2025100119, NULL, NULL, NULL, NULL, NULL, 81, NULL, 82, 79),
-(120, 120, 2025100120, NULL, NULL, NULL, NULL, NULL, 86, NULL, 83, 88),
-(121, 121, 2025100121, NULL, NULL, NULL, NULL, NULL, 86, NULL, 83, 89),
-(122, 122, 2025100122, NULL, NULL, NULL, NULL, NULL, 90, NULL, 84, 96),
-(123, 123, 2025100123, NULL, NULL, NULL, NULL, NULL, 97, NULL, 94, 99),
-(124, 124, 2025100124, NULL, NULL, NULL, NULL, NULL, 92, NULL, 93, 90),
-(125, 125, 2025100125, NULL, NULL, NULL, NULL, NULL, 87, NULL, 86, 88),
-(126, 126, 2025100126, NULL, NULL, NULL, NULL, NULL, 97, NULL, 95, 98),
-(127, 127, 2025100127, NULL, NULL, NULL, NULL, NULL, 80, NULL, 81, 79),
-(128, 128, 2025100128, NULL, NULL, NULL, NULL, NULL, 93, NULL, 89, 97),
-(129, 129, 2025100129, NULL, NULL, NULL, NULL, NULL, 86, NULL, 87, 85),
-(130, 130, 2025100130, NULL, NULL, NULL, NULL, NULL, 91, NULL, 88, 93),
-(131, 131, 2025100131, NULL, NULL, NULL, NULL, NULL, 88, NULL, 85, 91),
-(132, 132, 2025100132, NULL, NULL, NULL, NULL, NULL, 83, NULL, 90, 75),
-(133, 133, 2025100133, NULL, NULL, NULL, NULL, NULL, 88, NULL, 90, 86),
-(134, 134, 2025100134, NULL, NULL, NULL, NULL, NULL, 91, NULL, 84, 98),
-(135, 135, 2025100135, NULL, NULL, NULL, NULL, NULL, 86, NULL, 90, 82),
-(136, 136, 2025100136, NULL, NULL, NULL, NULL, NULL, 88, NULL, 93, 83),
-(137, 137, 2025100137, NULL, NULL, NULL, NULL, NULL, 92, NULL, 96, 88),
-(138, 138, 2025100138, NULL, NULL, NULL, NULL, NULL, 95, NULL, 92, 97),
-(139, 139, 2025100139, NULL, NULL, NULL, NULL, NULL, 88, NULL, 95, 80),
-(140, 140, 2025100140, NULL, NULL, NULL, NULL, NULL, 80, NULL, 82, 78),
-(141, 141, 2025100141, NULL, NULL, NULL, NULL, NULL, 92, NULL, 96, 88),
-(142, 142, 2025100142, NULL, NULL, NULL, NULL, NULL, 81, NULL, 81, 81),
-(143, 143, 2025100143, NULL, NULL, NULL, NULL, NULL, 91, NULL, 91, 90),
-(144, 144, 2025100144, NULL, NULL, NULL, NULL, NULL, 80, NULL, 83, 76),
-(145, 145, 2025100145, NULL, NULL, NULL, NULL, NULL, 88, NULL, 88, 88),
-(146, 146, 2025100146, NULL, NULL, NULL, NULL, NULL, 81, NULL, 86, 76),
-(147, 147, 2025100147, NULL, NULL, NULL, NULL, NULL, 93, NULL, 85, 100),
-(148, 148, 2025100148, NULL, NULL, NULL, NULL, NULL, 82, NULL, 88, 75),
-(149, 149, 2025100149, NULL, NULL, NULL, NULL, NULL, 88, NULL, 89, 87),
-(150, 150, 2025100150, NULL, NULL, NULL, NULL, NULL, 89, NULL, 95, 83),
-(151, 151, 2025100151, NULL, NULL, NULL, NULL, NULL, 85, NULL, 83, 87),
-(152, 152, 2025100152, NULL, NULL, NULL, NULL, NULL, 91, NULL, 84, 97),
-(153, 153, 2025100153, NULL, NULL, NULL, NULL, NULL, 86, NULL, 93, 79),
-(154, 154, 2025100154, NULL, NULL, NULL, NULL, NULL, 86, NULL, 82, 89),
-(155, 155, 2025100155, NULL, NULL, NULL, NULL, NULL, 87, NULL, 95, 78),
-(156, 156, 2025100156, NULL, NULL, NULL, NULL, NULL, 87, NULL, 81, 93),
-(157, 157, 2025100157, NULL, NULL, NULL, NULL, NULL, 88, NULL, 84, 91),
-(158, 158, 2025100158, NULL, NULL, NULL, NULL, NULL, 91, NULL, 89, 93),
-(159, 159, 2025100159, NULL, NULL, NULL, NULL, NULL, 85, NULL, 89, 81),
-(160, 160, 2025100160, NULL, NULL, NULL, NULL, NULL, 90, NULL, 84, 96),
-(161, 161, 2025100161, NULL, NULL, NULL, NULL, NULL, 87, NULL, 90, 84),
-(162, 162, 2025100162, NULL, NULL, NULL, NULL, NULL, 87, NULL, 96, 77),
-(163, 163, 2025100163, NULL, NULL, NULL, NULL, NULL, 82, NULL, 83, 80),
-(164, 164, 2025100164, NULL, NULL, NULL, NULL, NULL, 83, NULL, 87, 78),
-(165, 165, 2025100165, NULL, NULL, NULL, NULL, NULL, 87, NULL, 82, 91),
-(166, 166, 2025100166, NULL, NULL, NULL, NULL, NULL, 91, NULL, 95, 86),
-(167, 167, 2025100167, NULL, NULL, NULL, NULL, NULL, 82, NULL, 87, 76),
-(168, 168, 2025100168, NULL, NULL, NULL, NULL, NULL, 93, NULL, 95, 90),
-(169, 169, 2025100169, NULL, NULL, NULL, NULL, NULL, 83, NULL, 80, 85),
-(170, 170, 2025100170, NULL, NULL, NULL, NULL, NULL, 83, NULL, 80, 85),
-(171, 171, 2025100171, NULL, NULL, NULL, NULL, NULL, 93, NULL, 89, 96),
-(172, 172, 2025100172, NULL, NULL, NULL, NULL, NULL, 86, NULL, 80, 91),
-(173, 173, 2025100173, NULL, NULL, NULL, NULL, NULL, 83, NULL, 83, 82),
-(174, 174, 2025100174, NULL, NULL, NULL, NULL, NULL, 88, NULL, 88, 87),
-(175, 175, 2025100175, NULL, NULL, NULL, NULL, NULL, 87, NULL, 88, 85),
-(176, 176, 2025100176, NULL, NULL, NULL, NULL, NULL, 97, NULL, 93, 100),
-(177, 177, 2025100177, NULL, NULL, NULL, NULL, NULL, 93, NULL, 92, 93),
-(178, 178, 2025100178, NULL, NULL, NULL, NULL, NULL, 82, NULL, 87, 76),
-(179, 179, 2025100179, NULL, NULL, NULL, NULL, NULL, 94, NULL, 94, 94),
-(180, 180, 2025100180, NULL, NULL, NULL, NULL, NULL, 91, NULL, 91, 90),
-(181, 181, 2025100181, NULL, NULL, NULL, NULL, NULL, 87, NULL, 83, 91),
-(182, 182, 2025100182, NULL, NULL, NULL, NULL, NULL, 91, NULL, 82, 100),
-(183, 183, 2025100183, NULL, NULL, NULL, NULL, NULL, 91, NULL, 88, 94),
-(184, 184, 2025100184, NULL, NULL, NULL, NULL, NULL, 86, NULL, 84, 87),
-(185, 185, 2025100185, NULL, NULL, NULL, NULL, NULL, 90, NULL, 94, 85),
-(186, 186, 2025100186, NULL, NULL, NULL, NULL, NULL, 82, NULL, 84, 80),
-(187, 187, 2025100187, NULL, NULL, NULL, NULL, NULL, 89, NULL, 84, 94),
-(188, 188, 2025100188, NULL, NULL, NULL, NULL, NULL, 93, NULL, 96, 90),
-(189, 189, 2025100189, NULL, NULL, NULL, NULL, NULL, 90, NULL, 85, 94),
-(190, 190, 2025100190, NULL, NULL, NULL, NULL, NULL, 91, NULL, 92, 90),
-(191, 191, 2025100191, NULL, NULL, NULL, NULL, NULL, 86, NULL, 83, 88),
-(192, 192, 2025100192, NULL, NULL, NULL, NULL, NULL, 87, NULL, 82, 91),
-(193, 193, 2025100193, NULL, NULL, NULL, NULL, NULL, 89, NULL, 95, 82),
-(194, 194, 2025100194, NULL, NULL, NULL, NULL, NULL, 89, NULL, 94, 84),
-(195, 195, 2025100195, NULL, NULL, NULL, NULL, NULL, 86, NULL, 95, 76),
-(196, 196, 2025100196, NULL, NULL, NULL, NULL, NULL, 86, NULL, 95, 77),
-(197, 197, 2025100197, NULL, NULL, NULL, NULL, NULL, 88, NULL, 88, 88),
-(198, 198, 2025100198, NULL, NULL, NULL, NULL, NULL, 89, NULL, 89, 88),
-(199, 199, 2025100199, NULL, NULL, NULL, NULL, NULL, 90, NULL, 85, 95),
-(200, 200, 2025100200, NULL, NULL, NULL, NULL, NULL, 89, NULL, 94, 84),
-(1402, 307, 2025100201, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(1, 1, 2025100001, NULL, NULL, NULL, NULL, NULL, 99, NULL, NULL, NULL),
+(2, 2, 2025100002, NULL, NULL, NULL, NULL, NULL, 90, NULL, NULL, NULL),
+(3, 3, 2025100003, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(4, 4, 2025100004, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(5, 5, 2025100005, NULL, NULL, NULL, NULL, NULL, 93, NULL, NULL, NULL),
+(6, 6, 2025100006, NULL, NULL, NULL, NULL, NULL, 94, NULL, NULL, NULL),
+(7, 7, 2025100007, NULL, NULL, NULL, NULL, NULL, 95, NULL, NULL, NULL),
+(8, 8, 2025100008, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(9, 9, 2025100009, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(10, 10, 2025100010, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(11, 11, 2025100011, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(12, 12, 2025100012, NULL, NULL, NULL, NULL, NULL, 85, NULL, NULL, NULL),
+(13, 13, 2025100013, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(14, 14, 2025100014, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(15, 15, 2025100015, NULL, NULL, NULL, NULL, NULL, 93, NULL, NULL, NULL),
+(16, 16, 2025100016, NULL, NULL, NULL, NULL, NULL, 94, NULL, NULL, NULL),
+(17, 17, 2025100017, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(18, 18, 2025100018, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(19, 19, 2025100019, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(20, 20, 2025100020, NULL, NULL, NULL, NULL, NULL, 85, NULL, NULL, NULL),
+(21, 21, 2025100021, NULL, NULL, NULL, NULL, NULL, 95, NULL, NULL, NULL),
+(22, 22, 2025100022, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(23, 23, 2025100023, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(24, 24, 2025100024, NULL, NULL, NULL, NULL, NULL, 80, NULL, NULL, NULL),
+(25, 25, 2025100025, NULL, NULL, NULL, NULL, NULL, 96, NULL, NULL, NULL),
+(26, 26, 2025100026, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(27, 27, 2025100027, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(28, 28, 2025100028, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(29, 29, 2025100029, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(30, 30, 2025100030, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(31, 31, 2025100031, NULL, NULL, NULL, NULL, NULL, 94, NULL, NULL, NULL),
+(32, 32, 2025100032, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(33, 33, 2025100033, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(34, 34, 2025100034, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(35, 35, 2025100035, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(36, 36, 2025100036, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(37, 37, 2025100037, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(38, 38, 2025100038, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(39, 39, 2025100039, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(40, 40, 2025100040, NULL, NULL, NULL, NULL, NULL, 94, NULL, NULL, NULL),
+(41, 41, 2025100041, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(42, 42, 2025100042, NULL, NULL, NULL, NULL, NULL, 95, NULL, NULL, NULL),
+(43, 43, 2025100043, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(44, 44, 2025100044, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(45, 45, 2025100045, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(46, 46, 2025100046, NULL, NULL, NULL, NULL, NULL, 97, NULL, NULL, NULL),
+(47, 47, 2025100047, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(48, 48, 2025100048, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(49, 49, 2025100049, NULL, NULL, NULL, NULL, NULL, 84, NULL, NULL, NULL),
+(50, 50, 2025100050, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(51, 51, 2025100051, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(52, 52, 2025100052, NULL, NULL, NULL, NULL, NULL, 90, NULL, NULL, NULL),
+(53, 53, 2025100053, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(54, 54, 2025100054, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(55, 55, 2025100055, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(56, 56, 2025100056, NULL, NULL, NULL, NULL, NULL, 93, NULL, NULL, NULL),
+(57, 57, 2025100057, NULL, NULL, NULL, NULL, NULL, 95, NULL, NULL, NULL),
+(58, 58, 2025100058, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(59, 59, 2025100059, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(60, 60, 2025100060, NULL, NULL, NULL, NULL, NULL, 95, NULL, NULL, NULL),
+(61, 61, 2025100061, NULL, NULL, NULL, NULL, NULL, 100, NULL, 99, 100),
+(62, 62, 2025100062, NULL, NULL, NULL, NULL, NULL, 85, NULL, NULL, NULL),
+(63, 63, 2025100063, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(64, 64, 2025100064, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(65, 65, 2025100065, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(66, 66, 2025100066, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(67, 67, 2025100067, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(68, 68, 2025100068, NULL, NULL, NULL, NULL, NULL, 79, NULL, NULL, NULL),
+(69, 69, 2025100069, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(70, 70, 2025100070, NULL, NULL, NULL, NULL, NULL, 97, NULL, NULL, NULL),
+(71, 71, 2025100071, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(72, 72, 2025100072, NULL, NULL, NULL, NULL, NULL, 85, NULL, NULL, NULL),
+(73, 73, 2025100073, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(74, 74, 2025100074, NULL, NULL, NULL, NULL, NULL, 94, NULL, NULL, NULL),
+(75, 75, 2025100075, NULL, NULL, NULL, NULL, NULL, 90, NULL, NULL, NULL),
+(76, 76, 2025100076, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(77, 77, 2025100077, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(78, 78, 2025100078, NULL, NULL, NULL, NULL, NULL, 79, NULL, NULL, NULL),
+(79, 79, 2025100079, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(80, 80, 2025100080, NULL, NULL, NULL, NULL, NULL, 81, NULL, NULL, NULL),
+(81, 81, 2025100081, NULL, NULL, NULL, NULL, NULL, 81, NULL, NULL, NULL),
+(82, 82, 2025100082, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(83, 83, 2025100083, NULL, NULL, NULL, NULL, NULL, 85, NULL, NULL, NULL),
+(84, 84, 2025100084, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(85, 85, 2025100085, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(86, 86, 2025100086, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(87, 87, 2025100087, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(88, 88, 2025100088, NULL, NULL, NULL, NULL, NULL, 95, NULL, NULL, NULL),
+(89, 89, 2025100089, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(90, 90, 2025100090, NULL, NULL, NULL, NULL, NULL, 84, NULL, NULL, NULL),
+(91, 91, 2025100091, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(92, 92, 2025100092, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(93, 93, 2025100093, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(94, 94, 2025100094, NULL, NULL, NULL, NULL, NULL, 84, NULL, NULL, NULL),
+(95, 95, 2025100095, NULL, NULL, NULL, NULL, NULL, 85, NULL, NULL, NULL),
+(96, 96, 2025100096, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(97, 97, 2025100097, NULL, NULL, NULL, NULL, NULL, 90, NULL, NULL, NULL),
+(98, 98, 2025100098, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(99, 99, 2025100099, NULL, NULL, NULL, NULL, NULL, 96, NULL, NULL, NULL),
+(100, 100, 2025100100, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(101, 101, 2025100101, NULL, NULL, NULL, NULL, NULL, 95, NULL, NULL, NULL),
+(102, 102, 2025100102, NULL, NULL, NULL, NULL, NULL, 81, NULL, NULL, NULL),
+(103, 103, 2025100103, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(104, 104, 2025100104, NULL, NULL, NULL, NULL, NULL, 84, NULL, NULL, NULL),
+(105, 105, 2025100105, NULL, NULL, NULL, NULL, NULL, 81, NULL, NULL, NULL),
+(106, 106, 2025100106, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(107, 107, 2025100107, NULL, NULL, NULL, NULL, NULL, 85, NULL, NULL, NULL),
+(108, 108, 2025100108, NULL, NULL, NULL, NULL, NULL, 84, NULL, NULL, NULL),
+(109, 109, 2025100109, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(110, 110, 2025100110, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(111, 111, 2025100111, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(112, 112, 2025100112, NULL, NULL, NULL, NULL, NULL, 78, NULL, NULL, NULL),
+(113, 113, 2025100113, NULL, NULL, NULL, NULL, NULL, 93, NULL, 95, 90),
+(114, 114, 2025100114, NULL, NULL, NULL, NULL, NULL, 84, NULL, NULL, NULL),
+(115, 115, 2025100115, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(116, 116, 2025100116, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(117, 117, 2025100117, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(118, 118, 2025100118, NULL, NULL, NULL, NULL, NULL, 75, NULL, 100, 50),
+(119, 119, 2025100119, NULL, NULL, NULL, NULL, NULL, 81, NULL, NULL, NULL),
+(120, 120, 2025100120, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(121, 121, 2025100121, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(122, 122, 2025100122, NULL, NULL, NULL, NULL, NULL, 90, NULL, NULL, NULL),
+(123, 123, 2025100123, NULL, NULL, NULL, NULL, NULL, 97, NULL, NULL, NULL),
+(124, 124, 2025100124, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(125, 125, 2025100125, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(126, 126, 2025100126, NULL, NULL, NULL, NULL, NULL, 97, NULL, NULL, NULL),
+(127, 127, 2025100127, NULL, NULL, NULL, NULL, NULL, 80, NULL, NULL, NULL),
+(128, 128, 2025100128, NULL, NULL, NULL, NULL, NULL, 93, NULL, NULL, NULL),
+(129, 129, 2025100129, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(130, 130, 2025100130, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(131, 131, 2025100131, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(132, 132, 2025100132, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(133, 133, 2025100133, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(134, 134, 2025100134, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(135, 135, 2025100135, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(136, 136, 2025100136, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(137, 137, 2025100137, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(138, 138, 2025100138, NULL, NULL, NULL, NULL, NULL, 95, NULL, NULL, NULL),
+(139, 139, 2025100139, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(140, 140, 2025100140, NULL, NULL, NULL, NULL, NULL, 80, NULL, NULL, NULL),
+(141, 141, 2025100141, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
+(142, 142, 2025100142, NULL, NULL, NULL, NULL, NULL, 81, NULL, NULL, NULL),
+(143, 143, 2025100143, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(144, 144, 2025100144, NULL, NULL, NULL, NULL, NULL, 80, NULL, NULL, NULL),
+(145, 145, 2025100145, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(146, 146, 2025100146, NULL, NULL, NULL, NULL, NULL, 81, NULL, NULL, NULL),
+(147, 147, 2025100147, NULL, NULL, NULL, NULL, NULL, 93, NULL, NULL, NULL),
+(148, 148, 2025100148, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(149, 149, 2025100149, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(150, 150, 2025100150, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(151, 151, 2025100151, NULL, NULL, NULL, NULL, NULL, 85, NULL, NULL, NULL),
+(152, 152, 2025100152, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(153, 153, 2025100153, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(154, 154, 2025100154, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(155, 155, 2025100155, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(156, 156, 2025100156, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(157, 157, 2025100157, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(158, 158, 2025100158, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(159, 159, 2025100159, NULL, NULL, NULL, NULL, NULL, 85, NULL, NULL, NULL),
+(160, 160, 2025100160, NULL, NULL, NULL, NULL, NULL, 90, NULL, NULL, NULL),
+(161, 161, 2025100161, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(162, 162, 2025100162, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(163, 163, 2025100163, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(164, 164, 2025100164, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(165, 165, 2025100165, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(166, 166, 2025100166, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(167, 167, 2025100167, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(168, 168, 2025100168, NULL, NULL, NULL, NULL, NULL, 93, NULL, NULL, NULL),
+(169, 169, 2025100169, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(170, 170, 2025100170, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(171, 171, 2025100171, NULL, NULL, NULL, NULL, NULL, 93, NULL, NULL, NULL),
+(172, 172, 2025100172, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(173, 173, 2025100173, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
+(174, 174, 2025100174, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(175, 175, 2025100175, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(176, 176, 2025100176, NULL, NULL, NULL, NULL, NULL, 97, NULL, NULL, NULL),
+(177, 177, 2025100177, NULL, NULL, NULL, NULL, NULL, 93, NULL, NULL, NULL),
+(178, 178, 2025100178, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(179, 179, 2025100179, NULL, NULL, NULL, NULL, NULL, 94, NULL, NULL, NULL),
+(180, 180, 2025100180, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(181, 181, 2025100181, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(182, 182, 2025100182, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(183, 183, 2025100183, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(184, 184, 2025100184, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(185, 185, 2025100185, NULL, NULL, NULL, NULL, NULL, 90, NULL, NULL, NULL),
+(186, 186, 2025100186, NULL, NULL, NULL, NULL, NULL, 82, NULL, NULL, NULL),
+(187, 187, 2025100187, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(188, 188, 2025100188, NULL, NULL, NULL, NULL, NULL, 93, NULL, NULL, NULL),
+(189, 189, 2025100189, NULL, NULL, NULL, NULL, NULL, 90, NULL, NULL, NULL),
+(190, 190, 2025100190, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(191, 191, 2025100191, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(192, 192, 2025100192, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
+(193, 193, 2025100193, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(194, 194, 2025100194, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(195, 195, 2025100195, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(196, 196, 2025100196, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
+(197, 197, 2025100197, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
+(198, 198, 2025100198, NULL, NULL, NULL, NULL, NULL, 70, NULL, 90, 50),
+(199, 199, 2025100199, NULL, NULL, NULL, NULL, NULL, 90, NULL, NULL, NULL),
+(200, 200, 2025100200, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
+(1402, 307, 2025100201, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (1603, 308, 2025100202, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(1604, 309, 2025100203, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(1605, 310, 2025100204, 1, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL),
-(1606, 312, 2025100205, 1, NULL, NULL, NULL, 0, NULL, 0, NULL, NULL),
-(1607, 313, 2025100206, NULL, NULL, 0, 0, 0, 0, 0, 0, 0),
-(1608, 314, 2025100207, NULL, NULL, 0, 0, 0, 0, 0, 0, 0),
-(1609, 315, 2025100208, NULL, NULL, 0, 0, 0, 0, 0, 0, 0),
-(1610, 316, 2025100209, NULL, NULL, 0, 0, 0, 0, 0, 0, 0),
-(1612, 317, 2025100210, NULL, NULL, 0, 0, 0, 0, 0, 0, 0),
-(1613, 318, 2025100211, NULL, NULL, 0, 0, 0, 0, 0, 0, 0),
-(1614, 319, 2025100212, NULL, NULL, 0, 0, 0, 0, 0, 0, 0),
-(1615, 322, 2025100213, NULL, 0, 0, 0, 0, 0, 0, 0, 0),
-(1616, 323, 2025100214, 1, 0, 0, 0, 0, 100, 0, 100, 100),
-(1617, 325, 2025100216, NULL, 0, 0, 0, 0, 0, 0, 0, 0),
-(1618, 326, 2025100217, NULL, 0, 0, 0, 0, 0, 0, 0, 0),
-(1619, 327, 2025100218, 1, 0, 0, 0, 0, 0, 0, 0, 0),
-(1620, 328, 2025100219, NULL, 0, 0, 0, 0, 0, 0, 0, 0),
-(1621, 329, 2025100220, 1, 0, 0, 0, 0, 0, 0, 0, 0),
-(1622, 330, 2025100221, 1, 0, 0, 0, 0, 0, 0, 0, 0),
-(1623, 331, 2025100222, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+(1604, 309, 2025100203, NULL, NULL, NULL, NULL, NULL, 75, NULL, 100, 50),
+(1605, 310, 2025100204, NULL, NULL, NULL, NULL, NULL, 70, NULL, 90, 50),
+(1606, 312, 2025100205, NULL, NULL, NULL, NULL, 0, 99, 0, 100, 98),
+(1607, 313, 2025100206, NULL, NULL, 0, 0, 0, 48, 0, 50, 45),
+(1608, 314, 2025100207, NULL, NULL, 0, 0, 0, 0, 0, NULL, NULL),
+(1609, 315, 2025100208, NULL, NULL, 0, 0, 0, 0, 0, NULL, NULL),
+(1610, 316, 2025100209, NULL, NULL, 0, 0, 0, 0, 0, NULL, NULL),
+(1612, 317, 2025100210, NULL, NULL, 0, 0, 0, 0, 0, NULL, NULL),
+(1613, 318, 2025100211, NULL, NULL, 0, 0, 0, 0, 0, NULL, NULL),
+(1614, 319, 2025100212, NULL, NULL, 0, 0, 0, 0, 0, NULL, NULL),
+(1615, 322, 2025100213, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
+(1616, 323, 2025100214, NULL, 0, 0, 0, 0, 100, 0, NULL, NULL),
+(1617, 325, 2025100216, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
+(1618, 326, 2025100217, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
+(1619, 327, 2025100218, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
+(1620, 328, 2025100219, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
+(1621, 329, 2025100220, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
+(1622, 330, 2025100221, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
+(1623, 331, 2025100222, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
+(1624, 332, 2025100223, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -2162,7 +2273,7 @@ CREATE TABLE `person_table` (
 --
 
 INSERT INTO `person_table` (`person_id`, `profile_img`, `campus`, `academicProgram`, `classifiedAs`, `applyingAs`, `program`, `program2`, `program3`, `yearLevel`, `last_name`, `first_name`, `middle_name`, `extension`, `nickname`, `height`, `weight`, `lrnNumber`, `nolrnNumber`, `gender`, `pwdMember`, `pwdType`, `pwdId`, `birthOfDate`, `age`, `birthPlace`, `languageDialectSpoken`, `citizenship`, `religion`, `civilStatus`, `tribeEthnicGroup`, `cellphoneNumber`, `emailAddress`, `presentStreet`, `presentBarangay`, `presentZipCode`, `presentRegion`, `presentProvince`, `presentMunicipality`, `presentDswdHouseholdNumber`, `sameAsPresentAddress`, `permanentStreet`, `permanentBarangay`, `permanentZipCode`, `permanentRegion`, `permanentProvince`, `permanentMunicipality`, `permanentDswdHouseholdNumber`, `solo_parent`, `father_deceased`, `father_family_name`, `father_given_name`, `father_middle_name`, `father_ext`, `father_nickname`, `father_education`, `father_education_level`, `father_last_school`, `father_course`, `father_year_graduated`, `father_school_address`, `father_contact`, `father_occupation`, `father_employer`, `father_income`, `father_email`, `mother_deceased`, `mother_family_name`, `mother_given_name`, `mother_middle_name`, `mother_ext`, `mother_nickname`, `mother_education`, `mother_education_level`, `mother_last_school`, `mother_course`, `mother_year_graduated`, `mother_school_address`, `mother_contact`, `mother_occupation`, `mother_employer`, `mother_income`, `mother_email`, `guardian`, `guardian_family_name`, `guardian_given_name`, `guardian_middle_name`, `guardian_ext`, `guardian_nickname`, `guardian_address`, `guardian_contact`, `guardian_email`, `annual_income`, `schoolLevel`, `schoolLastAttended`, `schoolAddress`, `courseProgram`, `honor`, `generalAverage`, `yearGraduated`, `schoolLevel1`, `schoolLastAttended1`, `schoolAddress1`, `courseProgram1`, `honor1`, `generalAverage1`, `yearGraduated1`, `strand`, `cough`, `colds`, `fever`, `asthma`, `faintingSpells`, `heartDisease`, `tuberculosis`, `frequentHeadaches`, `hernia`, `chronicCough`, `headNeckInjury`, `hiv`, `highBloodPressure`, `diabetesMellitus`, `allergies`, `cancer`, `smokingCigarette`, `alcoholDrinking`, `hospitalized`, `hospitalizationDetails`, `medications`, `hadCovid`, `covidDate`, `vaccine1Brand`, `vaccine1Date`, `vaccine2Brand`, `vaccine2Date`, `booster1Brand`, `booster1Date`, `booster2Brand`, `booster2Date`, `chestXray`, `cbc`, `urinalysis`, `otherworkups`, `symptomsToday`, `remarks`, `termsOfAgreement`, `created_at`, `current_step`) VALUES
-(1, '2025100001_1by1_2025.jpg', 1, 'Techvoc', 'Freshman (First Year)', 'Master Degree Graduate', '1', '11', '14', 'First Year', 'Montaño', 'Mark Anthony', 'Placido', '', 'Johnny', '5\'11', '65kg', 'No LRN Number', 0, 0, 0, '', '', '2003-06-20', 21, 'Manila, Philippines', 'Tagalog, English', 'FILIPINO', 'Born Again', 'Single', 'Agta', '09171234567999999', 'markmontano999@gmail.com', '19 G Dona Yayang Street ', 'Libis', '1000', 'National Capital Region (NCR)', 'Metro Manila, Second District', 'Quezon City', 'DSWD123456', 0, '19 G Dona Yayang Street ', 'Libis', '1000', 'National Capital Region (NCR)', 'Metro Manila, Second District', 'Quezon City', 'DSWD123456', 0, 0, 'Doe Sr.', 'Jonathan', 'Smiths', 'III', 'Jon', 0, '', '', '', '', '', '09181234567', 'Engineer', 'ABC Corp', '50000', 'jon.doe@abc.com', 0, 'Jane', 'Mary', 'Anne', '', 'Janey', 0, '', '', '', '', '', '09221234567', 'Accountant', 'XYZ Corp', '100000', 'jane.doe@xyz.com', 'StepFather', 'Parker', 'Ben', 'Jose', 'IV', 'Benny', '789 Recto Av', '09192233445', '', '135,000 to 250,000', 'Senior High School', 'CGEAHS', 'Pasig City', 'STEM', 'With Honors', 92.50, 2022, 'Senior High School', 'CGEAHS', 'Rizal High School', 'Rizal High School', '0', 66.00, 0, 'Information and Communications Technology (ICT)', 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 'Wala ngani', 'Vitamins C', 1, '2022-02-11', 'Pfizer', '2022-03-14', 'Pfizer', '2022-04-13', 'Moderna', '2022-07-14', 'Pfizer', '2023-01-14', 'Normal', 'Normal', 'Normal', 'Normal', 1, 'Fit to enroll', 1, '2024-11-08', 1),
+(1, '2025100001_1by1_2025.jpg', 1, 'Techvoc', 'Freshman (First Year)', 'Master Degree Graduate', '1', '11', '14', 'First Year', 'Montaño', 'Mark Anthony', 'Placido', '', 'Johnny', '5\'11', '65kg', 'No LRN Number', 0, 0, 0, '', '', '2005-10-12', 19, 'Manila, Philippines', 'Tagalog, English', 'FILIPINO', 'Born Again', 'Single', 'Agta', '09171234567999999', 'markmontano999@gmail.com', '19 G Dona Yayang Street ', 'Libis', '1000', 'National Capital Region (NCR)', 'Metro Manila, Second District', 'Quezon City', 'DSWD123456', 0, '19 G Dona Yayang Street ', 'Libis', '1000', 'National Capital Region (NCR)', 'Metro Manila, Second District', 'Quezon City', 'DSWD123456', 0, 0, 'Doe Sr.', 'Jonathan', 'Smiths', 'III', 'Jon', 0, '', '', '', '', '', '09181234567', 'Engineer', 'ABC Corp', '50000', 'jon.doe@abc.com', 0, 'Jane', 'Mary', 'Anne', '', 'Janey', 0, '', '', '', '', '', '09221234567', 'Accountant', 'XYZ Corp', '100000', 'jane.doe@xyz.com', 'StepFather', 'Parker', 'Ben', 'Jose', 'IV', 'Benny', '789 Recto Av', '09192233445', '', '135,000 to 250,000', 'Senior High School', 'CGEAHS', 'Pasig City', 'STEM', 'With Honors', 92.50, 2022, 'Senior High School', 'CGEAHS', 'Rizal High School', 'Rizal High School', '0', 66.00, 0, 'Information and Communications Technology (ICT)', 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 'Wala ngani', 'Vitamins C', 1, '2022-02-11', 'Pfizer', '2022-03-14', 'Pfizer', '2022-04-13', 'Moderna', '2022-07-14', 'Pfizer', '2023-01-14', 'Normal', 'Normal', 'Normal', 'Normal', 1, 'Fit to enroll', 1, '2024-11-08', 1),
 (2, '3_1by1_2025.jpg', 1, 'Techvoc', 'Freshman (First Year)', 'Senior High School Graduate', '38', '4', '3', 'Second  Year', 'Emily', 'Johnson', 'Grace', '', 'MARK', '5\'11', '65', '123456789012', 0, 0, 0, '', '', '2003-06-26', 21, 'Manila, Philippines', 'Tagalog, English', 'ALGERIAN', 'Iglesia Ni Cristo', 'Single', 'Cebuano', '09953242510', 'emily.johnson2@example.com', '19 G Dona yayang Street Libis', 'Pag-asa', '4100', 'National Capital Region (NCR)', 'Metro Manila, Second District', 'City Of Mandaluyong', 'DSWD123456', 0, '19 G Dona yayang Street Libis', 'Malipayon', '4100', 'Region X (Northern Mindanao)', 'Bukidnon', 'Pangantucan', 'DSWD123456', 0, 0, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 0, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'fgdsgfasftrasf', '', '', '', 0.00, 0, '', '', '', '', '', 83.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2024-12-10', 1),
 (60, NULL, 0, NULL, NULL, NULL, '31', NULL, NULL, NULL, 'Bell', 'Evelyn', 'Faith', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'evelyn.bell60@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 63.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2024-08-09', 1),
 (59, NULL, 0, NULL, NULL, NULL, '5', NULL, NULL, NULL, 'Morgan', 'Levi', 'Anne', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'levi.morgan59@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 99.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-04-12', 1),
@@ -2362,7 +2473,7 @@ INSERT INTO `person_table` (`person_id`, `profile_img`, `campus`, `academicProgr
 (195, NULL, 1, NULL, NULL, NULL, '6', '18', '15', NULL, 'Garcia', 'Angela', 'Villanueva', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'person195@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 63.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-08-11', 1),
 (196, NULL, 0, NULL, NULL, NULL, '22', '10', '37', NULL, 'Rivera', 'Luis', 'Perez', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'person196@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 39.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2022-03-14', 1),
 (197, NULL, 1, NULL, NULL, NULL, '45', '4', '47', NULL, 'Domingo', 'Victor', 'Reyes', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'person197@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 78.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2020-09-05', 1),
-(198, NULL, 0, NULL, NULL, NULL, '15', '51', '15', NULL, 'Aquino', 'Andrea', 'Garcia', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2025-09-27', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'person198@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 54.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2025-02-08', 1),
+(198, NULL, 0, NULL, NULL, NULL, '15', '51', '15', NULL, 'Aquino', 'Andrea', 'Garcia', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2000-01-01', 25, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'person198@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 54.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2025-02-08', 1),
 (199, NULL, 1, NULL, NULL, NULL, '34', '15', '29', NULL, 'Santos', 'Daniel', 'Lopez', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'person199@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 88.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-06-24', 1),
 (200, NULL, 0, NULL, NULL, NULL, '42', '14', '53', NULL, 'Cruz', 'Elena', 'Navarro', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'person200@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 46.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2021-01-17', 1),
 (307, '2025100201_1by1_2025.png', 0, 'Undergraduate', 'Freshman (First Year)', 'Senior High School Graduate', '29', '15', '14', 'First Year', 'Montano', 'Mark Anthony', 'Placido', '', 'Mark', '5\'11', '65kg', '1234567890', 0, 0, 0, '', '', '2025-09-11', 21, 'Manila, Philippines', 'Tagalog, English', 'FILIPINO', 'Catholic', 'Single', 'None', '+639953242510', 'montano.ma.bsinfotech@gmail.com', '19 G Dona yayang Street Libis', 'Barangay 10', '4100', 'National Capital Region (NCR)', 'Metro Manila, Fourth District', 'Pasay City', 'DSWD123456', 0, '19 G Dona yayang Street Libis', 'Barangay 10', '4100', 'National Capital Region (NCR)', 'Metro Manila, Fourth District', 'Pasay City', 'DSWD123456', 1, 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 0, 'Montano', 'Antonia', 'Placido', '', 'Janey', 1, '', '', '', '', '', '09221234567', 'Accountant', 'XYZ Corp', '100000', 'montano.ma.bsinfotech@gmail.com', 'Mother', 'Montano', 'Antonia', 'Placido', '', 'Janey', '19 G Dona yayang Street Libis', '09953242510', 'montano.ma.bsinfotech@gmail.com', '80,000 to 135,000', 'High School/Junior High School', 'Rizal High School', 'Pasig City', 'STEM', 'With Honors', 90.00, 2022, 'Senior High School', 'Rizal High School', 'Rizal High School', 'Rizal High School', 'with Honors', 90.00, 2022, 'Science, Technology, Engineering, and Mathematics (STEM)', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 1, '11/09/2025', 1),
@@ -2387,7 +2498,8 @@ INSERT INTO `person_table` (`person_id`, `profile_img`, `campus`, `academicProgr
 (328, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1),
 (329, '2025100220_1by1_2025.png', 1, 'Techvoc', 'Freshman (First Year)', 'ALS Passer', '16', '12', '17', 'First Year', 'Tamad', 'Juan', 'J', '', 'GNASJGN', '5\'11', '60', '12345678', 0, 0, 0, '', '', '2003-06-26', 51, 'gvdsg', 'fsdf', 'BOLIVIAN', 'Christian', 'Single', 'Bagobo', '4567890', 'markmontano0626@gmail.com', 'fsdfgdrfhfgjfg', 'Dalid', 'khjldsafas', 'Region VIII (Eastern Visayas)', 'Eastern Samar', 'Oras', 'fsaffs', 0, 'fsdfgdrfhfgjfg', 'Dalid', 'khjldsafas', 'Region VIII (Eastern Visayas)', 'Eastern Samar', 'Oras', 'fsaffs', 0, 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 'Cousin', 'Parker', 'gsdgsd', 'gdfjghkiju', '', 'fsdgsdgsd', '789 Recto Av', 'safasf', 'hrfthsdgas', '80,000 and below', 'Senior High School', 'gfdhfg', 'gsdgsdg', 'fasf', 'fsaf', 100.00, 90, 'Senior High School', 'fasf', 'fasf', 'fsaf', '90', 100.00, 2000, 'Information and Communications Technology (ICT)', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 1, '2025-10-03', 1),
 (330, '2025100221_1by1_2025.jpg', 1, 'Undergraduate', 'Freshman (First Year)', 'ALS Passer', '3', '7', '8', 'First Year', 'Pedro', 'Penduco', 'Juan', '', 'fsa', '154', '40', '21353112', 0, 0, 0, '', '', '2003-10-07', 25, 'Manila', 'Tagalog', 'BRUNEI', 'Aglipay', 'Single', 'Bangon', '5125215125', 'markmontano0626@gmail.com', 'FASGASG', 'Malayo Sur', '1115', 'Region VII (Central Visayas)', 'Bohol', 'Cortes', 'RASRAS', 0, 'FASGASG', 'Malayo Sur', '1115', 'Region VII (Central Visayas)', 'Bohol', 'Cortes', 'RASRAS', 0, 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 'Brother/Sister', 'fsfas', 'fsaf', 'fasf', '', 'dfhdf', 'fasfasfa', '215264', 'markmontano522@gmail.com', '80,000 to 135,000', 'Senior High School', 'asgsag', 'sagasg', 'gsg', 'sgasg', 90.00, 2000, 'Senior High School', 'sgasg', 'sagsa', 'gasg', 'sagd', 85.00, 2008, 'Information and Communications Technology (ICT)', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 1, '2025-10-07', 1),
-(331, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1);
+(331, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1),
+(332, '2025100223_1by1_2025.jpg', 0, 'Techvoc', 'Freshman (First Year)', 'Senior High School Graduating Student', '4', '1', '4', 'First Year', 'Montano', 'Bago', 'Placido', '', 'Johnny', '165', '53', 'No LRN Number', 0, 0, 0, '', '', '2000-10-12', 22, 'Manila, Philippines', 'Tagalog, English', 'COSTA RICAN', 'Baptist', 'Married', 'Bolinao', '+639953242510', 'montano.ma.bsinfotech@gmail.com', '19 G Dona yayang Street Libis', 'Balidbid', '4100', 'Region I (Ilocos Region)', 'Ilocos Sur', 'Salcedo (Baugen)', 'DSWD1234567', 0, '19 G Dona yayang Street Libis', 'Balidbid', '4100', 'Region I (Ilocos Region)', 'Ilocos Sur', 'Salcedo (Baugen)', 'DSWD1234567', 0, 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 'Brother/Sister', 'Montano', 'Mark Anthony', 'Placido', '', 'Benny', '19 G Dona yayang Street Libis', '09953242510', 'montano.ma.bsinfotech@gmail.com', '80,000 and below', 'High School/Junior High School', 'f', 'Pasig City', 'STEM', 'With Honors', 100.00, 2000, 'High School/Junior High School', 'NTC', 'Mendiola', 'BSIT', 'With high honor', 999.99, 2000, 'Home Economics (HE)', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 1, '2025-10-09', 1);
 
 -- --------------------------------------------------------
 
@@ -2415,7 +2527,8 @@ INSERT INTO `requirements_table` (`id`, `description`, `short_label`, `label`, `
 (4, 'Certificate belonging to Graduating Class', 'CBGC', NULL, 'Regular', 1),
 (5, 'Copy of Vaccine Card (1st and 2nd Dose)', 'CVC', NULL, 'Medical', 1),
 (32, 'THESIS PURPOSES', 'TP', NULL, 'Regular', 1),
-(35, 'INFORMATION TECHNOLOGY', 'TH', NULL, 'Others', 1);
+(35, 'INFORMATION TECHNOLOGY', 'TH', NULL, 'Others', 1),
+(36, 'bagoto', 'bg', NULL, 'Regular', 1);
 
 -- --------------------------------------------------------
 
@@ -2435,7 +2548,7 @@ CREATE TABLE `requirement_uploads` (
   `document_status` varchar(255) DEFAULT NULL,
   `missing_documents` varchar(255) DEFAULT NULL,
   `registrar_status` int(11) DEFAULT NULL,
-  `submitted_medical` int(11) DEFAULT NULL,
+  `submitted_medical` int(11) DEFAULT 0,
   `created_at` datetime DEFAULT current_timestamp(),
   `last_updated_by` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -2480,9 +2593,9 @@ INSERT INTO `requirement_uploads` (`upload_id`, `requirements_id`, `person_id`, 
 (156, 2, 61, NULL, '2025100061_Form138_2025.pdf', 'Certifate_of_registration (2).pdf', NULL, 1, 'Documents Verified & ECAT', NULL, NULL, NULL, '2025-09-16 01:16:34', '61'),
 (157, 3, 61, NULL, '2025100061_GoodMoralCharacter_2025.jpg', 'Purple and White Boxes Work Schedule Planner.jpg', NULL, 2, 'Documents Verified & ECAT', NULL, NULL, NULL, '2025-09-16 01:26:34', '61'),
 (158, 4, 61, NULL, '2025100061_CertificateOfGraduatingClass_2025.pdf', 'MONTAÃ?O.pdf', NULL, 2, 'Documents Verified & ECAT', NULL, NULL, NULL, '2025-09-16 01:26:48', '61'),
-(159, 1, 61, NULL, '2025100061_BirthCertificate_2025.pdf', 'Certifate_of_registration (2).pdf', '75% OF ATTENDANCE IS NEEDED FOR TRANSFEREE', 0, NULL, NULL, NULL, NULL, '2025-09-16 01:27:56', '61'),
+(159, 1, 61, NULL, '2025100061_BirthCertificate_2025.pdf', 'Certifate_of_registration (2).pdf', '75% OF ATTENDANCE IS NEEDED FOR TRANSFEREE', 0, 'Documents Verified & ECAT', NULL, NULL, NULL, '2025-09-16 01:27:56', '61'),
 (160, 1, 309, NULL, '2025100203_BirthCertificate_2025.jpg', 'resize-17567036981757482186PurpleandWhiteBoxesWorkSchedulePlanner.jpg', 'Have failing Grades', 0, 'Documents Verified & ECAT', NULL, NULL, NULL, '2025-09-16 01:29:50', '61'),
-(161, 5, 61, NULL, '2025100061_VaccineCard_2025.jpg', 'my formal pic.jpg', NULL, 0, 'On process', NULL, NULL, NULL, '2025-09-16 01:31:17', '61'),
+(161, 5, 61, NULL, '2025100061_VaccineCard_2025.jpg', 'my formal pic.jpg', NULL, 0, 'Documents Verified & ECAT', NULL, NULL, NULL, '2025-09-16 01:31:17', '61'),
 (168, 1, 312, NULL, '2025100205_BirthCertificate_2025.jpg', 'my formal pic.jpg', '75% OF ATTENDANCE IS NEEDED FOR TRANSFEREE', 1, 'Documents Verified & ECAT', '[]', NULL, NULL, '2025-09-16 12:08:59', '1'),
 (169, 2, 312, NULL, '2025100205_Form138_2025.pdf', 'Certifate_of_registration (2).pdf', 'Birth Certificate with Sarical Surname', 1, 'Documents Verified & ECAT', '[]', NULL, NULL, '2025-09-16 12:09:03', '1'),
 (170, 3, 312, NULL, '2025100205_GoodMoralCharacter_2025.pdf', 'Mark.pdf', 'Birth Certificate with Sarical Surname', 1, 'Documents Verified & ECAT', '[]', NULL, NULL, '2025-09-16 12:09:06', '1'),
@@ -2518,13 +2631,20 @@ INSERT INTO `requirement_uploads` (`upload_id`, `requirements_id`, `person_id`, 
 (295, 17, 1, NULL, '2025100001_F138_2025.pdf', 'INITITIAL-PROPOSAL-DOCUMENT.pdf', NULL, 0, NULL, NULL, NULL, NULL, '2025-10-09 19:12:40', NULL),
 (296, 18, 1, NULL, '2025100001_CGMC_2025.pdf', 'admissionservices.pdf', NULL, 0, NULL, NULL, NULL, NULL, '2025-10-09 19:12:55', NULL),
 (297, 21, 1, NULL, '2025100001_PSA_2025.pdf', 'INITIAL-PRESENTATION-RUBRICS-SYSARCH2-4B.docx.pdf', NULL, 0, NULL, NULL, NULL, NULL, '2025-10-09 19:13:05', NULL),
-(315, 1, 330, NULL, '2025100221_PSA_2025.pdf', 'ProgramEvaluationSample.pdf', 'NO COURSE APPLIED AND NO DOCUMENTS UPLOADED', 1, 'Disapproved / Program Closed', NULL, NULL, NULL, '2025-10-09 19:51:32', '61'),
-(316, 2, 330, NULL, '2025100221_F138_2025.pdf', 'ProgramEvaluationSample.pdf', NULL, 2, 'Disapproved / Program Closed', NULL, NULL, NULL, '2025-10-09 19:51:34', '61'),
-(317, 3, 330, NULL, '2025100221_CGMC_2025.pdf', 'ProgramEvaluationSample.pdf', NULL, 2, 'Disapproved / Program Closed', NULL, NULL, NULL, '2025-10-09 19:51:37', '61'),
-(318, 4, 330, NULL, '2025100221_CBGC_2025.pdf', 'ProgramEvaluationSample.pdf', NULL, 2, 'Disapproved / Program Closed', NULL, NULL, NULL, '2025-10-09 19:51:40', '61'),
-(319, 5, 330, NULL, '2025100221_CVC_2025.pdf', 'ProgramEvaluationSample.pdf', NULL, 1, 'Disapproved / Program Closed', NULL, NULL, NULL, '2025-10-09 19:51:52', '61'),
-(320, 32, 330, NULL, '2025100221_TP_2025.pdf', 'exampermit.pdf', NULL, 1, 'Disapproved / Program Closed', NULL, NULL, NULL, '2025-10-09 20:24:57', '61'),
-(324, 35, 330, NULL, '2025100221_TH_2025.pdf', 'ProgramEvaluationSample.pdf', NULL, 2, 'Disapproved / Program Closed', NULL, NULL, NULL, '2025-10-10 01:36:04', '61');
+(315, 1, 330, 1, '2025100221_PSA_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 1, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-09 19:51:32', '61'),
+(316, 2, 330, 1, '2025100221_F138_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 2, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-09 19:51:34', '61'),
+(317, 3, 330, 1, '2025100221_CGMC_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 2, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-09 19:51:37', '61'),
+(318, 4, 330, 1, '2025100221_CBGC_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 2, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-09 19:51:40', '61'),
+(319, 5, 330, 1, '2025100221_CVC_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 1, 'Documents Verified & ECAT', '[]', 1, 1, '2025-10-09 19:51:52', '61'),
+(320, 32, 330, 1, '2025100221_TP_2025.pdf', 'exampermit.pdf', '1', 1, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-09 20:24:57', '61'),
+(324, 35, 330, 1, '2025100221_TH_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 2, 'Documents Verified & ECAT', '[]', 1, 1, '2025-10-10 01:36:04', '61'),
+(325, 1, 332, 1, '2025100223_PSA_2025.pdf', 'INITIAL-PRESENTATION-RUBRICS-SYSARCH2-4B.docx.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-10 07:35:42', NULL),
+(326, 2, 332, 1, '2025100223_F138_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-10 07:35:45', NULL),
+(327, 3, 332, 1, '2025100223_CGMC_2025.pdf', 'officeoftheregistrar.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-10 07:35:48', NULL),
+(328, 4, 332, 1, '2025100223_CBGC_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-10 07:35:50', NULL),
+(329, 32, 332, 1, '2025100223_TP_2025.pdf', 'examinationpermit.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-10 07:35:53', NULL),
+(330, 5, 332, 1, '2025100223_CVC_2025.pdf', 'admissionformprocess.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, 1, '2025-10-10 07:35:56', NULL),
+(331, 35, 332, 1, '2025100223_TH_2025.pdf', 'admissionservices.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-10 07:36:00', NULL);
 
 -- --------------------------------------------------------
 
@@ -2769,7 +2889,8 @@ INSERT INTO `user_accounts` (`user_id`, `person_id`, `email`, `password`, `role`
 (221, 328, 'george@gmail.coom', '$2b$10$MH0EAO4jvvdCJzzEXTwM7ehc6giPY1py5wDOsXc359lH1vSJGZAty', 'applicant', NULL),
 (222, 329, 'barny@gmail.com', '$2b$10$KvRKLNTtmcCfY76VGvx.rOOORpmeJXVZ6oOujQAIRAVvGfllP.SK6', 'applicant', NULL),
 (223, 330, 'eunice@gmail.com', '$2b$10$fVw5.lrwgg1lk5MHhf1lLOEs6p38M6F/S0eXIOwHwvs0z4If9ccF6', 'applicant', NULL),
-(224, 331, 'lalamo@gmail.com', '$2b$10$jub2wV16/p66BljMKo7iV.5abZQBEoSPxgaLSAnUsPT6JiXYR/COO', 'applicant', NULL);
+(224, 331, 'lalamo@gmail.com', '$2b$10$jub2wV16/p66BljMKo7iV.5abZQBEoSPxgaLSAnUsPT6JiXYR/COO', 'applicant', NULL),
+(225, 332, 'bago@gmail.com', '$2b$10$T6/hFNevYC15I93mtAhkBeJKsZ1J.3MoDo81ZMDUkRM5lYqZJbgym', 'applicant', NULL);
 
 --
 -- Indexes for dumped tables
@@ -2832,12 +2953,6 @@ ALTER TABLE `interview_exam_schedule`
   ADD PRIMARY KEY (`schedule_id`);
 
 --
--- Indexes for table `medical_requirements`
---
-ALTER TABLE `medical_requirements`
-  ADD PRIMARY KEY (`id`);
-
---
 -- Indexes for table `notifications`
 --
 ALTER TABLE `notifications`
@@ -2884,7 +2999,7 @@ ALTER TABLE `user_accounts`
 -- AUTO_INCREMENT for table `admission_exam`
 --
 ALTER TABLE `admission_exam`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3641;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3642;
 
 --
 -- AUTO_INCREMENT for table `announcements`
@@ -2908,7 +3023,7 @@ ALTER TABLE `entrance_exam_schedule`
 -- AUTO_INCREMENT for table `exam_applicants`
 --
 ALTER TABLE `exam_applicants`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=331;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=332;
 
 --
 -- AUTO_INCREMENT for table `faculty_evaluation_table`
@@ -2920,7 +3035,7 @@ ALTER TABLE `faculty_evaluation_table`
 -- AUTO_INCREMENT for table `interview_applicants`
 --
 ALTER TABLE `interview_applicants`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=219;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=220;
 
 --
 -- AUTO_INCREMENT for table `interview_exam_schedule`
@@ -2929,46 +3044,40 @@ ALTER TABLE `interview_exam_schedule`
   MODIFY `schedule_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT for table `medical_requirements`
---
-ALTER TABLE `medical_requirements`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=653;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=783;
 
 --
 -- AUTO_INCREMENT for table `person_status_table`
 --
 ALTER TABLE `person_status_table`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1624;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1625;
 
 --
 -- AUTO_INCREMENT for table `person_table`
 --
 ALTER TABLE `person_table`
-  MODIFY `person_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=332;
+  MODIFY `person_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=333;
 
 --
 -- AUTO_INCREMENT for table `requirements_table`
 --
 ALTER TABLE `requirements_table`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- AUTO_INCREMENT for table `requirement_uploads`
 --
 ALTER TABLE `requirement_uploads`
-  MODIFY `upload_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=325;
+  MODIFY `upload_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=332;
 
 --
 -- AUTO_INCREMENT for table `user_accounts`
 --
 ALTER TABLE `user_accounts`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=225;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=226;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 09, 2025 at 08:56 PM
+-- Generation Time: Oct 12, 2025 at 05:42 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -1117,6 +1117,85 @@ INSERT INTO `faculty_evaluation_table` (`eval_id`, `prof_id`, `course_id`, `curr
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `medical_requirements`
+--
+
+CREATE TABLE `medical_requirements` (
+  `id` int(11) NOT NULL,
+  `person_id` int(11) NOT NULL,
+  `student_number` varchar(50) DEFAULT NULL,
+  `age_onset` varchar(50) DEFAULT NULL,
+  `genital_enlargement` varchar(50) DEFAULT NULL,
+  `pubic_hair` varchar(50) DEFAULT NULL,
+  `height` varchar(50) DEFAULT NULL,
+  `weight` varchar(50) DEFAULT NULL,
+  `bmi` varchar(50) DEFAULT NULL,
+  `interpretation` varchar(100) DEFAULT NULL,
+  `heart_rate` varchar(50) DEFAULT NULL,
+  `respiratory_rate` varchar(50) DEFAULT NULL,
+  `o2_saturation` varchar(50) DEFAULT NULL,
+  `blood_pressure` varchar(50) DEFAULT NULL,
+  `vision_acuity` varchar(100) DEFAULT NULL,
+  `general_survey` varchar(255) DEFAULT NULL,
+  `skin` varchar(255) DEFAULT NULL,
+  `eyes` varchar(255) DEFAULT NULL,
+  `ent` varchar(255) DEFAULT NULL,
+  `neck` varchar(255) DEFAULT NULL,
+  `heart` varchar(255) DEFAULT NULL,
+  `chest_lungs` varchar(255) DEFAULT NULL,
+  `abdomen` varchar(255) DEFAULT NULL,
+  `musculoskeletal` varchar(255) DEFAULT NULL,
+  `breast_exam` varchar(255) DEFAULT NULL,
+  `genitalia_smr` varchar(255) DEFAULT NULL,
+  `penis` varchar(255) DEFAULT NULL,
+  `dental_general_condition` varchar(100) DEFAULT NULL,
+  `dental_good_hygiene` tinyint(1) DEFAULT 0,
+  `dental_presence_of_calculus_plaque` tinyint(1) DEFAULT 0,
+  `dental_gingivitis` tinyint(1) DEFAULT 0,
+  `dental_denture_wearer_up` tinyint(1) DEFAULT 0,
+  `dental_denture_wearer_down` tinyint(1) DEFAULT 0,
+  `dental_with_braces_up` tinyint(1) DEFAULT 0,
+  `dental_with_braces_down` tinyint(1) DEFAULT 0,
+  `dental_with_oral_hygiene_reliner` tinyint(1) DEFAULT 0,
+  `dental_diabetes` tinyint(1) DEFAULT 0,
+  `dental_hypertension` tinyint(1) DEFAULT 0,
+  `dental_allergies` tinyint(1) DEFAULT 0,
+  `dental_heart_disease` tinyint(1) DEFAULT 0,
+  `dental_epilepsy` tinyint(1) DEFAULT 0,
+  `dental_mental_illness` tinyint(1) DEFAULT 0,
+  `dental_clotting_disorder` tinyint(1) DEFAULT 0,
+  `dental_upper_right` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`dental_upper_right`)),
+  `dental_upper_left` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`dental_upper_left`)),
+  `dental_lower_right` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`dental_lower_right`)),
+  `dental_lower_left` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`dental_lower_left`)),
+  `pne_mental_status_check` tinyint(1) DEFAULT 0,
+  `pne_mental_status_text` varchar(255) DEFAULT NULL,
+  `pne_sensory_check` tinyint(1) DEFAULT 0,
+  `pne_sensory_text` varchar(255) DEFAULT NULL,
+  `pne_cranial_nerve_check` tinyint(1) DEFAULT 0,
+  `pne_cranial_nerve_text` varchar(255) DEFAULT NULL,
+  `pne_cerebellar_check` tinyint(1) DEFAULT 0,
+  `pne_cerebellar_text` varchar(255) DEFAULT NULL,
+  `pne_motor_check` tinyint(1) DEFAULT 0,
+  `pne_motor_text` varchar(255) DEFAULT NULL,
+  `pne_reflexes_check` tinyint(1) DEFAULT 0,
+  `pne_reflexes_text` varchar(255) DEFAULT NULL,
+  `pne_findings_psychological` text DEFAULT NULL,
+  `pne_recommendations` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `medical_requirements`
+--
+
+INSERT INTO `medical_requirements` (`id`, `person_id`, `student_number`, `age_onset`, `genital_enlargement`, `pubic_hair`, `height`, `weight`, `bmi`, `interpretation`, `heart_rate`, `respiratory_rate`, `o2_saturation`, `blood_pressure`, `vision_acuity`, `general_survey`, `skin`, `eyes`, `ent`, `neck`, `heart`, `chest_lungs`, `abdomen`, `musculoskeletal`, `breast_exam`, `genitalia_smr`, `penis`, `dental_general_condition`, `dental_good_hygiene`, `dental_presence_of_calculus_plaque`, `dental_gingivitis`, `dental_denture_wearer_up`, `dental_denture_wearer_down`, `dental_with_braces_up`, `dental_with_braces_down`, `dental_with_oral_hygiene_reliner`, `dental_diabetes`, `dental_hypertension`, `dental_allergies`, `dental_heart_disease`, `dental_epilepsy`, `dental_mental_illness`, `dental_clotting_disorder`, `dental_upper_right`, `dental_upper_left`, `dental_lower_right`, `dental_lower_left`, `pne_mental_status_check`, `pne_mental_status_text`, `pne_sensory_check`, `pne_sensory_text`, `pne_cranial_nerve_check`, `pne_cranial_nerve_text`, `pne_cerebellar_check`, `pne_cerebellar_text`, `pne_motor_check`, `pne_motor_text`, `pne_reflexes_check`, `pne_reflexes_text`, `pne_findings_psychological`, `pne_recommendations`, `created_at`, `updated_at`) VALUES
+(3, 0, '202500001', '', '', '', '165', '56', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', NULL, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '[\"Normal\",\"Normal\",\"With Caries\",\"With Caries\",\"Pontic\",\"Other Resto Mat\",\"Other Resto Mat\",\"FT\"]', '[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]', '[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]', '[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]', 1, 'bad eyesight', 1, NULL, 1, NULL, 1, NULL, 1, NULL, 1, NULL, 'Ongoing', NULL, '2025-10-10 13:51:30', '2025-10-10 13:51:30');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `page_access`
 --
 
@@ -1461,7 +1540,30 @@ INSERT INTO `person_table` (`person_id`, `student_number`, `profile_img`, `campu
 (1356, '202500004', '-', 0, 'Undergraduate', 'Transferee', 'Transferee from other University/College', '8', '31', '50', 'Second Year', 'Camba', 'Kate Nadine ', 'Dizon', '', 'Nadz', '5\'3', '71kg', 'No LRN Number', 0, 0, 0, '', '', '37979', 21, 'Quezon City, Philippines', 'Tagalog, English', 'Filipino', 'Roman Catholic', 'Single', 'English', '9491234567', 'cambanadi.k8@gmail.com', '49 M. Dela Cruz Street', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, 'Camba', 'Norberto', 'Manansala', '', 'Balong', 0, 'College Graduate', 'AMA Computer College', 'Bachelor of Science in Computer Science', '1986', 'Villa Socorro Subdivision, Quezon City, Metro Manila', '9281234567', 'Electrician', 'Meralco', '20000', 'cambanorberto1238@gmail', 0, 'Dizon', 'Cristina', 'Cruz', '', 'Tinay', 0, 'College Undergraduate', 'University of the East', 'BS Mass Communication', '1995', '2219 Recto Ave. Sampaloc, Manila', '9207869352', 'Call center agent', 'Accenture', '25000', 'cristinacruz1238@gmail', 'Mother ', 'Dizon', 'Cristina', 'Cruz', '', 'Tinay', '49 M. Dela Cruz Street', '9207869352', 'cristinacruz1238@gmail', '80,000 and below', 'Junior High School', 'Quirino High School', '128 Molave, Project 3, Quezon City, 1102 Kalakhang Maynila', 'STEM', 'With Honors', 92.00, 2018, 'Undergraduate', 'Polytechnic University of the Philippines', '1016 Anonas, Sta. Mesa, Manila, Kalakhang Maynila', 'STEM', 'With Honors', 91.00, 2020, 'Science, Technology, Engineering, and Mathematics (STEM)', 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 'Pain relievers, calcium supplements', '', 0, 'Pfizer', '44652', 'Pfizer', '44713', 'Pfizer', '44774', 'Pfizer', '44835', 'Normal', 'Normal', 'Normal', 'Normal', '1', 0, '1', 0, '2025-10-04 10:54:28.659', 1),
 (1357, '202500005', '-', 0, 'Undergraduate', 'Transferee', 'Transferee from other University/College', '12', '6', '4', 'Second Year', 'Balana', 'Edris Jazmine', 'Hernandez', '', 'Dris', '5\'3', '68kg', '123456789012', 0, 0, 0, '', '', '38111', 21, 'Manila, Philippines', 'Tagalog, English, Bicolano', 'Filipino', 'Roman Catholic', 'Single', 'Bicolano', '9581234567', 'edrisj.balana@gmail.com', '60 S. Salvador St.', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, 'Balana', 'Randy', 'San Pascual', '', 'Rands', 0, 'College Graduate', 'Polytechnic University of the Philippines', 'Business Administration', '1990', '1016 Anonas, Sta. Mesa, Manila, Kalakhang Maynila', '9171234567', 'OFW', 'Saudi Aramco (Saudi Arabia)', '40000', 'balanarandy123@gmail', 0, 'Hernandez', 'Nora', 'Catchero', '', 'Nors', 0, 'High School Graduate', 'San Jose National High School', 'TVL', '2011', 'Antipolo City', '9773731418', 'Online seller', 'Self-employed', '8000', 'nora.catchero@gmail.com', 'Mother ', 'Hernandez', 'Nora', 'Catchero', '', 'Nors', '60 S. Salvador St.', '9773731418', 'nora.catchero@gmail.com', '80,000 and below', 'Junior High School', 'San Jose National High School', 'Antipolo City', 'HUMSS', 'With Honors', 95.00, 2019, 'Undergraduate', 'ICCT Colleges', 'ICCT Bldg. V.V. Soliven Ave. II, Cainta, Rizal, Philippines 1900', 'HUMSS', 'With Honors', 94.00, 2021, 'Humanities and Social Sciences (HUMSS)', 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 'Antibiotics, cough syrup, vitamins', '', 0, 'Pfizer', '44648', 'Pfizer', '44709', 'Pfizer', '44770', 'Pfizer', '44832', 'Normal', 'Normal', 'Normal', 'Normal', '1', 0, '1', 0, '2025-10-04 10:54:28.677', 1),
 (1358, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1),
-(1347, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Montano', 'Mark Anthony', 'Placido', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'montano.ma.bsinfotech@gmail.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2025-10-01', 1);
+(1347, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Montano', 'Mark Anthony', 'Placido', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'montano.ma.bsinfotech@gmail.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2025-10-01', 1),
+(1359, '210-05278M', '', 0, '', '', '', '', '', '', 'Fourth Year', 'VILLEGAS', 'KENNETH', 'IGDALINO', '-', '', '', '', '-', 0, 0, 0, '', '', '2001-10-29', 0, 'RIZAL MEDICAL CENTER, PASIG CITY', '', 'FILIPINO', '', 'Single', 'None', '9056134399', 'kennethvillegas978@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '', '-', '-', '', '997554230', 'merchandizer', '', '12000', '', 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9489746265', 'housewife', '', '', '', '', '', '', '', '', '', '', '-', '', '80,000 and below', 'SENIOR HIGH SCHOOL', 'AISAT COLLEGE', ' EMILIO AGUINALDO HWY, DASMARIñAS', 'Home Economics', '', 0.00, 88, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:04:53.578', 1),
+(1360, '210-04890M', '', 0, '', '', '', '', '', '', 'Fourth Year', 'MONTAJES', 'MARIA FE', 'MONDEJAR', '-', '', '', '', '115185050016', 0, 0, 0, '', '', '2001-09-11', 0, '058 DAANG BAKAL SITIO DEASIS PARAÑAQUE CITY', '', 'FILIPINO', '', 'Single', 'NA', '9511480690', 'kathmontajes23@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9097836215', 'DICCLAGER', '', '7660', '', 0, '', '', '', '', '', 0, '', '', '-', '-', '', 'NA', 'DOMESTIC HELPER', '', '', '', '', '', '', '', '', '', '', '-', '', '80,000 and below', 'SENIOR HIGH SCHOOL', 'PUNTURIN SENIOR HIGH SCHOOL', 'FAUSTINO ST., PUNTURIN, VALENZUELA CITY', 'HUMSS', 'NA', 90.00, 2020, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:04:53.656', 1),
+(1361, '210-04171M', '', 0, '', '', '', '', '', '', 'Fourth Year', 'PONCE', 'JHAYMELLE ROSS', 'SEVILLEJO', '-', '', '', '', '115185050016', 0, 0, 0, '', '', '2002-03-03', 0, 'PASIG CITY', '', 'FILIPINO', '', 'Single', 'None', '968693097', 'Jhaymelleponce@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '', '-', '-', '', '906226703', 'Manager', '', '25000', '', 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9659791408', 'OFW', '', '', '', '', '', '', '', '', '', '', '-', '', '80,000 and below', 'SENIOR HIGH SCHOOL', 'PASIG CATHOLIC COLLEGE', 'USTICE RAMON, R. JABSON STREET, PASIG, METRO MANILA', 'Arts And Design', 'With honor', 90.11, 2021, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:04:53.751', 1),
+(1362, '210-04153M', '', 0, '', '', '', '', '', '', 'Second Year', 'DIN', 'STEVEN JONATHAN', 'SANTOS', '-', '', '', '', '115185050016', 0, 0, 0, '', '', '2003-07-31', 0, 'STA.RITA PAMPANGA', '', 'FILIPINO', '', 'Single', 'None', '-', 'dstevenjonathan@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', 'PHILSIN COLLEGE FOUNDATION INC', 'BACHELOR OF SCIENCE NAUTICAL', '1995', '3153 R. MAGSAYSAY BLVD STA. MESA, 628, MANILA, 1016 METRO MANILA', '9289113887', 'SEAMAN', '', '27000', '', 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9363245650', 'EMPLOYEE', '', '', '', '', '', '', '', '', '', '', '-', '', '80,000 above but not more than 135,000', '', '', '', '-', '-', 0.00, 0, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:04:53.812', 1),
+(1363, '210-04151M', '', 0, '', '', '', '', '', '', 'Second Year', 'DIMACALI', 'AGAPE YODH', 'FLORES', '-', '', '', '', '115185050016', 0, 0, 0, '', '', '2003-02-02', 0, 'ST. LUKES MEDICAL CENTER', '', 'FILIPINO', '', 'Single', 'NA', '-', 'floresagape12@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9063459507', 'flower arranger', '', '12000', '', 0, '', '', '', '', '', 0, '', 'EARN SCHOOL OF VOCATIONAL', 'COMPUTER SECRETARIAN', '1998', 'ZAPOTE RD. PAMPLONA UNO, LAS PIñAS CITY', '9164397476', 'pastor', '', '', '', '', '', '', '', '', '', '', '-', '', '135,000 above but not more than 250,000', 'SENIOR HIGH SCHOOL', 'AMA COMPUTER LEARNING CENTER', '2355 LEGARDA STREET SAMPLAOC MANILA', 'TVL/ICT', 'WITH HONOR', 98.00, 2021, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:04:53.862', 1),
+(1364, '210-04147M', '', 0, '', '', '', '', '', '', 'Fourth Year', 'BUSTAMANTE', 'ERIKA ANN', 'ABUTAS', '-', '', '', '', '115185050016', 0, 0, 0, '', '', '2002-07-03', 0, 'PASIG CITY', '', 'FILIPINO', '', 'Single', 'NA', '9297191293', 'ERIKAANNBUSTAMANTE@GMAIL.COM', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9497098121', 'RETIRED', '', '-', '', 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9215626751', 'Housewife', '', '', '', '', '', '', '', '', '', '', '9215626751', '', '80,000 and below', 'SENIOR HIGH SCHOOL', 'ROOSEVELT CAINTA', 'SUMULONG HIGHWAY CAINTA', 'STEM', 'High Honors', 95.07, 2021, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:04:53.923', 1),
+(1365, '210-03312M', '', 0, '', '', '', '', '', '', 'Fourth Year', 'PASIGA', 'LIAMARRA ANDRIA', 'ESCOBIDO', '-', '', '', '', '115185050016', 0, 0, 0, '', '', '2000-12-03', 0, 'QUEZON CITY', '', 'FILIPINO', '', 'Single', 'None', '9365138715', 'pasigadrea@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9354471751', 'Pintor', '', '8000', '', 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9317738377', 'NONE', '', '', '', '', '', '', '', '', '', '', '-', '', '80,000 and below', 'SENIOR HIGH SCHOOL', 'CULIAT HIGH SCHOOL', '441 TANDANG SORA AVE.QUEZON CITY', 'Grade 10', 'none', 82.00, 2018, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:04:53.983', 1),
+(1366, '210-01616M', '', 0, '', '', '', '', '', '', 'Fourth Year', 'FABON', 'HONEY GRACE', 'FABON', '-', '', '', '', '115185050016', 0, 0, 0, '', '', '2002-10-14', 0, 'ROMBLON, ROMBLON', '', 'FILIPINO', '', 'Single', 'Bantoanon', '909100776', 'fabonhoney2114@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '', '-', '-', '', '-', '-', '', '-', '', 0, '', '', '', '', '', 0, '', '', '-', '-', '', '929163466', 'Housewife', '', '', '', '', '', '', '', '', '', '', '9122954394', '', '80,000 and below', 'SENIOR HIGH SCHOOL', 'BANTON NATIONAL HIGH SCHOOL', 'POBLACION BANTON ROMBLON', 'GAS', 'With high honor', 96.00, 2021, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:04:54.034', 1),
+(1367, '210-01605M', '', 0, '', '', '', '', '', '', 'Second Year', 'ZABALA', 'CHRISTIAN', 'VILLASIN', '-', '', '', '', '115185050016', 0, 0, 0, '', '', '2001-08-16', 0, 'DASMARINAS CITY', '', 'FILIPINO', '', 'Single', 'None', '9381292610', 'zabalaccc@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9177114824', 'n/a', '', '-', '', 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9272876587', 'house wife', '', '', '', '', '', '', '', '', '', '', '-', '', '80,000 and below', 'SENIOR HIGH SCHOOL', 'FRANCISCO E BARZAGA INTEGRATED HIGH SCHOOL', 'LAGMAY COMPOUND MEDINA VILLE, SAN JOSE, CITY OF DASMARINAS', 'arts and design', 'n/a', 88.00, 2020, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:04:54.138', 1),
+(1368, '210-01603M', '', 0, '', '', '', '', '', '', 'Fourth Year', 'YNTE', 'DANIELLE LOUISSE', 'CAZEÑAS', '-', '', '', '', '115185050016', 0, 0, 0, '', '', '2001-10-28', 0, 'MUNTINLUPA CITY', '', 'FILIPINO', '', 'Single', 'None', '9292448866', 'danielle.louisse.ynte1028@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9277989307', 'Industrial worker', '', '25000', '', 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9277989307', 'housewife', '', '', '', '', '', '', '', '', '', '', '-', '', '250,000 above but not more than 500,000', 'SENIOR HIGH SCHOOL', 'MUNTINLUPA NATIONAL HIGH SCHOOL MAIN', 'NBP RESERVATION, POBLACION, CITY OF MUNTINLUPA', 'ARTS AND DESIGN', 'NA', 87.50, 2020, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:04:54.506', 1),
+(1369, '210-01601M', '', 0, '', '', '', '', '', '', 'Fourth Year', 'YMATA', 'JOHN CARLO', 'ARAZA', '-', '', '', '', '115185050016', 0, 0, 0, '', '', '2002-10-22', 0, 'PARAñAQUE CITY', '', 'FILIPINO', '', 'Single', 'None', '906467239', 'ymatajohncarlo456@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9174620616', 'artist', '', '20000', '', 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9451953030', 'HOUSEWIFE', '', '', '', '', '', '', '', '', '', '', '-', '', '80,000 and below', 'SENIOR HIGH SCHOOL', 'OLIVAREZ COLLEGE PARAñAQUE', 'BRGY NINOY AQUINO', 'STEM', '-', 87.25, 2020, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:04:54.608', 1),
+(1370, '206-0554', '', 0, '', '', '', '', '', '', 'Fourth Year', 'MONTUYA', 'CARLA', 'S', '-', '', '', '', '136908060650', 0, 0, 0, '', '', '2000-09-24', 0, 'ALABANG MUNTINLUPA ', '', 'FILIPINO', '', 'Single', 'None', '9604414550', 'carlamontuya3@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '', '-', '-', '', 'N/A', 'N/A', '', '-', '', 0, '', '', '', '', '', 0, '', '', '-', '-', '', 'N/A', 'N/A', '', '', '', '', '', '', '', '', '', '', '-', '', '80,000 and below', 'SENIOR HIGH SCHOOL', 'APEC SCHOOLS MUNTINLUPA', 'NAVS BLDG., NATIONAL ROAD (OR MANILA SOUTH ROAD) BAYANAN MUNTINLUPA CITY', 'Accountancy', 'N/A', 79.00, 2019, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:11:51.103', 1),
+(1371, '200-0204', '', 0, '', '', '', '', '', '', 'Third Year', 'MENDOZA', 'MARK CHRISTIAN', 'POSTRE', '-', '', '', '', '-', 0, 0, 0, '', '', '2001-12-05', 0, 'SUCAT MUNTINLUPA CITY', '', 'FILIPINO', '', 'Single', 'Agta', '9171925084', '-', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '-', '', 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '', '', '', '', '', '', '', '', '', '-', '', '-', '', '', '', '-', '-', 0.00, 0, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:11:51.150', 1),
+(1372, '200-0196', '', 0, '', '', '', '', '', '', 'Third Year', 'APARRI', 'MARC ROBERT', 'MONSING', '-', '', '', '', '-', 0, 0, 0, '', '', '2002-02-08', 0, 'EAST AVENUE MEDICAL CENTER', '', 'FILIPINO', '', 'Single', 'Agta', '-', ' ', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '-', '', 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '', '', '', '', '', '', '', '', '', '-', '', '9272298453', '', '', '', '-', '-', 0.00, 0, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:11:51.201', 1),
+(1373, '200-0184', '', 0, '', '', '', '', '', '', 'Third Year', 'BAGAS', 'IRISH', 'TEJERO', '-', '', '', '', '-', 0, 0, 0, '', '', '2000-08-27', 0, 'PAYATAS', '', 'FILIPINO', '', 'Single', 'Agta', '-', ' ', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '-', '', 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '', '', '', '', '', '', '', '', '', '-', '', '-', '', '', '', '-', '-', 0.00, 0, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:11:51.263', 1),
+(1374, '200-0163', '', 0, '', '', '', '', '', '', 'Third Year', 'DE GUZMAN', 'CHRISTINE JOY', 'NIETES', '-', '', '', '', '-', 0, 0, 0, '', '', '2001-11-29', 0, 'MANILA', '', 'FILIPINO', '', 'Single', 'Agta', '-', '-', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '-', '', 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '', '', '', '', '', '', '', '', '', '-', '', '-', '', '', '', '-', '-', 0.00, 0, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:11:51.345', 1),
+(1375, '200-0158', '', 0, '', '', '', '', '', '', 'Fourth Year', 'TUBONGBANUA', 'JOSHUA', 'N.A', '-', '', '', '', '-', 0, 0, 0, '', '', '2001-02-18', 0, 'QUEZON CITY', '', 'FILIPINO', '', 'Single', 'Agta', '9773462695', '-', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '-', '', 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '', '', '', '', '', '', '', '', '', '-', '', '-', '', '', '', '-', '-', 0.00, 0, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:11:51.394', 1),
+(1376, '200-0157', '', 0, '', '', '', '', '', '', 'Fourth Year', 'SANCHEZ', 'ZHERRY RIAH', 'ALEJANDRO', '-', '', '', '', '-', 0, 0, 0, '', '', '2001-10-31', 0, 'MANDALUYONG CITY', '', 'FILIPINO', '', 'Single', 'None', '9615103321', 'zherryriaha.sanchez@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '', '-', '-', '', '-', '-', '', '-', '', 0, '', '', '', '', '', 0, '', '', '-', '-', '', '9477527861', 'STOREKEEPER', '', '', '', '', '', '', '', '', '', '', '-', '', '80,000 and below', 'SENIOR HIGH SCHOOL', '', '', '-', '-', 0.00, 0, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:11:51.545', 1),
+(1377, '200-0154', '', 0, '', '', '', '', '', '', 'Fourth Year', 'DELA ROSA', 'JOSHUA', 'VELASQUEZ', '-', '', '', '', '-', 0, 0, 0, '', '', '2002-01-02', 0, 'CALOOCAN CITY', '', 'FILIPINO', '', 'Single', 'Agta', '-', 'Delajoshua265@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '-', '', 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '', '', '', '', '', '', '', '', '', '-', '', '-', '', '', '', '-', '-', 0.00, 0, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:11:51.650', 1),
+(1378, '200-0153', '', 0, '', '', '', '', '', '', 'Second Year', 'ALOTA', 'JOHN LOUIE', 'LINCE', '-', '', '', '', '-', 0, 0, 0, '', '', '1999-12-26', 0, 'QUEZON CITY', '', 'FILIPINO', '', 'Single', 'Agta', '-', ' alotajohnlouie6@gmail.com', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '-', '', 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '', '', '', '', '', '', '', '', '', '-', '', '9202678530', '', '', '', '-', '-', 0.00, 0, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:11:51.723', 1),
+(1379, '200-0152', '', 0, '', '', '', '', '', '', 'Third Year', 'DIFUNTORUM', 'RICA MAE', 'MENDOZA', '-', '', '', '', '-', 0, 0, 0, '', '', '2002-02-02', 0, 'SAN ROQUE 1 SAN JOSE OCCIDENTAL MINDORO', '', 'FILIPINO', '', 'Single', 'Agta', '-', '-', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '-', '', 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '', '', '', '', '', '', '', '', '', '-', '', '-', '', '', '', '-', '-', 0.00, 0, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:11:51.795', 1),
+(1380, '200-0145', '', 0, '', '', '', '', '', '', 'Fourth Year', 'SOLTES', 'EIDDERF JAMES', 'ADANTE', '-', '', '', '', '-', 0, 0, 0, '', '', '2002-07-05', 0, 'ANTIPOLO CITY', '', 'FILIPINO', '', 'Single', 'Agta', '-', '-', '', '', '', '', '', '', '', 0, '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '-', '', 0, '', '', '', '', '', 0, '', '-', '-', '-', '-', '', '', '', '', '', '', '', '', '', '', '', '', '-', '', '-', '', '', '', '-', '-', 0.00, 0, '', '', '', '', '', 0.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2025-10-11 15:11:51.912', 1),
+(1381, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -1709,18 +1811,25 @@ INSERT INTO `program_tagging_table` (`program_tagging_id`, `curriculum_id`, `yea
 
 CREATE TABLE `requirements_table` (
   `id` int(11) NOT NULL,
-  `description` varchar(255) NOT NULL
+  `description` varchar(255) NOT NULL,
+  `short_label` varchar(255) DEFAULT NULL,
+  `label` varchar(255) DEFAULT NULL,
+  `category` varchar(50) DEFAULT 'Regular',
+  `is_verifiable` tinyint(1) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `requirements_table`
 --
 
-INSERT INTO `requirements_table` (`id`, `description`) VALUES
-(1, 'Original and Photocopy of high school report card (form 138) duly signed by the school Principal and/or Registrar'),
-(2, 'Original and Photocopy of Certificate of Good Moral Character'),
-(3, 'Original and Photocopy of NSO Birth Certificate'),
-(4, 'Certification from School Principal and/or Registrar with School\'s dry seal that no copy of applicant\'s form 137 has been sent to other College or University');
+INSERT INTO `requirements_table` (`id`, `description`, `short_label`, `label`, `category`, `is_verifiable`) VALUES
+(1, 'PSA Birth Certificate', 'PSA', NULL, 'Regular', 1),
+(2, 'Form 138 (4th Quarter / No failing Grades)', 'F138', NULL, 'Regular', 1),
+(3, 'Certificate of Good Moral Character', 'CGMC', NULL, 'Regular', 1),
+(4, 'Certificate belonging to Graduating Class', 'CBGC', NULL, 'Regular', 1),
+(5, 'Copy of Vaccine Card (1st and 2nd Dose)', 'CVC', NULL, 'Medical', 1),
+(32, 'THESIS PURPOSES', 'TP', NULL, 'Regular', 1),
+(35, 'INFORMATION TECHNOLOGY', 'TH', NULL, 'Others', 1);
 
 -- --------------------------------------------------------
 
@@ -2070,7 +2179,29 @@ INSERT INTO `student_numbering_table` (`id`, `student_number`, `person_id`) VALU
 (97, '202500002', 1354),
 (98, '202500003', 1355),
 (99, '202500004', 1356),
-(100, '202500005', 1357);
+(100, '202500005', 1357),
+(101, '210-05278M', 1359),
+(102, '210-04890M', 1360),
+(103, '210-04171M', 1361),
+(104, '210-04153M', 1362),
+(105, '210-04151M', 1363),
+(106, '210-04147M', 1364),
+(107, '210-03312M', 1365),
+(108, '210-01616M', 1366),
+(109, '210-01605M', 1367),
+(110, '210-01603M', 1368),
+(111, '210-01601M', 1369),
+(112, '206-0554', 1370),
+(113, '200-0204', 1371),
+(114, '200-0196', 1372),
+(115, '200-0184', 1373),
+(116, '200-0163', 1374),
+(117, '200-0158', 1375),
+(118, '200-0157', 1376),
+(119, '200-0154', 1377),
+(120, '200-0153', 1378),
+(121, '200-0152', 1379),
+(122, '200-0145', 1380);
 
 -- --------------------------------------------------------
 
@@ -2281,12 +2412,13 @@ INSERT INTO `user_accounts` (`id`, `person_id`, `employee_id`, `profile_picture`
 (70, 57, NULL, NULL, 'student', NULL, NULL, NULL, 'nathan.reed57@example.com', '$2b$10$jnUt93mOT7dY3lOJ7GAkMutqEzQIg3FR42FBIs.CRiYbZyrD0NCly', 0, NULL),
 (71, 59, NULL, NULL, 'student', NULL, NULL, NULL, 'levi.morgan59@example.com', '$2b$10$b9kBNyc6ZfQLV1TIB2Jm5.NSQhp8YsQMItIxnJTA6otBZWuoYd6lS', 0, NULL),
 (72, 60, NULL, NULL, 'student', NULL, NULL, NULL, 'mecasio.a.bsinfotech@gmail.com', '$2b$10$mgM73SADDUd.J5AZmNh38.0t9LQaQLbpQC/fCNYGH/1dB.KRy567q', 1, NULL),
-(73, 61, '224-06342M', '61_profile.jpg', 'registrar', 'Montano', 'Placido', 'Mark Anthony', 'markmontano522@gmail.com', '$2b$10$1z0TPyKFo6qtCrVAaA1D4e3qANATLI.pyTLqZinmmT8sF2zMALkDu', 1, 5),
+(73, 61, '224-06342M', 'undefined_profile.jpg', 'registrar', 'Montano', 'Placido', 'Mark Anthony', 'markmontano522@gmail.com', '$2b$10$eUcFSQXtFxPNdj7vR/UVCu0Of0Y/CszW7zxQnmKj2x0.akxOQJIZi', 1, 5),
 (74, 306, NULL, NULL, 'student', NULL, NULL, NULL, 'delacruz.lc.bsinfotech@gmail.com', '$2b$10$0euJr9pUR.su/PpmOIENd..YKBEZCP/aBsKhjyfnmWsE1kJyRb56a', NULL, NULL),
 (75, 307, NULL, NULL, 'student', NULL, NULL, NULL, 'montano.ma.bsinfotech@gmail.com', '$2b$10$KtKN9/cT9fuTOPJzEe6TLOSkcMF61D.WIN8Mh5p2l40f2aLH2SXna', NULL, NULL),
 (76, 309, NULL, NULL, 'student', NULL, NULL, NULL, 'montano.ma.bsinfotech@gmail.com', '$2b$10$wzhCvWPfpU.hKrvkpf/m..LDAv4lbMSTXzHWsxliegtvNB3AXoR9u', NULL, NULL),
 (77, 323, NULL, NULL, 'student', NULL, NULL, NULL, 'montano.ma.bsinfotech@gmail.com', '$2b$10$XnfO0iS1WJD.TN75/oesJ.vKbrYdueEa65axVeSwraKm7OMZb/wZG', NULL, NULL),
-(78, 1358, NULL, NULL, 'registrar', 'Pedro', 'Juan', 'Penduco', 'markmontano111@gmail.com', '$2b$10$uk40j.VZLXGZClaAd3Upr.I7dDtu2y05KNO7H9y18Wf41vzT5Y8T6', 1, 2);
+(78, 1358, NULL, NULL, 'registrar', 'Pedro', 'Juan', 'Penduco', 'markmontano111@gmail.com', '$2b$10$uk40j.VZLXGZClaAd3Upr.I7dDtu2y05KNO7H9y18Wf41vzT5Y8T6', 1, 2),
+(79, 1381, '111111', NULL, 'registrar', 'Dhani', 'D. ', 'San Jose', 'disanjose@gmail.com', '$2b$10$gT9D98Juy/tht8U.ZIUwyecnp4BPpOECKwzVuR6CvYw6UkxQmnHdO', 1, 3);
 
 -- --------------------------------------------------------
 
@@ -2417,6 +2549,12 @@ ALTER TABLE `enrolled_subject`
 --
 ALTER TABLE `faculty_evaluation_table`
   ADD PRIMARY KEY (`eval_id`);
+
+--
+-- Indexes for table `medical_requirements`
+--
+ALTER TABLE `medical_requirements`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `page_access`
@@ -2628,6 +2766,12 @@ ALTER TABLE `enrolled_subject`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=733;
 
 --
+-- AUTO_INCREMENT for table `medical_requirements`
+--
+ALTER TABLE `medical_requirements`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
 -- AUTO_INCREMENT for table `period_status`
 --
 ALTER TABLE `period_status`
@@ -2649,7 +2793,7 @@ ALTER TABLE `person_status_table`
 -- AUTO_INCREMENT for table `person_table`
 --
 ALTER TABLE `person_table`
-  MODIFY `person_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1359;
+  MODIFY `person_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1382;
 
 --
 -- AUTO_INCREMENT for table `prof_table`
@@ -2673,7 +2817,7 @@ ALTER TABLE `program_tagging_table`
 -- AUTO_INCREMENT for table `requirements_table`
 --
 ALTER TABLE `requirements_table`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 --
 -- AUTO_INCREMENT for table `requirement_uploads`
@@ -2733,7 +2877,7 @@ ALTER TABLE `student_grade_overall_table`
 -- AUTO_INCREMENT for table `student_numbering_table`
 --
 ALTER TABLE `student_numbering_table`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=101;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=123;
 
 --
 -- AUTO_INCREMENT for table `student_status_table`
@@ -2751,7 +2895,7 @@ ALTER TABLE `time_table`
 -- AUTO_INCREMENT for table `user_accounts`
 --
 ALTER TABLE `user_accounts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=79;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=80;
 
 --
 -- AUTO_INCREMENT for table `year_level_table`
