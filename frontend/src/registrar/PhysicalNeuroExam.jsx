@@ -2,19 +2,25 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import {
     Box,
-    Typography,
     TextField,
-    Grid,
-    Checkbox,
-    FormControlLabel,
-    Paper,
-    Card,
+    Typography,
     Button,
+    Grid,
+    Card,
+    TableContainer,
+    TableHead,
+    TableCell,
+    TableRow,
+    FormControlLabel,
+    Checkbox,
     Container,
+    Paper,
+    Table,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-
-// ✅ Icons
+import SaveIcon from '@mui/icons-material/Save';
+import { motion } from "framer-motion";
+import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
 import SchoolIcon from '@mui/icons-material/School';
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import PersonIcon from "@mui/icons-material/Person";
@@ -27,6 +33,167 @@ import SearchIcon from "@mui/icons-material/Search";
 
 const PhysicalNeuroExam = () => {
     const [studentNumber, setStudentNumber] = useState("");
+    const [person, setPerson] = useState({
+        profile_img: "",
+        campus: "",
+        academicProgram: "",
+        classifiedAs: "",
+        applyingAs: "",
+        program: "",
+        program2: "",
+        program3: "",
+        yearLevel: "",
+        last_name: "",
+        first_name: "",
+        middle_name: "",
+        extension: "",
+        nickname: "",
+        height: "",
+        weight: "",
+        lrnNumber: "",
+        nolrnNumber: "",
+        gender: "",
+        pwdType: "",
+        pwdId: "",
+        birthOfDate: "",
+        age: "",
+        birthPlace: "",
+        languageDialectSpoken: "",
+        citizenship: "",
+        religion: "",
+        civilStatus: "",
+        tribeEthnicGroup: "",
+        cellphoneNumber: "",
+        emailAddress: "",
+        presentStreet: "",
+        presentBarangay: "",
+        presentZipCode: "",
+        presentRegion: "",
+        presentProvince: "",
+        presentMunicipality: "",
+        presentDswdHouseholdNumber: "",
+        sameAsPresentAddress: "",
+        permanentStreet: "",
+        permanentBarangay: "",
+        permanentZipCode: "",
+        permanentRegion: "",
+        permanentProvince: "",
+        permanentMunicipality: "",
+        permanentDswdHouseholdNumber: "",
+    });
+
+    const [selectedPerson, setSelectedPerson] = useState(null);
+    const [userID, setUserID] = useState("");
+    const [user, setUser] = useState("");
+    const [userRole, setUserRole] = useState("");
+    const queryParams = new URLSearchParams(location.search);
+    const queryPersonId = queryParams.get("person_id")?.trim() || "";
+    const [explicitSelection, setExplicitSelection] = useState(false);
+
+
+
+    useEffect(() => {
+        const storedUser = localStorage.getItem("email");
+        const storedRole = localStorage.getItem("role");
+        const loggedInPersonId = localStorage.getItem("person_id");
+        const searchedPersonId = sessionStorage.getItem("admin_edit_person_id");
+
+        if (!storedUser || !storedRole || !loggedInPersonId) {
+            window.location.href = "/login";
+            return;
+        }
+
+        setUser(storedUser);
+        setUserRole(storedRole);
+
+        // Roles that can access
+        const allowedRoles = ["registrar", "applicant", "superadmin"];
+        if (allowedRoles.includes(storedRole)) {
+            // ✅ Always take URL param first
+            const targetId = queryPersonId || searchedPersonId || loggedInPersonId;
+
+            // Save it so other pages (ECAT, forms) can use it
+            sessionStorage.setItem("admin_edit_person_id", targetId);
+
+            setUserID(targetId);
+
+            return;
+        }
+
+        window.location.href = "/login";
+    }, [queryPersonId]);
+
+
+    const fetchByPersonId = async (personID) => {
+        try {
+            const res = await axios.get(`http://localhost:5000/api/person_with_applicant/${personID}`);
+            setPerson(res.data);
+            setSelectedPerson(res.data);
+            if (res.data?.applicant_number) {
+            }
+        } catch (err) {
+            console.error("❌ person_with_applicant failed:", err);
+        }
+    };
+
+    useEffect(() => {
+        let consumedFlag = false;
+
+        const tryLoad = async () => {
+            if (queryPersonId) {
+                await fetchByPersonId(queryPersonId);
+                setExplicitSelection(true);
+                consumedFlag = true;
+                return;
+            }
+
+            // fallback only if it's a fresh selection from Applicant List
+            const source = sessionStorage.getItem("admin_edit_person_id_source");
+            const tsStr = sessionStorage.getItem("admin_edit_person_id_ts");
+            const id = sessionStorage.getItem("admin_edit_person_id");
+            const ts = tsStr ? parseInt(tsStr, 10) : 0;
+            const isFresh = source === "applicant_list" && Date.now() - ts < 5 * 60 * 1000;
+
+            if (id && isFresh) {
+                await fetchByPersonId(id);
+                setExplicitSelection(true);
+                consumedFlag = true;
+            }
+        };
+
+        tryLoad().finally(() => {
+            // consume the freshness so it won't auto-load again later
+            if (consumedFlag) {
+                sessionStorage.removeItem("admin_edit_person_id_source");
+                sessionStorage.removeItem("admin_edit_person_id_ts");
+            }
+        });
+    }, [queryPersonId]);
+
+
+
+    // Fetch person by ID (when navigating with ?person_id=... or sessionStorage)
+    useEffect(() => {
+        const fetchPersonById = async () => {
+            if (!userID) return;
+
+            try {
+                const res = await axios.get(`http://localhost:5000/api/person_with_applicant/${userID}`);
+                if (res.data) {
+                    setPerson(res.data);
+                    setSelectedPerson(res.data);
+                } else {
+                    console.warn("⚠️ No person found for ID:", userID);
+                }
+            } catch (err) {
+                console.error("❌ Failed to fetch person by ID:", err);
+            }
+        };
+
+        fetchPersonById();
+    }, [userID]);
+
+
     const [form, setForm] = useState({
         student_number: "",
         pne_mental_status_check: 0,
@@ -154,6 +321,7 @@ const PhysicalNeuroExam = () => {
                             flex: 1,
                             height: 100,
                             mx: 1,
+
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -178,7 +346,34 @@ const PhysicalNeuroExam = () => {
                 ))}
             </Box>
 
-            {/* 🟩 FORM SECTION */}
+            <TableContainer component={Paper} sx={{ width: '100%', }}>
+                <Table>
+                    <TableHead sx={{ backgroundColor: '#6D2323' }}>
+                        <TableRow>
+                            {/* Left cell: Applicant ID */}
+                            <TableCell sx={{ color: 'white', fontSize: '20px', fontFamily: 'Arial Black', border: 'none' }}>
+                                Applicant ID:&nbsp;
+                                <span style={{ fontFamily: "Arial", fontWeight: "normal", textDecoration: "underline" }}>
+                                    {person?.applicant_number || "N/A"}
+
+                                </span>
+                            </TableCell>
+
+                            {/* Right cell: Applicant Name */}
+                            <TableCell
+                                align="right"
+                                sx={{ color: 'white', fontSize: '20px', fontFamily: 'Arial Black', border: 'none' }}
+                            >
+                                Applicant Name:&nbsp;
+                                <span style={{ fontFamily: "Arial", fontWeight: "normal", textDecoration: "underline" }}>
+                                    {person?.last_name?.toUpperCase()}, {person?.first_name?.toUpperCase()}{" "}
+                                    {person?.middle_name?.toUpperCase()} {person?.extension?.toUpperCase() || ""}
+                                </span>
+                            </TableCell>
+                        </TableRow>
+                    </TableHead>
+                </Table>
+            </TableContainer>
             <Container
                 maxWidth="100%"
                 sx={{
@@ -189,7 +384,113 @@ const PhysicalNeuroExam = () => {
                     boxShadow: 3,
                 }}
             >
-                {/* 🧠 Describe Abnormal Findings */}
+                <Box
+                    sx={{
+                        display: "flex",
+                        gap: 2,
+                       
+                        pb: 1,
+                        justifyContent: "flex-end", // ✅ aligns to right
+                        pr: 1, // optional padding from right edge
+                    }}
+                >
+                    {/* Student Health Record */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4 }}
+                    >
+                        <Card
+                            sx={{
+                                height: 60,
+                                width: 260, // ✅ same fixed width
+                                borderRadius: 2,
+                                border: "2px solid #6D2323",
+                                backgroundColor: "#fff",
+                                display: "flex",
+                                flexDirection: "row",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                textAlign: "center",
+                                p: 1.5,
+                                cursor: "pointer",
+                                transition: "all 0.3s ease-in-out",
+                                "&:hover": {
+                                    transform: "scale(1.05)",
+                                    backgroundColor: "#6D2323",
+                                    "& .card-text": { color: "#fff" },
+                                    "& .card-icon": { color: "#fff" },
+                                },
+                            }}
+                            onClick={() => navigate("/health_record")}
+                        >
+                            <PictureAsPdfIcon
+                                className="card-icon"
+                                sx={{ fontSize: 35, color: "#6D2323", mr: 1.5 }}
+                            />
+                            <Typography
+                                className="card-text"
+                                sx={{
+                                    color: "#6D2323",
+                                    fontFamily: "Arial",
+                                    fontWeight: "bold",
+                                    fontSize: "0.9rem",
+                                }}
+                            >
+                                Student Health Record
+                            </Typography>
+                        </Card>
+                    </motion.div>
+
+                    {/* Medical Certificate */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1, duration: 0.4 }}
+                    >
+                        <Card
+                            sx={{
+                                height: 60,
+                                width: 260, // ✅ same fixed width as above
+                                borderRadius: 2,
+                                border: "2px solid #6D2323",
+                                backgroundColor: "#fff",
+                                display: "flex",
+                                flexDirection: "row",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                textAlign: "center",
+                                p: 1.5,
+                                cursor: "pointer",
+                                transition: "all 0.3s ease-in-out",
+                                "&:hover": {
+                                    transform: "scale(1.05)",
+                                    backgroundColor: "#6D2323",
+                                    "& .card-text": { color: "#fff" },
+                                    "& .card-icon": { color: "#fff" },
+                                },
+                            }}
+                            onClick={() => navigate("/medical_certificate")}
+                        >
+                            <PictureAsPdfIcon
+                                className="card-icon"
+                                sx={{ fontSize: 35, color: "#6D2323", mr: 1.5 }}
+                            />
+                            <Typography
+                                className="card-text"
+                                sx={{
+                                    color: "#6D2323",
+                                    fontFamily: "Arial",
+                                    fontWeight: "bold",
+                                    fontSize: "0.9rem",
+                                }}
+                            >
+                                Medical Certificate
+                            </Typography>
+                        </Card>
+                    </motion.div>
+                </Box>
+
                 <Box sx={{ mb: 3 }}>
                     <Typography fontWeight="bold" sx={{ mb: 1 }}>
                         Describe Abnormal Findings
@@ -254,10 +555,21 @@ const PhysicalNeuroExam = () => {
                 </Box>
 
                 {/* 💾 Save Button */}
-                <Box sx={{ textAlign: "center", pb: 2 }}>
-                    <Button variant="contained" color="success" onClick={handleSave}>
+                <Box sx={{ textAlign: "left", pb: 2 }}>
+                    <Button
+                        variant="contained"
+                        startIcon={<SaveIcon />}
+                        onClick={handleSave}
+                        sx={{
+                            backgroundColor: '#800000', // maroon color
+                            '&:hover': {
+                                backgroundColor: '#660000', // darker maroon on hover
+                            },
+                        }}
+                    >
                         Save Record
                     </Button>
+
                 </Box>
             </Container>
         </Box>

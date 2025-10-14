@@ -7995,57 +7995,51 @@ app.post("/add-all-to-enrolled-courses", async (req, res) => {
 
     await db3.query(updateStatusSql, [curriculumID, year_level_id, user_id]);
 
-    const getProfessor = `
-      SELECT DISTINCT pft.prof_id FROM enrolled_subject AS es
-      LEFT JOIN time_table AS tt 
-        ON tt.course_id = es.course_id
-        AND tt.department_section_id = es.department_section_id
-        AND tt.school_year_id = es.active_school_year_id
-      LEFT JOIN prof_table AS pft ON tt.professor_id = pft.prof_id
-      WHERE es.course_id = ? AND es.curriculum_id = ? AND tt.department_section_id = ? AND tt.school_year_id = ?
-    `
+    const [getStudentNUmber] = await db3.query(`
+      SELECT id, person_id FROM student_numbering_table WHERE student_number = ?
+    `, [user_id]);
+    
+    if (getStudentNUmber.length === 0) {
+      console.log('Student number not found');
+    }
 
-    const [rows] = await db3.query(getProfessor, [subject_id, curriculumID, departmentSectionID, activeSchoolYearId]);
+    const student_numbering_id = getStudentNUmber[0].id;
+    const person_id = getStudentNUmber[0].person_id;
 
-    if (rows.length > 0) {
-      for (const row of rows) {
-        const prof_id = row.prof_id;
+    const [getDepartmentID] = await db3.query(`
+      SELECT dprtmnt_id FROM dprtmnt_curriculum_table WHERE curriculum_id = ?
+    `, [curriculumID])
 
-        const checkQuery = `
-          SELECT 1 FROM faculty_evaluation_table 
-          WHERE prof_id = ? AND course_id = ? AND curriculum_id = ? AND active_school_year_id = ?
-          LIMIT 1
-        `;
+    if (getDepartmentID.length === 0) {
+      console.log('Department ID not found');
+    }
 
-        const [exists] = await db3.query(checkQuery, [
-          prof_id,
-          subject_id,
-          curriculumID,
-          activeSchoolYearId
-        ]);
+    const department_id = getDepartmentID[0].dprtmnt_id;
 
-        if (exists.length === 0) {
-          const insertQuery = `
-            INSERT INTO faculty_evaluation_table 
-              (prof_id, course_id, curriculum_id, active_school_year_id, num1, num2, num3, eval_status) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-          `;
+    const [checkExistingCurriculum] = await db3.query(
+      `
+      SELECT * FROM student_curriculum_table 
+      WHERE student_numbering_id = ? AND curriculum_id = ?
+      `,
+      [student_numbering_id, curriculum_id]
+    );
 
-          await db3.query(insertQuery, [
-            prof_id,
-            subject_id,
-            curriculumID,
-            activeSchoolYearId,
-            0, 0, 0, 0
-          ]);
+    await db3.query(
+      `
+        UPDATE user_accounts SET dprtmnt_id = ? WHERE person_id = ?
+      `, [department_id, person_id]
+    );
 
-          console.log(`✅ Inserted evaluation for prof_id ${prof_id}`);
-        } else {
-          console.log(`⚠️ Skipped duplicate for prof_id ${prof_id}`);
-        }
-      }
+    if (checkExistingCurriculum.length === 0) {
+      await db3.query(
+        `
+        INSERT INTO student_curriculum_table (student_numbering_id, curriculum_id) 
+        VALUES (?, ?)
+        `,
+        [student_numbering_id, curriculum_id]
+      );
     } else {
-      console.warn(`No professors found for subject ${subject_id}`);
+      console.log(`⚠️ Curriculum ${curriculum_id} already exists for student ${user_id}`);
     }
 
     res.status(200).json({ message: "Course enrolled successfully" });
@@ -8070,49 +8064,37 @@ app.post("/add-to-enrolled-courses/:userId/:currId/", async (req, res) => {
 
     const activeSchoolYearId = yearResult[0].id;
 
-    const curriculumSql = `SELECT dst.curriculum_id FROM dprtmnt_section_table AS dst WHERE dst.id = ?`;
-    const [curriculum] = await db3.query(curriculumSql, [department_section_id]);
-
-    if (curriculum.length === 0) {
-      return res.status(404).json({ error: "No curriculum found" });
-    }
-
-    const curriculumID = curriculum[0].curriculum_id;
-
     const sql = "INSERT INTO enrolled_subject (course_id, student_number, active_school_year_id, curriculum_id, department_section_id) VALUES (?, ?, ?, ?, ?)";
     await db3.query(sql, [subject_id, userId, activeSchoolYearId, currId, department_section_id]);
 
-    const getProfessor = `
-      SELECT DISTINCT pft.prof_id FROM enrolled_subject AS es
-      LEFT JOIN time_table AS tt 
-        ON tt.course_id = es.course_id
-        AND tt.department_section_id = es.department_section_id
-        AND tt.school_year_id = es.active_school_year_id
-      LEFT JOIN prof_table AS pft ON tt.professor_id = pft.prof_id
-      WHERE es.course_id = ? AND es.curriculum_id = ? AND tt.department_section_id = ? AND tt.school_year_id = ?
-    `
+    const [getStudentNUmber] = await db3.query(`
+      SELECT id FROM student_numbering_table WHERE student_number = ?
+    `, [userId]);
+    
+    if (getStudentNUmber.length === 0) {
+      throw new Error('Student number not found');
+    }
 
-    const [rows] = await db3.query(getProfessor, [subject_id, curriculumID, department_section_id, activeSchoolYearId]);
+    const student_numbering_id = getStudentNUmber[0].id;
 
-    if (rows.length > 0) {
-      const prof_id = rows[0].prof_id;
+    const [checkExistingCurriculum] = await db3.query(
+      `
+      SELECT * FROM student_curriculum_table 
+      WHERE student_numbering_id = ? AND curriculum_id = ?
+      `,
+      [student_numbering_id, currId]
+    );
 
-      // Check if evaluation already exists
-      const checkQuery = `
-        SELECT 1 FROM faculty_evaluation_table 
-        WHERE prof_id = ? AND course_id = ? AND curriculum_id = ? AND active_school_year_id = ? 
-        LIMIT 1
-      `;
-      const [exists] = await db3.query(checkQuery, [prof_id, subject_id, currId, activeSchoolYearId]);
-
-      if (exists.length === 0) {
-        const insertQuery = `
-          INSERT INTO faculty_evaluation_table 
-            (prof_id, course_id, curriculum_id, active_school_year_id, num1, num2, num3, eval_status) 
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        `;
-        await db3.query(insertQuery, [prof_id, subject_id, currId, activeSchoolYearId, 0, 0, 0, 0]);
-      }
+    if (checkExistingCurriculum.length === 0) {
+      await db3.query(
+        `
+        INSERT INTO student_curriculum_table (student_numbering_id, curriculum_id) 
+        VALUES (?, ?)
+        `,
+        [student_numbering_id, currId]
+      );
+    } else {
+      console.log(`⚠️ Curriculum ${currId} already exists for student ${userId}`);
     }
 
     res.json({ message: "Course enrolled successfully" });
@@ -8126,26 +8108,6 @@ app.delete("/courses/delete/:id", async (req, res) => {
   const { id } = req.params;
 
   try {
-    // 1. Get subject details before deleting
-    const [rows] = await db3.query(
-      "SELECT course_id, student_number, active_school_year_id FROM enrolled_subject WHERE id = ? LIMIT 1",
-      [id]
-    );
-
-    if (rows.length === 0) {
-      return res.status(404).json({ error: "Subject not found" });
-    }
-
-    const { course_id, student_number, active_school_year_id } = rows[0];
-
-    // 2. Delete related evaluations
-    const deleteEvaluationSql = `
-      DELETE FROM faculty_evaluation_table
-      WHERE course_id = ? 
-      AND active_school_year_id = ?
-    `;
-    await db3.query(deleteEvaluationSql, [course_id, active_school_year_id]);
-
     // 3. Delete the enrolled subject itself
     const sql = "DELETE FROM enrolled_subject WHERE id = ?";
     await db3.query(sql, [id]);
@@ -8171,17 +8133,6 @@ app.delete("/courses/user/:userId", async (req, res) => {
 
     const activeSchoolYearId = yearResult[0].id;
 
-    const deleteEvaluationSql = `
-      DELETE FROM faculty_evaluation_table 
-      WHERE course_id IN (
-        SELECT course_id 
-        FROM enrolled_subject 
-        WHERE student_number = ? AND active_school_year_id = ?
-      ) 
-      AND active_school_year_id = ?
-    `;
-    await db3.query(deleteEvaluationSql, [userId, activeSchoolYearId, activeSchoolYearId]);
-
     const sql = "DELETE FROM enrolled_subject WHERE student_number = ? AND active_school_year_id = ?";
     await db3.query(sql, [userId, activeSchoolYearId]);
 
@@ -8190,6 +8141,7 @@ app.delete("/courses/user/:userId", async (req, res) => {
     return res.status(500).json(err);
   }
 });
+
 
 // Login User (UPDATED!)
 
@@ -9607,13 +9559,12 @@ app.get("/api/student/view_latest_grades/:id", async (req, res) => {
   }
 });
 /* Faculty Evaluation (Student Side) */
-//GET Student Course
 app.get("/api/student_course/:id", async (req, res) => {
   const { id } = req.params;
 
   try {
     const [rows] = await db3.execute(`
-      SELECT DISTINCT pt.prof_id, cct.curriculum_id, sy.id AS active_school_year_id, ct.course_id, pt.fname, pt.mname, pt.lname, ct.course_description, ct.course_code FROM enrolled_subject AS es
+      SELECT DISTINCT snt.student_number, pt.prof_id, cct.curriculum_id, sy.id AS active_school_year_id, ct.course_id, pt.fname, pt.mname, pt.lname, ct.course_description, ct.course_code FROM enrolled_subject AS es
         INNER JOIN student_numbering_table AS snt ON es.student_number = snt.student_number
         INNER JOIN person_table AS pst ON snt.person_id = pst.person_id
         INNER JOIN course_table AS ct ON es.course_id = ct.course_id
@@ -9636,31 +9587,37 @@ app.get("/api/student_course/:id", async (req, res) => {
     res.status(500).json({ message: "Database error" });
   }
 });
-//SAVE Student's Faculty Evaluation
-app.put("/api/student/faculty_evaluation", async (req, res) => {
-  const { prof_id, course_id, curriculum_id, active_school_year_id, num1, num2, num3 } = req.body;
+
+
+app.post('/api/student_evaluation', async (req, res) => {
+  const { student_number, school_year_id, prof_id, course_id, question_id, answer } = req.body;
 
   try {
-    const [rows] = await db3.execute(
-      `UPDATE faculty_evaluation_table 
-       SET num1 = ?, num2 = ?, num3 = ?, eval_status = 1 
-       WHERE prof_id = ? AND course_id = ? AND curriculum_id = ? AND active_school_year_id = ?`,
-      [num1, num2, num3, prof_id, course_id, curriculum_id, active_school_year_id]
+    await db3.execute(
+      `
+      INSERT INTO student_evaluation_table
+      (student_number, school_year_id, prof_id, course_id, question_id, question_answer)
+      VALUES (?, ?, ?, ?, ?, ?)
+      `,
+      [student_number, school_year_id, prof_id, course_id, question_id, answer]
     );
 
     await db3.execute(
-      `UPDATE enrolled_subject 
-       SET fe_status = 1
-       WHERE course_id = ? AND curriculum_id = ? AND active_school_year_id = ?`,
-      [course_id, curriculum_id, active_school_year_id]
+      `
+      UPDATE enrolled_subject 
+      SET fe_status = 1
+      WHERE student_number = ? AND course_id = ? AND active_school_year_id = ?
+      `,
+      [student_number, course_id, school_year_id]
     );
 
-    res.json({ message: "Evaluation saved successfully", rows });
+    res.status(200).send({ message: "Evaluation successfully recorded!" });
   } catch (err) {
-    console.error("Error saving evaluation:", err);
-    res.status(500).json({ message: "Database error" });
+    console.error("Database / Server Error:", err);
+    res.status(500).send({ message: "Database / Server Error", error: err.message });
   }
 });
+
 
 //DISPLAY the Student Answer After Submission
 app.get("/api/student/faculty_evaluation/answer/:course_id/:prof_id/:curriculum_id/:active_school_year_id", async (req, res) => {
@@ -11967,8 +11924,6 @@ app.get("/api/medical-requirements", async (req, res) => {
 });
 
 // Fetch ONE record by student number (JOIN with student_numbering_table)
-// ✅ FETCH OR CREATE MEDICAL RECORD BY STUDENT NUMBER
-// ✅ FETCH or CREATE MEDICAL RECORD by student_number
 app.get("/api/medical-requirements/:student_number", async (req, res) => {
   const { student_number } = req.params;
   try {
@@ -12137,6 +12092,120 @@ app.put("/api/physical-neuro", async (req, res) => {
 });
 
 
+app.post('/insert_question', async (req, res) => {
+  const { question, choice1, choice2, choice3, choice4, choice5, school_year_id } = req.body;
+
+  try {
+    // Step 1: Insert question
+    const [result] = await db3.query(
+      `
+      INSERT INTO question_table 
+      (question_description, first_choice, second_choice, third_choice, fourth_choice, fifth_choice)
+      VALUES (?, ?, ?, ?, ?, ?)
+      `,
+      [question, choice1, choice2, choice3, choice4, choice5]
+    );
+
+    // Step 2: Get the inserted question's ID
+    const question_id = result.insertId;
+
+    // Step 3: Insert into evaluation_table using that question_id
+    await db3.query(
+      `
+      INSERT INTO evaluation_table (school_year_id, question_id)
+      VALUES (?, ?)
+      `,
+      [school_year_id, question_id]
+    );
+
+    res.status(200).send({ message: "Question successfully added and linked to evaluation!" });
+  } catch (err) {
+    console.error("Database / Server Error:", err);
+    res.status(500).send({ message: "Database / Server Error", error: err });
+  }
+});
+
+app.get('/get_questions', async (req, res) => {
+  try {
+    const [rows] = await db3.query(`
+      SELECT qt.question_description, qt.first_choice, qt.second_choice, qt.third_choice, qt.fourth_choice, qt.fifth_choice, qt.id AS question_id, sy.year_id, sy.semester_id, sy.id as school_year, et.created_at FROM question_table AS qt
+      INNER JOIN evaluation_table AS et ON qt.id = et.question_id
+      INNER JOIN active_school_year_table AS sy ON et.school_year_id = sy.id
+      ORDER BY qt.id ASC;
+    `);
+    res.status(200).send(rows);
+  } catch (err) {
+    console.error("Database / Server Error:", err);
+    res.status(500).send({ message: "Database / Server Error", error: err });
+  }
+});
+
+app.put('/update_question/:id', async (req, res) => {
+  const { question, choice1, choice2, choice3, choice4, choice5 } = req.body;
+  const { id } = req.params;
+
+  try {
+    const updateQuery = `
+      UPDATE question_table
+      SET question_description = ?, 
+          first_choice = ?, 
+          second_choice = ?, 
+          third_choice = ?, 
+          fourth_choice = ?, 
+          fifth_choice = ?
+      WHERE id = ?;
+    `;
+    await db3.query(updateQuery, [question, choice1, choice2, choice3, choice4, choice5, id]);
+    res.status(200).send({ message: "Question successfully updated" });
+  } catch (err) {
+    console.error("Database / Server Error:", err);
+    res.status(500).send({ message: "Database / Server Error", error: err });
+  }
+});
+
+app.get('/get_questions_for_evaluation', async (req, res) => {
+  try {
+    const [rows] = await db3.query(`
+      SELECT qt.question_description, qt.first_choice, qt.second_choice, qt.third_choice, qt.fourth_choice, qt.fifth_choice, qt.id AS question_id, sy.year_id, sy.semester_id, sy.id as school_year, et.created_at FROM question_table AS qt
+      INNER JOIN evaluation_table AS et ON qt.id = et.question_id
+      INNER JOIN active_school_year_table AS sy ON et.school_year_id = sy.id
+      WHERE sy.astatus = 1 ORDER BY qt.id ASC;
+    `);
+    res.status(200).send(rows);
+  } catch (err) {
+    console.error("Database / Server Error:", err);
+    res.status(500).send({ message: "Database / Server Error", error: err });
+  }
+});
+
+app.post('/api/student_evaluation', async (req, res) => {
+  const { student_number, school_year_id, prof_id, course_id, question_id, answer } = req.body;
+
+  try {
+    await db3.execute(
+      `
+      INSERT INTO student_evaluation_table
+      (student_number, school_year_id, prof_id, course_id, question_id, question_answer)
+      VALUES (?, ?, ?, ?, ?, ?)
+      `,
+      [student_number, school_year_id, prof_id, course_id, question_id, answer]
+    );
+
+    await db3.execute(
+      `
+      UPDATE enrolled_subject 
+      SET fe_status = 1
+      WHERE student_number = ? AND course_id = ? AND active_school_year_id = ?
+      `,
+      [student_number, course_id, school_year_id]
+    );
+
+    res.status(200).send({ message: "Evaluation successfully recorded!" });
+  } catch (err) {
+    console.error("Database / Server Error:", err);
+    res.status(500).send({ message: "Database / Server Error", error: err.message });
+  }
+});
 
 http.listen(5000, () => {
   console.log("Server with Socket.IO running on port 5000");

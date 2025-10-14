@@ -2833,6 +2833,7 @@ const RegistrarDashboard1 = () => {
                                         Select Your Image:
                                     </Typography>
                                     <input
+                                    disabled
                                         type="file"
                                         accept=".jpg,.jpeg,.png"
                                         onClick={(e) => (e.target.value = null)}

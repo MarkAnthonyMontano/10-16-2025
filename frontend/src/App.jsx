@@ -102,13 +102,15 @@ import ChangeGradingPeriod from './registrar/ChangeYearGradPer';
 import ScheduleChecker from './registrar/ScheduleChecker';
 import RoomRegistration from './registrar/RoomRegistration';
 import RegistrarExamPermit from './registrar/RegistrarExamPermit';
-import MedicalApplicantList from './registrar/MedicalApplicantList';
 import ApplicantProfile from './registrar/ApplicantProfile';
 import ApplicantProfilePermit from './registrar/ApplicantProfile';
 import ReportOfGrade from './registrar/ReportOfGrade';
+import TranscriptOfRecords from './registrar/TranscriptOfRecords';
+import EvaluationCRUD from './registrar/EvaluationCrud';
+
+import MedicalApplicantList from './registrar/MedicalApplicantList';
 import MedicalRequirementsForm from './registrar/MedicalRequirementsForm';
 import DentalAssessment from './registrar/DentalAssessment';
-import TranscriptOfRecords from './registrar/TranscriptOfRecords';
 import PhysicalNeuroExam from './registrar/PhysicalNeuroExam';
 import MedicalDashboard1 from './registrar/MedicalDashboard1';
 import MedicalDashboard2 from './registrar/MedicalDashboard2';
@@ -116,7 +118,8 @@ import MedicalDashboard3 from './registrar/MedicalDashboard3';
 import MedicalDashboard4 from './registrar/MedicalDashboard4';
 import MedicalDashboard5 from './registrar/MedicalDashboard5';
 import MedicalRequirements from './registrar/MedicalRequirements';
-
+import MedicalCertificate from './registrar/MedicalCertificate';
+import HealthRecord from './registrar/HealthRecord';
 
 
 // APPLICANT FOLDER
@@ -304,6 +307,7 @@ function App() {
               <Route path="/proctor_applicant_list" element={<ProtectedRoute><ProctorApplicantList /></ProtectedRoute>} />
               <Route path="/medical_clearance" element={<ProtectedRoute><MedicalClearance /></ProtectedRoute>} />
               <Route path="/medical_profile" element={<ProtectedRoute><MedicalProfile /></ProtectedRoute>} />
+              <Route path="/evaluation_crud" element={<ProtectedRoute><EvaluationCRUD /></ProtectedRoute>} />
 
               <Route path="/qualifying_exam_scores" element={<ProtectedRoute><QualifyingExamScore /></ProtectedRoute>} />
 
@@ -336,6 +340,8 @@ function App() {
               <Route path="/medical_dashboard4" element={<ProtectedRoute><MedicalDashboard4 /></ProtectedRoute>} />
               <Route path="/medical_dashboard5" element={<ProtectedRoute><MedicalDashboard5 /></ProtectedRoute>} />
               <Route path="/medical_requirements" element={<ProtectedRoute><MedicalRequirements /></ProtectedRoute>} />
+              <Route path="/medical_certificate" element={<ProtectedRoute><MedicalCertificate /></ProtectedRoute>} />
+              <Route path="/health_record" element={<ProtectedRoute><HealthRecord /></ProtectedRoute>} />
 
 
               <Route path="/medical_requirements_form" element={<ProtectedRoute><MedicalRequirementsForm /></ProtectedRoute>} />

@@ -31,7 +31,7 @@ const CourseTagging = () => {
       setUserID(storedID);
 
       if (storedRole === "registrar") {
-        checkAccess(storedID);
+        console.log("Admin")
       } else {
         window.location.href = "/login";
       }
@@ -39,16 +39,6 @@ const CourseTagging = () => {
       window.location.href = "/login";
     }
   }, []);
-
-  const checkAccess = async (userID) => {
-    try {
-        const response = await axios.get(`http://localhost:5000/api/page_access/${userID}/${pageId}`);
-        setHasAccess(response.data?.hasAccess || false);
-    } catch (error) {
-        console.error('Error checking access:', error);
-        setHasAccess(false);
-    }
-  };
 
   useEffect(() => {
     const updateDate = () => {
@@ -413,16 +403,6 @@ const CourseTagging = () => {
       e.stopPropagation();
     }
   });
-
-  if (hasAccess === null) {
-    return <div>Loading access information...</div>;
-  }
-
-  if (!hasAccess) {
-    return (
-      <Unauthorized />
-    );
-  }
 
   return (
     <Box sx={{ height: "calc(100vh - 150px)", overflowY: "auto", paddingRight: 1, backgroundColor: "transparent" }}>

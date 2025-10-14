@@ -14,14 +14,14 @@ import {
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import { useNavigate } from "react-router-dom";
-
+import SaveIcon from '@mui/icons-material/Save';
 import SchoolIcon from '@mui/icons-material/School';
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import PersonIcon from "@mui/icons-material/Person";
 import DescriptionIcon from "@mui/icons-material/Description";
 import PsychologyIcon from "@mui/icons-material/Psychology";
 import HowToRegIcon from '@mui/icons-material/HowToReg';
-import UploadFileIcon from '@mui/icons-material/UploadFile'; 
+import UploadFileIcon from '@mui/icons-material/UploadFile';
 
 const DentalAssessment = () => {
     const [studentNumber, setStudentNumber] = useState("");
@@ -55,14 +55,14 @@ const DentalAssessment = () => {
     const navigate = useNavigate();
     const [activeStep, setActiveStep] = useState(4);
 
-  const tabs1 = [
-    { label: "Medical Applicant List", to: "/medical_applicant_list", icon: <ListAltIcon /> },
-    { label: "Applicant Form", to: "/medical_dashboard1", icon: <HowToRegIcon /> },
-    { label: "Submitted Documents", to: "/medical_requirements", icon: <UploadFileIcon /> }, // updated icon
-    { label: "Medical History", to: "/medical_requirements_form", icon: <PersonIcon /> },
-    { label: "Dental Assessment", to: "/dental_assessment", icon: <DescriptionIcon /> },
-    { label: "Physical and Neurological Examination", to: "/physical_neuro_exam", icon: <SchoolIcon /> },
-];
+    const tabs1 = [
+        { label: "Medical Applicant List", to: "/medical_applicant_list", icon: <ListAltIcon /> },
+        { label: "Applicant Form", to: "/medical_dashboard1", icon: <HowToRegIcon /> },
+        { label: "Submitted Documents", to: "/medical_requirements", icon: <UploadFileIcon /> }, // updated icon
+        { label: "Medical History", to: "/medical_requirements_form", icon: <PersonIcon /> },
+        { label: "Dental Assessment", to: "/dental_assessment", icon: <DescriptionIcon /> },
+        { label: "Physical and Neurological Examination", to: "/physical_neuro_exam", icon: <SchoolIcon /> },
+    ];
     // 🧠 Auto-fetch record on input
     useEffect(() => {
         if (studentNumber.trim().length >= 9) {
@@ -308,10 +308,22 @@ const DentalAssessment = () => {
                 </Grid>
 
                 {/* 💾 Save Button */}
-                <Box sx={{ mt: 3, textAlign: "center", pb: 2 }}>
-                    <Button variant="contained" color="success" onClick={handleSave}>
+
+                <Box sx={{ textAlign: "left", pb: 2 }}>
+                    <Button
+                        variant="contained"
+                        startIcon={<SaveIcon />}
+                        onClick={handleSave}
+                        sx={{
+                            backgroundColor: '#800000', // maroon color
+                            '&:hover': {
+                                backgroundColor: '#660000', // darker maroon on hover
+                            },
+                        }}
+                    >
                         Save Record
                     </Button>
+
                 </Box>
             </Container>
         </Box>

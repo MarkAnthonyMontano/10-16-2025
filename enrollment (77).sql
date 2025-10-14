@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 12, 2025 at 05:42 PM
+-- Generation Time: Oct 14, 2025 at 06:15 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -1082,37 +1082,24 @@ INSERT INTO `enrolled_subject` (`id`, `student_number`, `curriculum_id`, `course
 -- --------------------------------------------------------
 
 --
--- Table structure for table `faculty_evaluation_table`
+-- Table structure for table `evaluation_table`
 --
 
-CREATE TABLE `faculty_evaluation_table` (
-  `eval_id` int(11) NOT NULL,
-  `prof_id` int(11) NOT NULL,
-  `course_id` int(11) NOT NULL DEFAULT 0,
-  `curriculum_id` int(11) NOT NULL DEFAULT 0,
-  `active_school_year_id` int(11) NOT NULL DEFAULT 0,
-  `num1` int(11) NOT NULL,
-  `num2` int(11) NOT NULL,
-  `num3` int(11) NOT NULL,
-  `eval_status` int(11) NOT NULL DEFAULT 0
+CREATE TABLE `evaluation_table` (
+  `id` int(11) NOT NULL,
+  `school_year_id` int(11) NOT NULL DEFAULT 0,
+  `question_id` int(11) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `faculty_evaluation_table`
+-- Dumping data for table `evaluation_table`
 --
 
-INSERT INTO `faculty_evaluation_table` (`eval_id`, `prof_id`, `course_id`, `curriculum_id`, `active_school_year_id`, `num1`, `num2`, `num3`, `eval_status`) VALUES
-(25, 62, 10, 1, 12, 1, 2, 3, 1),
-(26, 62, 1, 1, 12, 0, 0, 0, 0),
-(27, 62, 2, 1, 12, 0, 0, 0, 0),
-(28, 62, 3, 1, 12, 0, 0, 0, 0),
-(29, 62, 4, 1, 12, 0, 0, 0, 0),
-(30, 62, 5, 1, 12, 0, 0, 0, 0),
-(31, 63, 7, 1, 12, 0, 0, 0, 0),
-(32, 38, 6, 1, 12, 0, 0, 0, 0),
-(33, 63, 8, 1, 12, 0, 0, 0, 0),
-(34, 62, 9, 1, 12, 2, 4, 2, 1),
-(35, 62, 11, 1, 12, 3, 4, 3, 1);
+INSERT INTO `evaluation_table` (`id`, `school_year_id`, `question_id`, `created_at`) VALUES
+(1, 16, 7, '2025-10-12 08:27:08'),
+(2, 16, 8, '2025-10-12 08:37:44'),
+(3, 16, 9, '2025-10-12 11:25:59');
 
 -- --------------------------------------------------------
 
@@ -1806,6 +1793,31 @@ INSERT INTO `program_tagging_table` (`program_tagging_id`, `curriculum_id`, `yea
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `question_table`
+--
+
+CREATE TABLE `question_table` (
+  `id` int(11) NOT NULL,
+  `question_description` varchar(255) NOT NULL,
+  `first_choice` varchar(255) NOT NULL,
+  `second_choice` varchar(255) NOT NULL,
+  `third_choice` varchar(255) NOT NULL,
+  `fourth_choice` varchar(255) NOT NULL,
+  `fifth_choice` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `question_table`
+--
+
+INSERT INTO `question_table` (`id`, `question_description`, `first_choice`, `second_choice`, `third_choice`, `fourth_choice`, `fifth_choice`) VALUES
+(7, 'Is prof good?', '1', '2', '3', '4', '5'),
+(8, 'Is prof alright?', '1', '2', '3', '4', '5'),
+(9, 'Is prof nice?', '1', '2', '3', '4', '5');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `requirements_table`
 --
 
@@ -2054,6 +2066,23 @@ CREATE TABLE `student_curriculum_table` (
   `id` int(11) NOT NULL,
   `student_numbering_id` int(11) DEFAULT NULL,
   `curriculum_id` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `student_evaluation_table`
+--
+
+CREATE TABLE `student_evaluation_table` (
+  `id` int(11) NOT NULL,
+  `student_number` varchar(255) NOT NULL,
+  `school_year_id` int(11) NOT NULL DEFAULT 0,
+  `prof_id` int(11) DEFAULT NULL,
+  `course_id` int(11) NOT NULL DEFAULT 0,
+  `question_id` int(11) NOT NULL DEFAULT 0,
+  `question_answer` int(11) NOT NULL DEFAULT 0,
+  `answered_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -2545,10 +2574,10 @@ ALTER TABLE `enrolled_subject`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `faculty_evaluation_table`
+-- Indexes for table `evaluation_table`
 --
-ALTER TABLE `faculty_evaluation_table`
-  ADD PRIMARY KEY (`eval_id`);
+ALTER TABLE `evaluation_table`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `medical_requirements`
@@ -2612,6 +2641,12 @@ ALTER TABLE `program_tagging_table`
   ADD PRIMARY KEY (`program_tagging_id`);
 
 --
+-- Indexes for table `question_table`
+--
+ALTER TABLE `question_table`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `requirements_table`
 --
 ALTER TABLE `requirements_table`
@@ -2663,6 +2698,12 @@ ALTER TABLE `student_counter`
 -- Indexes for table `student_curriculum_table`
 --
 ALTER TABLE `student_curriculum_table`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `student_evaluation_table`
+--
+ALTER TABLE `student_evaluation_table`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -2766,6 +2807,12 @@ ALTER TABLE `enrolled_subject`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=733;
 
 --
+-- AUTO_INCREMENT for table `evaluation_table`
+--
+ALTER TABLE `evaluation_table`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
 -- AUTO_INCREMENT for table `medical_requirements`
 --
 ALTER TABLE `medical_requirements`
@@ -2812,6 +2859,12 @@ ALTER TABLE `program_table`
 --
 ALTER TABLE `program_tagging_table`
   MODIFY `program_tagging_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=81;
+
+--
+-- AUTO_INCREMENT for table `question_table`
+--
+ALTER TABLE `question_table`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `requirements_table`
@@ -2866,6 +2919,12 @@ ALTER TABLE `student_counter`
 --
 ALTER TABLE `student_curriculum_table`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `student_evaluation_table`
+--
+ALTER TABLE `student_evaluation_table`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `student_grade_overall_table`
