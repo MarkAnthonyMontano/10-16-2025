@@ -26,6 +26,11 @@ const AccountDashboard = () => {
       icon: <PersonAdd className="text-maroon-500 text-2xl" />,
       path: "/register_registrar",
     },
+      {
+      label: "ADD STUDENT'S ACCOUNT",
+      icon: <PersonAdd className="text-maroon-500 text-2xl" />,
+      path: "/register_student",
+    },
     {
       label: "APPLICANT INFORMATION",
       path: "/super_admin_applicant_dashboard1",

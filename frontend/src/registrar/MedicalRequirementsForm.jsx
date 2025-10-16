@@ -32,7 +32,7 @@ import Search from '@mui/icons-material/Search';
 
 
 const MedicalRequirements = () => {
-  const [studentNumber, setStudentNumber] = useState("");
+  const [applicantNumber, setApplicantNumber] = useState("");
   const [person, setPerson] = useState({
     profile_img: "",
     campus: "",
@@ -82,6 +82,8 @@ const MedicalRequirements = () => {
     permanentDswdHouseholdNumber: "",
   });
 
+
+
   const [selectedPerson, setSelectedPerson] = useState(null);
   const [userID, setUserID] = useState("");
   const [user, setUser] = useState("");
@@ -91,37 +93,6 @@ const MedicalRequirements = () => {
   const [explicitSelection, setExplicitSelection] = useState(false);
 
 
-
-  useEffect(() => {
-    const storedUser = localStorage.getItem("email");
-    const storedRole = localStorage.getItem("role");
-    const loggedInPersonId = localStorage.getItem("person_id");
-    const searchedPersonId = sessionStorage.getItem("admin_edit_person_id");
-
-    if (!storedUser || !storedRole || !loggedInPersonId) {
-      window.location.href = "/login";
-      return;
-    }
-
-    setUser(storedUser);
-    setUserRole(storedRole);
-
-    // Roles that can access
-    const allowedRoles = ["registrar", "applicant", "superadmin"];
-    if (allowedRoles.includes(storedRole)) {
-      // ✅ Always take URL param first
-      const targetId = queryPersonId || searchedPersonId || loggedInPersonId;
-
-      // Save it so other pages (ECAT, forms) can use it
-      sessionStorage.setItem("admin_edit_person_id", targetId);
-
-      setUserID(targetId);
-
-      return;
-    }
-
-    window.location.href = "/login";
-  }, [queryPersonId]);
 
 
   const fetchByPersonId = async (personID) => {
@@ -172,31 +143,31 @@ const MedicalRequirements = () => {
 
 
 
-  // Fetch person by ID (when navigating with ?person_id=... or sessionStorage)
   useEffect(() => {
     const fetchPersonById = async () => {
       if (!userID) return;
-
       try {
         const res = await axios.get(`http://localhost:5000/api/person_with_applicant/${userID}`);
         if (res.data) {
           setPerson(res.data);
           setSelectedPerson(res.data);
-        } else {
-          console.warn("⚠️ No person found for ID:", userID);
         }
       } catch (err) {
         console.error("❌ Failed to fetch person by ID:", err);
       }
     };
 
-    fetchPersonById();
-  }, [userID]);
+    // Only auto-fetch if explicitly requested (e.g., from Applicant List)
+    if (explicitSelection) {
+      fetchPersonById();
+    }
+  }, [userID, explicitSelection]);
+
 
 
 
   const [form, setForm] = useState({
-    student_number: "",
+    applicant_number: "",
     age_onset: "",
     genital_enlargement: "",
     pubic_hair: "",
@@ -236,37 +207,40 @@ const MedicalRequirements = () => {
   ];
   // 🔍 Auto-fetch record on typing
   useEffect(() => {
-    if (studentNumber.trim().length >= 9) {
-      const debounce = setTimeout(() => fetchMedicalData(studentNumber), 500);
+    if (applicantNumber.trim().length >= 9) {
+      const debounce = setTimeout(() => fetchMedicalData(applicantNumber), 500);
       return () => clearTimeout(debounce);
     }
-  }, [studentNumber]);
+  }, [applicantNumber]);
 
+  // When a record is successfully fetched:
   const fetchMedicalData = async (number) => {
     if (!number) return;
     try {
-      const res = await axios.get(
-        `http://localhost:5000/api/medical-requirements/${number}`
-      );
+      const res = await axios.get(`http://localhost:5000/api/medical-requirements/${number}`);
       setForm(res.data);
       console.log("Record loaded:", res.data);
+
+      // ✅ Store applicant number globally
+      sessionStorage.setItem("selected_applicant_number", number);
+
     } catch (err) {
-      console.warn("No record yet for this student.");
-      setForm((prev) => ({ ...prev, student_number: number }));
+      console.warn("No record yet for this applicant.");
+      setForm((prev) => ({ ...prev, applicant_number: number }));
     }
   };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm({ ...form, [name]: value, student_number: studentNumber });
+    setForm({ ...form, [name]: value, applicant_number: applicantNumber });
   };
 
   const handleSave = async () => {
-    if (!studentNumber) return alert("Enter a student number first.");
+    if (!applicantNumber) return alert("Enter a applicant number first.");
     try {
       await axios.put("http://localhost:5000/api/medical-requirements", {
         ...form,
-        student_number: studentNumber,
+        applicant_number: applicantNumber,
       });
       alert("Record saved successfully!");
     } catch (err) {
@@ -293,8 +267,8 @@ const MedicalRequirements = () => {
           variant="outlined"
           placeholder="Search Student Number..."
           size="small"
-          value={studentNumber}
-          onChange={(e) => setStudentNumber(e.target.value)}
+          value={applicantNumber}
+          onChange={(e) => setApplicantNumber(e.target.value)}
           sx={{ width: 400 }}
           InputProps={{
             startAdornment: <SearchIcon sx={{ mr: 1, color: "gray" }} />,
@@ -388,7 +362,7 @@ const MedicalRequirements = () => {
           sx={{
             display: "flex",
             gap: 2,
-      
+
             pb: 2,
             justifyContent: "flex-end", // ✅ aligns to right
             pr: 1, // optional padding from right edge

@@ -96,7 +96,8 @@ const SideBar = ({ setIsAuthenticated }) => {
   return (
     <div className="h-full w-enough hidden-print">
       <ul className="bg-white h-full border-r-[3px] border-maroon-500 p-3 px-5 text-maroon-500 w-full gap-2 ">
-        <div className="flex items-center flex-col mt-8">
+        <div className="flex items-center flex-col mt-24 mb-4">
+
           {!personData?.profile_image ? (
             <Avatar
               sx={{
@@ -105,6 +106,7 @@ const SideBar = ({ setIsAuthenticated }) => {
                 border: "3px solid maroon",
                 color: "maroon",
                 bgcolor: "transparent",
+                marginBottom: "25px"
               }}
             />
           ) : (

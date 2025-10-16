@@ -24,9 +24,9 @@ import HowToRegIcon from '@mui/icons-material/HowToReg';
 import UploadFileIcon from '@mui/icons-material/UploadFile';
 
 const DentalAssessment = () => {
-    const [studentNumber, setStudentNumber] = useState("");
+    const [applicantNumber, setApplicantNumber] = useState("");
     const [form, setForm] = useState({
-        student_number: "",
+        applicant_number: "",
         // General condition checkboxes
         dental_good_hygiene: 0,
         dental_presence_of_calculus_plaque: 0,
@@ -65,11 +65,11 @@ const DentalAssessment = () => {
     ];
     // 🧠 Auto-fetch record on input
     useEffect(() => {
-        if (studentNumber.trim().length >= 9) {
-            const debounce = setTimeout(() => fetchDentalData(studentNumber), 500);
+        if (applicantNumber.trim().length >= 9) {
+            const debounce = setTimeout(() => fetchDentalData(applicantNumber), 500);
             return () => clearTimeout(debounce);
         }
-    }, [studentNumber]);
+    }, [applicantNumber]);
 
     const handleCheckbox = (e) => {
         const { name, checked } = e.target;
@@ -97,7 +97,7 @@ const DentalAssessment = () => {
             console.warn("No dental record found, initializing new...");
             setForm((prev) => ({
                 ...prev,
-                student_number: number,
+                applicant_number: number,
                 dental_upper_right: Array(8).fill(""),
                 dental_upper_left: Array(8).fill(""),
                 dental_lower_right: Array(8).fill(""),
@@ -110,7 +110,7 @@ const DentalAssessment = () => {
         try {
             await axios.put("http://localhost:5000/api/dental-assessment", {
                 ...form,
-                student_number: studentNumber,
+                applicant_number: applicantNumber,
             });
             alert("Dental record saved successfully!");
         } catch (err) {
@@ -182,8 +182,8 @@ const DentalAssessment = () => {
                     variant="outlined"
                     placeholder="Search Student Number..."
                     size="small"
-                    value={studentNumber}
-                    onChange={(e) => setStudentNumber(e.target.value)}
+                    value={applicantNumber}
+                    onChange={(e) => setApplicantNumber(e.target.value)}
                     sx={{ width: 400 }}
                     InputProps={{
                         startAdornment: <SearchIcon sx={{ mr: 1, color: "gray" }} />,

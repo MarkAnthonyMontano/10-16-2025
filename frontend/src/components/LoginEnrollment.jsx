@@ -199,6 +199,7 @@ const LoginEnrollment = ({ setIsAuthenticated }) => {
 
   return (
     <>
+    
       <Box
         sx={{
           backgroundImage: `url(${SchoolImage})`,

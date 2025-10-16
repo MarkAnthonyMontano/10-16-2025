@@ -1,12 +1,15 @@
 import { useRef, useState, useEffect } from "react";
 import axios from "axios";
-import { Box, Container, } from "@mui/material";
+import { Box, Container, Button, TextField, Typography } from "@mui/material";
 import EaristLogo from "../assets/EaristLogo.png";
 import { FcPrint } from "react-icons/fc";
 import { useLocation } from "react-router-dom";
-
+import Search from '@mui/icons-material/Search';
 
 const MedicalCertificate = () => {
+    const [studentNumber, setStudentNumber] = useState("");
+    const [medicalData, setMedicalData] = useState(null);
+
     const [userID, setUserID] = useState("");
     const [user, setUser] = useState("");
     const [userRole, setUserRole] = useState("");
@@ -76,19 +79,23 @@ const MedicalCertificate = () => {
     const queryPersonId = queryParams.get("person_id");
 
     // do not alter
-
     useEffect(() => {
         const storedUser = localStorage.getItem("email");
         const storedRole = localStorage.getItem("role");
         const storedID = localStorage.getItem("person_id");
+        const storedStudentNumber = localStorage.getItem("student_number");
 
-        if (storedUser && storedRole && storedID) {
+        if (storedUser && storedRole && (storedStudentNumber || storedID)) {
             setUser(storedUser);
             setUserRole(storedRole);
-            setUserID(storedID);
+            setUserID(storedStudentNumber || storedID);
 
             if (storedRole === "applicant" || storedRole === "registrar") {
-                fetchPersonData(storedID);
+                if (storedStudentNumber) {
+                    fetchPersonBySearch(storedStudentNumber);
+                } else {
+                    fetchPersonBySearch(storedID);
+                }
             } else {
                 window.location.href = "/login";
             }
@@ -96,7 +103,6 @@ const MedicalCertificate = () => {
             window.location.href = "/login";
         }
     }, []);
-
 
     const [shortDate, setShortDate] = useState("");
     const [longDate, setLongDate] = useState("");
@@ -235,32 +241,123 @@ const MedicalCertificate = () => {
 
     }
 
-    // 🔒 Disable right-click
-    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    const [searchQuery, setSearchQuery] = useState("");
+    const [personResults, setPersonResults] = useState([]);
+    const [searchError, setSearchError] = useState("");
 
-    // 🔒 Block DevTools shortcuts + Ctrl+P silently
-    document.addEventListener('keydown', (e) => {
-        const isBlockedKey =
-            e.key === 'F12' || // DevTools
-            e.key === 'F11' || // Fullscreen
-            (e.ctrlKey && e.shiftKey && (e.key.toLowerCase() === 'i' || e.key.toLowerCase() === 'j')) || // Ctrl+Shift+I/J
-            (e.ctrlKey && e.key.toLowerCase() === 'u') || // Ctrl+U (View Source)
-            (e.ctrlKey && e.key.toLowerCase() === 'p');   // Ctrl+P (Print)
+    const fetchPersonBySearch = async (query) => {
+        try {
+            const res = await axios.get("http://localhost:5000/api/search-person-student", {
+                params: { query }
+            });
 
-        if (isBlockedKey) {
-            e.preventDefault();
-            e.stopPropagation();
+            setPersonResults(res.data);
+            if (res.data.length === 1) {
+                setPerson(res.data[0]);
+                fetchMedicalData(res.data[0].student_number);
+            }
+            console.log("✅ Person search results:", res.data);
+        } catch (error) {
+            console.error("❌ Failed to search person:", error);
+            setPersonResults([]);
         }
-    });
+    };
 
+    const fetchMedicalData = async (studentNumber) => {
+        try {
+            const res = await axios.get(`http://localhost:5000/api/medical-requirements/${studentNumber}`);
+            setMedicalData(res.data);
+            console.log("✅ Loaded medical data for:", studentNumber, res.data);
+        } catch (err) {
+            if (err.response?.status === 404) {
+                console.warn(`ℹ️ No medical record found for ${studentNumber}`);
+                setMedicalData(null);
+            } else {
+                console.error("❌ Failed to load medical data:", err);
+            }
+        }
+    };
 
+    useEffect(() => {
+        const delayDebounce = setTimeout(async () => {
+            if (searchQuery.trim() === "") return;
+
+            try {
+                const res = await axios.get("http://localhost:5000/api/search-person-student", {
+                    params: { query: searchQuery }
+                });
+
+                console.log("Search result data:", res.data);
+                setPerson(res.data);
+
+                const idToStore = res.data.person_id || res.data.id;
+                if (!idToStore) {
+                    setSearchError("Invalid search result");
+                    return;
+                }
+
+                sessionStorage.setItem("admin_edit_person_id", idToStore);
+                sessionStorage.setItem("admin_edit_person_data", JSON.stringify(res.data));
+                setUserID(idToStore);
+                setSearchError("");
+            } catch (err) {
+                console.error("Search failed:", err);
+                setSearchError("Applicant not found");
+            }
+        }, 500);
+
+        return () => clearTimeout(delayDebounce);
+    }, [searchQuery]);
 
 
     return (
         <Box sx={{ height: 'calc(95vh - 80px)', overflowY: 'auto', paddingRight: 1, backgroundColor: 'transparent' }}>
             <Container>
-                <h1 style={{ fontSize: "40px", fontWeight: "bold", textAlign: "Left", color: "maroon", marginTop: "25px" }}>MEDICAL CERTIFICATE</h1>
-                <hr style={{ border: "1px solid #ccc", width: "38%" }} />
+                <Container
+                    sx={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        marginTop: "25px"
+                    }}
+                >
+                    <h1
+                        style={{
+                            fontSize: "40px",
+                            fontWeight: "bold",
+                            textAlign: "left",
+                            color: "maroon",
+                        }}
+                    >
+                        MEDICAL CERTIFICATE
+                    </h1>
+
+                    {/* ✅ Search Bar */}
+                    <Box sx={{ display: "flex", gap: 1 }}>
+                        <TextField
+                            size="small"
+                            placeholder="Search by Student Number or Name or Email..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter") fetchPersonBySearch(searchQuery);
+                            }}
+                        />
+                        <Button
+                            variant="contained"
+                            sx={{
+                                backgroundColor: "#800000",
+                                "&:hover": { backgroundColor: "#600000" },
+                            }}
+                            onClick={() => fetchPersonBySearch(searchQuery)}
+                        >
+                            Search
+                        </Button>
+                    </Box>
+                </Container>
+
+
+                <hr style={{ border: "1px solid #ccc", width: "100%" }} />
                 <button
                     onClick={printDiv}
                     style={{

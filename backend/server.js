@@ -125,6 +125,8 @@ const announcementStorage = multer.diskStorage({
 const announcementUpload = multer({ storage: announcementStorage });
 
 const upload = multer({ storage: multer.memoryStorage() });
+
+
 const nodemailer = require("nodemailer");
 
 // Middleware to check if user can access a step
@@ -213,6 +215,97 @@ db.query(`
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
   );
 `);
+//----------------------------Settings----------------------------//
+const settingsStorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    const uploadDir = path.join(__dirname, "uploads");
+    if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+    cb(null, uploadDir);
+  },
+  filename: (req, file, cb) => {
+    cb(null, Date.now() + path.extname(file.originalname));
+  },
+});
+
+const settingsUpload = multer({ storage: settingsStorage });
+
+// ✅ Delete old logo safely
+const deleteOldLogo = (logoUrl) => {
+  if (!logoUrl) return;
+  const logoPath = path.join(__dirname, logoUrl.replace(/^\//, ""));
+  fs.unlink(logoPath, (err) => {
+    if (err) console.error(`Error deleting old logo: ${err.message}`);
+    else console.log(`Deleted old logo: ${logoPath}`);
+  });
+};
+
+// ✅ GET Settings (Promise-based)
+app.get("/api/settings", async (req, res) => {
+  try {
+    const [rows] = await db.query("SELECT * FROM company_settings WHERE id = 1");
+    if (rows.length === 0) {
+      return res.json({
+        company_name: "",
+        header_color: "#ffffff",
+        footer_text: "",
+        footer_color: "#ffffff",
+        logo_url: null,
+      });
+    }
+    res.json(rows[0]);
+  } catch (err) {
+    console.error("❌ Error fetching settings:", err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// ✅ POST Settings (Promise-based)
+app.post("/api/settings", settingsUpload.single("logo"), async (req, res) => {
+  try {
+    console.log("🟢 Received settings update");
+    console.log("Body:", req.body);
+    console.log("File:", req.file);
+
+    const companyName = req.body.company_name || "";
+    const headerColor = req.body.header_color || "#ffffff";
+    const footerText = req.body.footer_text || "";
+    const footerColor = req.body.footer_color || "#ffffff";
+    const logoUrl = req.file ? `/uploads/${req.file.filename}` : null;
+
+    const [rows] = await db.query("SELECT * FROM company_settings WHERE id = 1");
+
+    if (rows.length > 0) {
+      const oldLogo = rows[0].logo_url;
+      let query =
+        "UPDATE company_settings SET company_name=?, header_color=?, footer_text=?, footer_color=?";
+      const params = [companyName, headerColor, footerText, footerColor];
+
+      if (logoUrl) {
+        query += ", logo_url=?";
+        params.push(logoUrl);
+      }
+      query += " WHERE id=1";
+
+      await db.query(query, params);
+
+      if (logoUrl && oldLogo) deleteOldLogo(oldLogo);
+
+      console.log("✅ Settings updated successfully!");
+      return res.json({ success: true, message: "Settings updated successfully." });
+    } else {
+      const insertQuery =
+        "INSERT INTO company_settings (company_name, header_color, footer_text, footer_color, logo_url) VALUES (?, ?, ?, ?, ?)";
+      await db.query(insertQuery, [companyName, headerColor, footerText, footerColor, logoUrl]);
+      console.log("✅ Settings created successfully!");
+      res.json({ success: true, message: "Settings created successfully." });
+    }
+  } catch (err) {
+    console.error("❌ Error in /api/settings:", err);
+    res.status(500).json({ error: err.message });
+  }
+});
+//----------------------------End Settings----------------------------//
+
 
 /*---------------------------------START---------------------------------------*/
 // ----------------- REGISTER -----------------
@@ -428,8 +521,8 @@ app.post("/update_registrar/:id", profileUpload.single("profile_picture"), async
         data.status === "0" || data.status === 0
           ? 0
           : data.status === "1" || data.status === 1
-          ? 1
-          : current.status,
+            ? 1
+            : current.status,
     };
 
     let sql = `
@@ -454,6 +547,283 @@ app.post("/update_registrar/:id", profileUpload.single("profile_picture"), async
     res.json({ success: true, message: "Registrar updated successfully!", updated });
   } catch (error) {
     console.error("❌ Error updating registrar:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+});
+
+//DISPLAY
+app.get("/api/students", async (req, res) => {
+  try {
+    const sql = `
+      SELECT DISTINCT
+        ua.id AS user_id,
+        ua.employee_id,
+        ua.profile_picture,
+        pt.first_name,
+        pt.middle_name,
+        pt.last_name,
+        ua.email,
+        ua.role,
+        ua.status,
+        ct.program_id,
+        d.dprtmnt_id,
+        d.dprtmnt_name,
+        d.dprtmnt_code, snt.student_number, sct.curriculum_id, ct.program_id, pgt.program_description, pgt.program_code,
+		ylt.year_level_description
+      FROM user_accounts ua
+      LEFT JOIN dprtmnt_curriculum_table dct ON ua.dprtmnt_id = dct.dprtmnt_id
+      LEFT JOIN dprtmnt_table d ON dct.dprtmnt_id = d.dprtmnt_id
+      INNER JOIN student_curriculum_table sct ON dct.curriculum_id = sct.curriculum_id
+      LEFT JOIN curriculum_table ct ON sct.curriculum_id = ct.curriculum_id
+      LEFT JOIN program_table pgt ON ct.program_id = pgt.program_id
+      LEFT JOIN person_table pt ON ua.person_id = pt.person_id
+      LEFT JOIN student_numbering_table snt ON pt.person_id = snt.person_id
+      LEFT JOIN student_status_table sst ON snt.student_number = sst.student_number
+      LEFT JOIN year_level_table ylt ON sst.year_level_id = ylt.year_level_id
+      WHERE ua.role = 'student' ;
+    `;
+
+    // ✅ Since db3 is a promise-based connection, use await
+    const [results] = await db3.query(sql);
+    res.json(results);
+  } catch (error) {
+    console.error("❌ Server error:", error);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
+//CREATE
+app.post("/register_student", profileUpload.single("profile_picture"), async (req, res) => {
+  const { student_number, last_name, middle_name, first_name, email, password, status, dprtmnt_id, curriculum_id } = req.body;
+  console.log("Student Number: ", student_number);
+  console.log("Last Name: ", last_name);
+  console.log("Middle Name: ", middle_name);
+  console.log("First Name: ", first_name);
+  console.log("Email: ", email);
+  console.log("Status: ", status);
+  console.log("Departments: ", dprtmnt_id);
+  console.log("Curriculum: ", curriculum_id);
+
+  try {
+    const [existing] = await db3.query("SELECT * FROM user_accounts WHERE email = ?", [email]);
+    if (existing.length > 0) {
+      return res.status(400).json({ message: "Email already exists" });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const [personInsert] = await db3.query(
+      "INSERT INTO person_table (first_name, middle_name, last_name, emailAddress) VALUES (?, ?, ?, ?)",
+      [first_name, middle_name || null, last_name, email]
+    );
+    const person_id = personInsert.insertId;
+
+    await db3.query(
+      `INSERT INTO user_accounts 
+       (person_id, role, last_name, middle_name, first_name, email, password, status, dprtmnt_id) 
+       VALUES (?, 'student', ?, ?, ?, ?, ?, ?, ?)`,
+      [person_id, last_name, middle_name || null, first_name ,email.toLowerCase(), hashedPassword, status || 1, dprtmnt_id]
+    );
+
+    const [studentNumInsert] = await db3.query(`
+      INSERT INTO student_numbering_table (student_number, person_id) VALUES (?, ?)
+    `, [student_number, person_id]);
+
+    const student_numbering_id = studentNumInsert.insertId;
+
+    await db3.query(`
+      INSERT INTO student_curriculum_table (student_numbering_id, curriculum_id) VALUES (?, ?)
+    `, [student_numbering_id, curriculum_id])
+
+    res.status(201).json({ message: "Registrar account created successfully!" });
+  } catch (error) {
+    console.error("❌ Error creating registrar account:", error);
+    res.status(500).json({ message: "Internal Server Error", error: error.message });
+  }
+});
+
+//UPDATE
+app.put("/update_student/:id", profileUpload.single("profile_picture"), async (req, res) => {
+  const { id } = req.params;
+  const data = req.body;
+  const file = req.file;
+
+  try {
+    const [existing] = await db3.query(
+      `
+      SELECT DISTINCT
+        ua.id AS user_id,
+        ua.person_id,
+        ua.employee_id,
+        ua.profile_picture,
+        pt.first_name,
+        pt.middle_name,
+        pt.last_name,
+        ua.email,
+        ua.role,
+        ua.status,
+        d.dprtmnt_name,
+        d.dprtmnt_code, snt.student_number,ct.curriculum_id, ct.program_id, pgt.program_code,
+		ylt.year_level_description
+      FROM user_accounts ua
+      LEFT JOIN dprtmnt_curriculum_table dct ON ua.dprtmnt_id = dct.dprtmnt_id
+      LEFT JOIN dprtmnt_table d ON dct.dprtmnt_id = d.dprtmnt_id
+      LEFT JOIN curriculum_table ct ON dct.curriculum_id = ct.curriculum_id
+      LEFT JOIN program_table pgt ON ct.program_id = pgt.program_id
+      LEFT JOIN person_table pt ON ua.person_id = pt.person_id
+      LEFT JOIN student_numbering_table snt ON pt.person_id = snt.person_id
+      LEFT JOIN student_status_table sst ON snt.student_number = sst.student_number
+      LEFT JOIN year_level_table ylt ON sst.year_level_id = ylt.year_level_id
+      WHERE ua.role = 'student' AND ua.id = ?;
+      `  
+    , [id]);
+    if (existing.length === 0) return res.status(404).json({ message: "Student not found" });
+
+    const current = existing[0];
+
+    const updated = {
+      student_number: data.student_number ?? current.student_number,
+      last_name: data.last_name ?? current.last_name,
+      middle_name: data.middle_name ?? current.middle_name,
+      first_name: data.first_name ?? current.first_name,
+      email: data.email ?? current.email,
+      dprtmnt_id: data.dprtmnt_id ?? current.dprtmnt_id,
+      profile_picture: file ? file.filename : current.profile_picture,
+      status: data.status != null ? Number(data.status) : current.status,
+      curriculum_id: data.curriculum_id
+    };
+
+    await db3.query(
+      `UPDATE user_accounts 
+       SET email=?, status=?, dprtmnt_id=?, profile_picture=? 
+       WHERE id=?`,
+      [
+        updated.email.toLowerCase(),
+        updated.status,
+        updated.dprtmnt_id,
+        updated.profile_picture,
+        id,
+      ]
+    );
+
+    // Optionally update person_table
+    await db3.query(
+      `UPDATE person_table 
+       SET first_name=?, middle_name=?, last_name=? 
+       WHERE person_id=?`,
+      [updated.first_name, updated.middle_name, updated.last_name, current.person_id]
+    );
+
+    await db3.query(
+      `UPDATE student_numbering_table 
+       SET student_number = ?
+       WHERE person_id = ?
+      `,
+      [updated.student_number, current.person_id]
+    )
+
+    await db3.query(`
+      UPDATE student_curriculum_table 
+      SET curriculum_id = ? 
+      WHERE student_numbering_id = (
+        SELECT id FROM student_numbering_table WHERE person_id = ?
+      )
+    `, [updated.curriculum_id, current.person_id]);
+
+    res.json({ success: true, message: "Student updated successfully!" });
+  } catch (error) {
+    console.error("❌ Error updating student:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+});
+
+//TOGGLE STATUS
+app.put("/update_student_status/:id", async (req, res) => {
+  const { id } = req.params;
+  const { status } = req.body;
+  console.log("User ID: ", id);
+  try {
+    await db3.query(`UPDATE user_accounts SET status = ? WHERE id = ?`, [status, id]);
+    res.json({ success: true, message: `Student status updated to ${status}` });
+  } catch (error) {
+    console.error("❌ Error updating student status:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+});
+
+//IMPORT
+app.post("/import_xslx_student", upload.single("file"), async (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ error: "No file uploaded" });
+
+    // ✅ Read from memory buffer instead of path
+    const workbook = XLSX.read(req.file.buffer, { type: "buffer" });
+    const sheetName = workbook.SheetNames[0];
+    const sheetData = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName]);
+
+    let insertedCount = 0;
+    let skippedCount = 0;
+
+    for (const row of sheetData) {
+      const student_number =
+        row["Student Number"] ||
+        row["student_number"] ||
+        row["student number"] ||
+        null;
+
+      const email =
+        row["email address"] ||
+        row["emailAddress"] ||
+        row["Email Address"] ||
+        row["Email"] ||
+        row["email"] ||
+        null;
+
+      const first_name =
+        row["First Name"] || row["first_name"] || row["Firstname"] || null;
+      const middle_name =
+        row["Middle Name"] || row["middle_name"] || row["Middlename"] || null;
+      const last_name =
+        row["Last Name"] || row["last_name"] || row["Lastname"] || null;
+
+      if (!student_number || !email || !first_name || !last_name) {
+        skippedCount++;
+        continue;
+      }
+
+      // ✅ Avoid duplicates
+      const [existing] = await db3.query(
+        "SELECT * FROM person_table WHERE emailAddress = ?",
+        [email]
+      );
+      if (existing.length > 0) {
+        skippedCount++;
+        continue;
+      }
+
+      // ✅ Insert into person_table
+      const [personInsert] = await db3.query(
+        `INSERT INTO person_table (first_name, middle_name, last_name, emailAddress)
+         VALUES (?, ?, ?, ?)`,
+        [first_name, middle_name, last_name, email]
+      );
+
+      const person_id = personInsert.insertId;
+
+      // ✅ Insert into student_numbering_table
+      await db3.query(
+        `INSERT INTO student_numbering_table (student_number, person_id)
+         VALUES (?, ?)`,
+        [student_number, person_id]
+      );
+
+      insertedCount++;
+    }
+
+    res.json({
+      message: `✅ Import complete. ${insertedCount} records added, ${skippedCount} skipped.`,
+    });
+  } catch (error) {
+    console.error("❌ Import error:", error);
     res.status(500).json({ error: "Internal Server Error" });
   }
 });
@@ -2357,33 +2727,33 @@ app.post("/api/person/import", upload.single("file"), async (req, res) => {
     let insertedCount = 0;
     const batchSize = 500; // 💡 process small batches
     const columns = [
-      "student_number","profile_img","campus","academicProgram","classifiedAs","applyingAs",
-      "program","program2","program3","yearLevel","last_name","first_name","middle_name",
-      "extension","nickname","height","weight","lrnNumber","nolrnNumber","gender","pwdMember",
-      "pwdType","pwdId","birthOfDate","age","birthPlace","languageDialectSpoken","citizenship",
-      "religion","civilStatus","tribeEthnicGroup","cellphoneNumber","emailAddress","presentStreet",
-      "presentBarangay","presentZipCode","presentRegion","presentProvince","presentMunicipality",
-      "presentDswdHouseholdNumber","sameAsPresentAddress","permanentStreet","permanentBarangay",
-      "permanentZipCode","permanentRegion","permanentProvince","permanentMunicipality",
-      "permanentDswdHouseholdNumber","solo_parent","father_deceased","father_family_name",
-      "father_given_name","father_middle_name","father_ext","father_nickname","father_education",
-      "father_education_level","father_last_school","father_course","father_year_graduated",
-      "father_school_address","father_contact","father_occupation","father_employer","father_income",
-      "father_email","mother_deceased","mother_family_name","mother_given_name","mother_middle_name",
-      "mother_ext","mother_nickname","mother_education","mother_education_level","mother_last_school",
-      "mother_course","mother_year_graduated","mother_school_address","mother_contact",
-      "mother_occupation","mother_employer","mother_income","mother_email","guardian",
-      "guardian_family_name","guardian_given_name","guardian_middle_name","guardian_ext",
-      "guardian_nickname","guardian_address","guardian_contact","guardian_email","annual_income",
-      "schoolLevel","schoolLastAttended","schoolAddress","courseProgram","honor","generalAverage",
-      "yearGraduated","schoolLevel1","schoolLastAttended1","schoolAddress1","courseProgram1",
-      "honor1","generalAverage1","yearGraduated1","strand","cough","colds","fever","asthma",
-      "faintingSpells","heartDisease","tuberculosis","frequentHeadaches","hernia","chronicCough",
-      "headNeckInjury","hiv","highBloodPressure","diabetesMellitus","allergies","cancer",
-      "smokingCigarette","alcoholDrinking","hospitalized","hospitalizationDetails","medications",
-      "hadCovid","covidDate","vaccine1Brand","vaccine1Date","vaccine2Brand","vaccine2Date",
-      "booster1Brand","booster1Date","booster2Brand","booster2Date","chestXray","cbc","urinalysis",
-      "otherworkups","symptomsToday","remarks","termsOfAgreement","created_at"
+      "student_number", "profile_img", "campus", "academicProgram", "classifiedAs", "applyingAs",
+      "program", "program2", "program3", "yearLevel", "last_name", "first_name", "middle_name",
+      "extension", "nickname", "height", "weight", "lrnNumber", "nolrnNumber", "gender", "pwdMember",
+      "pwdType", "pwdId", "birthOfDate", "age", "birthPlace", "languageDialectSpoken", "citizenship",
+      "religion", "civilStatus", "tribeEthnicGroup", "cellphoneNumber", "emailAddress", "presentStreet",
+      "presentBarangay", "presentZipCode", "presentRegion", "presentProvince", "presentMunicipality",
+      "presentDswdHouseholdNumber", "sameAsPresentAddress", "permanentStreet", "permanentBarangay",
+      "permanentZipCode", "permanentRegion", "permanentProvince", "permanentMunicipality",
+      "permanentDswdHouseholdNumber", "solo_parent", "father_deceased", "father_family_name",
+      "father_given_name", "father_middle_name", "father_ext", "father_nickname", "father_education",
+      "father_education_level", "father_last_school", "father_course", "father_year_graduated",
+      "father_school_address", "father_contact", "father_occupation", "father_employer", "father_income",
+      "father_email", "mother_deceased", "mother_family_name", "mother_given_name", "mother_middle_name",
+      "mother_ext", "mother_nickname", "mother_education", "mother_education_level", "mother_last_school",
+      "mother_course", "mother_year_graduated", "mother_school_address", "mother_contact",
+      "mother_occupation", "mother_employer", "mother_income", "mother_email", "guardian",
+      "guardian_family_name", "guardian_given_name", "guardian_middle_name", "guardian_ext",
+      "guardian_nickname", "guardian_address", "guardian_contact", "guardian_email", "annual_income",
+      "schoolLevel", "schoolLastAttended", "schoolAddress", "courseProgram", "honor", "generalAverage",
+      "yearGraduated", "schoolLevel1", "schoolLastAttended1", "schoolAddress1", "courseProgram1",
+      "honor1", "generalAverage1", "yearGraduated1", "strand", "cough", "colds", "fever", "asthma",
+      "faintingSpells", "heartDisease", "tuberculosis", "frequentHeadaches", "hernia", "chronicCough",
+      "headNeckInjury", "hiv", "highBloodPressure", "diabetesMellitus", "allergies", "cancer",
+      "smokingCigarette", "alcoholDrinking", "hospitalized", "hospitalizationDetails", "medications",
+      "hadCovid", "covidDate", "vaccine1Brand", "vaccine1Date", "vaccine2Brand", "vaccine2Date",
+      "booster1Brand", "booster1Date", "booster2Brand", "booster2Date", "chestXray", "cbc", "urinalysis",
+      "otherworkups", "symptomsToday", "remarks", "termsOfAgreement", "created_at"
     ];
 
     for (let i = 0; i < dataRows.length; i += batchSize) {
@@ -7998,7 +8368,7 @@ app.post("/add-all-to-enrolled-courses", async (req, res) => {
     const [getStudentNUmber] = await db3.query(`
       SELECT id, person_id FROM student_numbering_table WHERE student_number = ?
     `, [user_id]);
-    
+
     if (getStudentNUmber.length === 0) {
       console.log('Student number not found');
     }
@@ -8070,7 +8440,7 @@ app.post("/add-to-enrolled-courses/:userId/:currId/", async (req, res) => {
     const [getStudentNUmber] = await db3.query(`
       SELECT id FROM student_numbering_table WHERE student_number = ?
     `, [userId]);
-    
+
     if (getStudentNUmber.length === 0) {
       throw new Error('Student number not found');
     }
@@ -12090,6 +12460,62 @@ app.put("/api/physical-neuro", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+app.get("/api/search-person-student", async (req, res) => {
+  const { query } = req.query;
+  try {
+    const [rows] = await db3.query(
+      `SELECT p.* 
+       FROM person_table p
+       JOIN student_numbering_table snt
+         ON p.person_id = snt.person_id
+       WHERE snt.student_number LIKE ?
+          OR p.student_number LIKE ?
+          OR p.last_name LIKE ?
+          OR p.first_name LIKE ?
+          OR p.middle_name LIKE ?
+          OR p.emailAddress LIKE ?
+          OR p.person_id = ?`,
+      [`%${query}%`, `%${query}%`, `%${query}%`, `%${query}%`, `%${query}%`, `%${query}%`, query]
+    );
+
+    if (rows.length === 0) {
+      return res.status(404).json({ message: "No student found" });
+    }
+
+    // If you expect a single record, return rows[0], else return rows
+    res.json(rows[0]);
+  } catch (error) {
+    console.error("❌ Error searching person:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+
+// ✅ GET Medical Record by Student Number
+app.get("/api/medical-requirements/:studentNumber", async (req, res) => {
+  const { studentNumber } = req.params;
+
+  try {
+    const [rows] = await db3.query(
+      `SELECT * FROM medical_requirements_table WHERE student_number = ?`,
+      [studentNumber]
+    );
+
+    if (rows.length === 0) {
+      return res.status(404).json({ message: "No medical data found" });
+    }
+
+    res.json(rows[0]);
+  } catch (error) {
+    console.error("❌ Error fetching medical data:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+
+
+
 
 
 app.post('/insert_question', async (req, res) => {

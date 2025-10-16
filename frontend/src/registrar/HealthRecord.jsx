@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from "react";
-import { Box, Container, } from "@mui/material";
+import { Box, Container, TextField, Button } from "@mui/material";
 import EaristLogo from "../assets/EaristLogo.png";
 import axios from "axios";
 import { FcPrint } from "react-icons/fc";
@@ -10,7 +10,6 @@ const HealthRecord = () => {
     const [user, setUser] = useState("");
     const [userRole, setUserRole] = useState("");
     const [person, setPerson] = useState({
-
         profile_img: "",
         campus: "",
         academicProgram: "",
@@ -58,35 +57,37 @@ const HealthRecord = () => {
         permanentMunicipality: "",
         permanentDswdHouseholdNumber: "",
         father_deceased: "",
-        father_family_name: "", father_given_name: "", father_middle_name: "", father_ext: "", father_contact: "", father_occupation: "",
-        father_income: "", father_email: "", mother_deceased: "", mother_family_name: "", mother_given_name: "", mother_middle_name: "",
-        mother_contact: "", mother_occupation: "", mother_income: "", guardian: "", guardian_family_name: "", guardian_given_name: "",
-        guardian_middle_name: "", guardian_ext: "", guardian_nickname: "", guardian_address: "", guardian_contact: "", guardian_email: "",
+        father_family_name: "",
+        father_given_name: "",
+        father_middle_name: "",
+        father_ext: "",
+        father_contact: "",
+        father_occupation: "",
+        father_income: "",
+        father_email: "",
+        mother_deceased: "",
+        mother_family_name: "",
+        mother_given_name: "",
+        mother_middle_name: "",
+        mother_contact: "",
+        mother_occupation: "",
+        mother_income: "",
+        guardian: "",
+        guardian_family_name: "",
+        guardian_given_name: "",
+        guardian_middle_name: "",
+        guardian_ext: "",
+        guardian_nickname: "",
+        guardian_address: "",
+        guardian_contact: "",
+        guardian_email: "",
     });
-
-
-    useEffect(() => {
-        console.log("Fetched campus:", person.campus);
-    }, [person]);
-
 
     const campusAddresses = {
         0: "Nagtahan St. Sampaloc, Manila",
         1: "Poblacion 5, Congressional Road, General Mariano Alvarez,",
     };
-
-
     const campusAddress = campusAddresses[person?.campus] || "";
-
-    // ✅ Fetch person data from backend
-    const fetchPersonData = async (id) => {
-        try {
-            const res = await axios.get(`http://localhost:5000/api/person/${id}`);
-            setPerson(res.data); // make sure backend returns the correct format
-        } catch (error) {
-            console.error("Failed to fetch person:", error);
-        }
-    };
 
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
@@ -96,14 +97,19 @@ const HealthRecord = () => {
         const storedUser = localStorage.getItem("email");
         const storedRole = localStorage.getItem("role");
         const storedID = localStorage.getItem("person_id");
+        const storedStudentNumber = localStorage.getItem("student_number");
 
-        if (storedUser && storedRole && storedID) {
+        if (storedUser && storedRole && (storedStudentNumber || storedID)) {
             setUser(storedUser);
             setUserRole(storedRole);
-            setUserID(storedID);
+            setUserID(storedStudentNumber || storedID);
 
             if (storedRole === "applicant" || storedRole === "registrar") {
-                fetchPersonData(storedID);
+                if (storedStudentNumber) {
+                    fetchPersonBySearch(storedStudentNumber);
+                } else {
+                    fetchPersonBySearch(storedID);
+                }
             } else {
                 window.location.href = "/login";
             }
@@ -112,179 +118,215 @@ const HealthRecord = () => {
         }
     }, []);
 
-
-
-
     const [shortDate, setShortDate] = useState("");
 
-
     useEffect(() => {
-        const updateDates = () => {
-            const now = new Date();
-
-            // Format 1: MM/DD/YYYY
-            const formattedShort = `${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")}/${now.getFullYear()}`;
-            setShortDate(formattedShort);
-
-            // Format 2: MM DD, YYYY hh:mm:ss AM/PM
-            const day = String(now.getDate()).padStart(2, "0");
-            const month = String(now.getMonth() + 1).padStart(2, "0");
-            const year = now.getFullYear();
-            const hours = String(now.getHours() % 12 || 12).padStart(2, "0");
-            const minutes = String(now.getMinutes()).padStart(2, "0");
-            const seconds = String(now.getSeconds()).padStart(2, "0");
-            const ampm = now.getHours() >= 12 ? "PM" : "AM";
-
-
-        };
-
-        updateDates(); // Set initial values
-        const interval = setInterval(updateDates, 1000); // Update every second
-
-        return () => clearInterval(interval); // Cleanup on unmount
+        const now = new Date();
+        const formattedShort = `${String(now.getMonth() + 1).padStart(2, "0")}/${String(
+            now.getDate()
+        ).padStart(2, "0")}/${now.getFullYear()}`;
+        setShortDate(formattedShort);
     }, []);
 
     const divToPrintRef = useRef();
-
     const printDiv = () => {
         const divToPrint = divToPrintRef.current;
         if (divToPrint) {
-            const newWin = window.open('', 'Print-Window');
+            const newWin = window.open("", "Print-Window");
             newWin.document.open();
             newWin.document.write(`
-<html>
-  <head>
-    <title>Print</title>
-    <style>
-      @page {
-        size: A4;
-        margin: 10mm 10mm 10mm 10mm; /* reasonable print margins */
-      }
-
-      html, body {
-        margin: 0;
-        margin-top: -115px;
-        padding: 0;
-        font-family: Arial, sans-serif;
-        width: auto;
-        height: auto;
-        overflow: visible;
-      }
-
-      .print-container {
-        width: 100%;
-        box-sizing: border-box;
-      }
-
-         .student-table {
-    margin-top: 110px !important;
-  }
-        .student-table1 {
-    margin-top: -35px !important;
-  }
-
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      button {
-        display: none;
-      }
-    </style>
-  </head>
-  <body onload="window.print(); setTimeout(() => window.close(), 100);">
-    <div class="print-container">
-      ${divToPrint.innerHTML}
-    </div>
-  </body>
-</html>
-`);
-
+        <html>
+          <head>
+            <title>Print</title>
+            <style>
+              @page { size: A4; margin: 10mm; }
+              html, body { margin: 0; padding: 0; font-family: Arial, sans-serif; }
+              .print-container { width: 100%; }
+              * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+              button { display: none; }
+            </style>
+          </head>
+          <body onload="window.print(); setTimeout(() => window.close(), 100);">
+            <div class="print-container">${divToPrint.innerHTML}</div>
+          </body>
+        </html>
+      `);
             newWin.document.close();
-        } else {
-            console.error("divToPrintRef is not set.");
         }
     };
 
     const [curriculumOptions, setCurriculumOptions] = useState([]);
-
     useEffect(() => {
-        const fetchCurriculums = async () => {
-            try {
-                const response = await axios.get("http://localhost:5000/api/applied_program");
-                setCurriculumOptions(response.data);
-            } catch (error) {
-                console.error("Error fetching curriculum options:", error);
-            }
-        };
-
-        fetchCurriculums();
+        axios
+            .get("http://localhost:5000/api/applied_program")
+            .then((res) => setCurriculumOptions(res.data))
+            .catch((err) => console.error("Error fetching curriculum options:", err));
     }, []);
 
-    console.log("person.program:", person.program);
-    console.log("curriculumOptions:", curriculumOptions);
+    const [medicalData, setMedicalData] = useState(null);
 
-    {
-        curriculumOptions.find(
-            (item) =>
-                item?.curriculum_id?.toString() === (person?.program ?? "").toString()
-        )?.program_description || (person?.program ?? "")
+    useEffect(() => {
+        const storedApplicant = sessionStorage.getItem("selected_applicant_number");
+        if (storedApplicant) {
+            setApplicantNumber(storedApplicant);
+            fetchMedicalData(storedApplicant);
+        }
+    }, []);
 
-    }
+    const [searchQuery, setSearchQuery] = useState("");
+    const [personResults, setPersonResults] = useState([]);
 
+    const fetchPersonBySearch = async (query) => {
+        try {
+            const res = await axios.get("http://localhost:5000/api/search-person-student", {
+                params: { query }
+            });
 
+            setPersonResults(res.data ? [res.data] : []);
+            setPerson(res.data);
+            fetchMedicalData(res.data.student_number);
+            console.log("✅ Person search results:", res.data);
+        } catch (error) {
+            if (error.response?.status === 404) {
+                console.warn("ℹ️ No matching student found:", query);
+                setPerson({});
+                return;
+            }
+            console.error("❌ Failed to search person:", error);
+        }
+    };
+
+    const fetchMedicalData = async (studentNumber) => {
+        try {
+            const res = await axios.get(`http://localhost:5000/api/medical-requirements/${studentNumber}`);
+            setMedicalData(res.data);
+            console.log("✅ Loaded medical data for:", studentNumber, res.data);
+        } catch (err) {
+            if (err.response?.status === 404) {
+                console.warn(`ℹ️ No medical record found for ${studentNumber}`);
+                setMedicalData(null);
+            } else {
+                console.error("❌ Failed to load medical data:", err);
+            }
+        }
+    };
+
+    const [searchError, setSearchError] = useState("");
+    useEffect(() => {
+        const delayDebounce = setTimeout(async () => {
+            if (searchQuery.trim() === "") return;
+
+            try {
+                const res = await axios.get("http://localhost:5000/api/search-person-student", {
+                    params: { query: searchQuery }
+                });
+
+                console.log("Search result data:", res.data);
+                setPerson(res.data);
+
+                const idToStore = res.data.person_id || res.data.id;
+                if (!idToStore) {
+                    setSearchError("Invalid search result");
+                    return;
+                }
+
+                sessionStorage.setItem("admin_edit_person_id", idToStore);
+                sessionStorage.setItem("admin_edit_person_data", JSON.stringify(res.data));
+                setUserID(idToStore);
+                setSearchError("");
+            } catch (err) {
+                console.error("Search failed:", err);
+                setSearchError("Applicant not found");
+            }
+        }, 500);
+
+        return () => clearTimeout(delayDebounce);
+    }, [searchQuery]);
 
 
     return (
 
         <Box sx={{ height: 'calc(95vh - 80px)', overflowY: 'auto', paddingRight: 1, backgroundColor: 'transparent' }}>
-            <div ref={divToPrintRef}>
-                <div>
-                    <style>
-                        {`
+
+            <div>
+                <style>
+                    {`
           @media print {
             button {
               display: none;
             }
           }
         `}
-                    </style>
+                </style>
 
 
-                </div>
-                <Container>
-                    <h1 style={{ fontSize: "40px", fontWeight: "bold", textAlign: "Left", color: "maroon", marginTop: "25px" }}>HEALTH RECORD</h1>
-                    <hr style={{ border: "1px solid #ccc", width: "28%" }} />
-                    <button
-                        onClick={printDiv}
+            </div>
+            <Container>
+                <Container
+                    sx={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        marginTop: "25px"
+                    }}
+                >
+                    <h1
                         style={{
-                            marginBottom: "1rem",
-                            padding: "10px 20px",
-                            border: "2px solid black",
-                            backgroundColor: "#f0f0f0",
-                            color: "black",
-                            borderRadius: "5px",
-                            marginTop: "20px",
-                            cursor: "pointer",
-                            fontSize: "16px",
+                            fontSize: "40px",
                             fontWeight: "bold",
-                            transition: "background-color 0.3s, transform 0.2s",
+                            textAlign: "left",
+                            color: "maroon",
                         }}
-                        onMouseEnter={(e) => (e.target.style.backgroundColor = "#d3d3d3")}
-                        onMouseLeave={(e) => (e.target.style.backgroundColor = "#f0f0f0")}
-                        onMouseDown={(e) => (e.target.style.transform = "scale(0.95)")}
-                        onMouseUp={(e) => (e.target.style.transform = "scale(1)")}
                     >
-                        <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <FcPrint size={20} />
-                            Print Health Record
-                        </span>
-                    </button>
+                        HEALTH RECORD
+                    </h1>
 
+                    {/* ✅ Search Bar */}
+                    <Box sx={{ display: "flex", gap: 1 }}>
+                        <TextField
+                            size="small"
+                            placeholder="Search by Student Number or Name or Email..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter") fetchPersonBySearch(searchQuery);
+                            }}
+                        />
+
+                    </Box>
                 </Container>
 
+                <hr style={{ border: "1px solid #ccc", width: "100%" }} />
 
+                <button
+                    onClick={printDiv}
+                    style={{
+                        marginBottom: "1rem",
+                        padding: "10px 20px",
+                        border: "2px solid black",
+                        backgroundColor: "#f0f0f0",
+                        color: "black",
+                        borderRadius: "5px",
+                        marginTop: "20px",
+                        cursor: "pointer",
+                        fontSize: "16px",
+                        fontWeight: "bold",
+                        transition: "background-color 0.3s, transform 0.2s",
+                    }}
+                    onMouseEnter={(e) => (e.target.style.backgroundColor = "#d3d3d3")}
+                    onMouseLeave={(e) => (e.target.style.backgroundColor = "#f0f0f0")}
+                    onMouseDown={(e) => (e.target.style.transform = "scale(0.95)")}
+                    onMouseUp={(e) => (e.target.style.transform = "scale(1)")}
+                >
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <FcPrint size={20} />
+                        Print Health Record
+                    </span>
+                </button>
+
+            </Container>
+
+            <div ref={divToPrintRef}>
                 <table
                     className="student-table"
                     style={{
@@ -334,7 +376,7 @@ const HealthRecord = () => {
                                                     height: "120px",
                                                     objectFit: "contain",
                                                     marginLeft: "10px",
-                                                    marginTop: "10px",
+                                                    marginTop: "-5px",
                                                 }}
                                             />
                                         </div>
@@ -433,7 +475,7 @@ const HealthRecord = () => {
                                         <div
                                             style={{
                                                 fontSize: "16px",
-                                                marginTop: "10px",
+                                                marginTop: "-5px",
                                                 letterSpacing: "1px",
                                                 fontFamily: "Times New Roman",
                                                 fontWeight: "bold",
@@ -467,7 +509,7 @@ const HealthRecord = () => {
                                             fontSize: "12px",
                                             fontFamily: "Arial, sans-serif",
                                             gap: "6px",
-                                            marginTop: "10px",
+                                            marginTop: "-10px",
                                         }}
                                     >
                                         <div>
@@ -526,7 +568,7 @@ const HealthRecord = () => {
                                 <div style={{
                                     textAlign: "left", fontSize: "12px",
                                     fontFamily: "Times new roman",
-                                    marginTop: "15px"
+                                    marginTop: "5px"
                                 }}>
                                     INSTRUCTIONS: <span style={{ marginLeft: "50px" }}>Please fill up all blanks and provide necessary Information.</span></div>
                                 <div style={{
@@ -1081,6 +1123,20 @@ const HealthRecord = () => {
                                 <td colSpan={2} style={{ border: "1px solid black" }}>8</td>
                             </tr>
                         ))}
+                        <tr>
+                            <td colSpan={40} style={{ padding: 0, margin: 0, fontSize: "12px", fontFamily: "Times new roman" }}>
+                                <div
+                                    style={{
+                                        marginTop: "5px",
+                                        textAlign: "right", // since we’ll use margin for positioning
+                                        marginRight: "-48%", // adjust until text sits between columns 6–8
+                                        marginBottom: "30px"
+                                    }}
+                                >
+                                    Page 1 of 2
+                                </div>
+                            </td>
+                        </tr>
 
 
                     </tbody>
@@ -1102,6 +1158,10 @@ const HealthRecord = () => {
                     <tbody>
 
                         <tr>
+                            <td colSpan={40} style={{ borderTop: "1px solid black", height: "5px" }}></td>
+                        </tr>
+
+                        <tr>
                             <td
                                 colSpan={40}
                                 style={{
@@ -1115,6 +1175,7 @@ const HealthRecord = () => {
                                 PAST MEDICAL HISTORY:
                             </td>
                         </tr>
+
 
                         <tr>
                             <td
@@ -1836,23 +1897,23 @@ const HealthRecord = () => {
                                                                 <tbody>
                                                                     <tr>
                                                                         <td style={{ width: "25%", fontSize: "12px", fontFamily: "Times new roman" }}>___ Genitalia:</td>
-                                                                        <td style={{ width: "25%", fontSize: "12px", fontFamily: "Times new roman"  }}>Male SMR:</td>
+                                                                        <td style={{ width: "25%", fontSize: "12px", fontFamily: "Times new roman" }}>Male SMR:</td>
                                                                         <td style={{ borderBottom: "1px solid #000", width: "25%" }}></td>
-                                                                        <td style={{ width: "10%", fontSize: "12px", fontFamily: "Times new roman"  }}>Penis:</td>
+                                                                        <td style={{ width: "10%", fontSize: "12px", fontFamily: "Times new roman" }}>Penis:</td>
                                                                         <td style={{ borderBottom: "1px solid #000", width: "25%" }}></td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td></td>
-                                                                        <td style={{fontSize: "12px"}}> Female SMR:</td>
+                                                                        <td style={{ fontSize: "12px" }}> Female SMR:</td>
                                                                         <td style={{ borderBottom: "1px solid #000" }}></td>
-                                                                        <td style={{fontSize: "12px"}}>Breast:</td>
+                                                                        <td style={{ fontSize: "12px" }}>Breast:</td>
                                                                         <td style={{ borderBottom: "1px solid #000" }}></td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td></td>
                                                                         <td></td>
                                                                         <td></td>
-                                                                        <td style={{fontSize: "12px"}}>Vagina:</td>
+                                                                        <td style={{ fontSize: "12px" }}>Vagina:</td>
                                                                         <td style={{ borderBottom: "1px solid #000" }}></td>
                                                                     </tr>
                                                                 </tbody>
@@ -1979,9 +2040,25 @@ const HealthRecord = () => {
                         <td colSpan={40} style={{ borderBottom: "1px solid black", height: "14px" }}></td>
                     </tr>
 
-                </table>
+                    <tr>
+                        <td colSpan={40} style={{ padding: 0, margin: 0, fontSize: "12px", fontFamily: "Times new roman" }}>
+                            <div
+                                style={{
+                                    marginTop: "10px",
+                                    textAlign: "right", // since we’ll use margin for positioning
+                                    marginRight: "1%", // adjust until text sits between columns 6–8
 
+                                }}
+                            >
+                                Page 2 of 2
+                            </div>
+                        </td>
+                    </tr>
+
+
+                </table>
             </div>
+
         </Box >
     );
 };

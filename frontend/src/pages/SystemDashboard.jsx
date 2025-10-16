@@ -10,16 +10,21 @@ import {
   CalendarToday,     // Year Panel
   DateRange,         // School Year Panel
   Email,             // Email Sender
+  Settings,
   Campaign           // Announcement
 } from "@mui/icons-material";
 import React from "react";
 import { Link } from "react-router-dom";
+import {
+  Box,
+
+} from '@mui/material';
 
 const SystemDashboardPanel = () => {
   const menuItems = [
     { title: "REQUIREMENTS PANEL", link: "/requirements_form", icon: <Assignment className="text-maroon-500 text-3xl" /> },
-    { title: "MEDICAL REQUIREMENTS PANEL", link: "/medical_requirements_form", icon: <Assignment className="text-maroon-500 text-3xl" /> },
     { title: "ROOM FORM", link: "/room_registration", icon: <MeetingRoom className="text-maroon-500 text-3xl" /> },
+    { title: "SETTINGS", link: "/settings", icon: <Settings className="text-maroon-500 text-3xl" /> },
     { title: "SECTION PANEL FORM", link: "/section_panel", icon: <Class className="text-maroon-500 text-3xl" /> },
     { title: "SEMESTER PANEL FORM", link: "/semester_panel", icon: <Timeline className="text-maroon-500 text-3xl" /> },
     { title: "CHANGE GRADING PERIOD", link: "/change_grade_period", icon: <ChangeCircle className="text-maroon-500 text-3xl" /> },
@@ -33,25 +38,34 @@ const SystemDashboardPanel = () => {
   ];
 
   return (
-    <div className="p-2 px-10 w-full">
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {menuItems.map((item, idx) => (
-          <div className="relative" key={idx}>
-            <Link to={item.link}>
-              {/* Icon box */}
-              <div className="bg-white p-4 border-4 rounded-lg border-maroon-500 absolute left-16 top-12 w-enough">
-                {item.icon}
-              </div>
+    <Box
+      sx={{
+        height: "calc(100vh - 150px)",
+        overflowY: "auto",
+        paddingRight: 1,
+        backgroundColor: "transparent",
+      }}
+    >
+      <div className="p-2 px-10 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {menuItems.map((item, idx) => (
+            <div className="relative" key={idx}>
+              <Link to={item.link}>
+                {/* Icon box */}
+                <div className="bg-white p-4 border-4 rounded-lg border-maroon-500 absolute left-16 top-12 w-enough">
+                  {item.icon}
+                </div>
 
-              {/* Button (no hover) */}
-              <button className="bg-white text-maroon-500 border-4 rounded-lg border-maroon-500 p-4 w-80 h-32 font-medium mt-20 ml-8 flex items-end justify-center">
-                {item.title}
-              </button>
-            </Link>
-          </div>
-        ))}
+                {/* Button (no hover) */}
+                <button className="bg-white text-maroon-500 border-4 rounded-lg border-maroon-500 p-4 w-80 h-32 font-medium mt-20 ml-8 flex items-end justify-center">
+                  {item.title}
+                </button>
+              </Link>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </Box>
   );
 };
 

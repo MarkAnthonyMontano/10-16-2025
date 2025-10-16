@@ -639,7 +639,7 @@ const tabs1 = [
           <table>
             <thead>
               <tr>
-                <th>Applicant ID</th>
+                <th>Student Number</th>
                 <th>Applicant Name</th>
                 <th>Program</th>
                 
@@ -689,7 +689,7 @@ const tabs1 = [
 
                     <TextField
                         variant="outlined"
-                        placeholder="Search Applicant Name / Email / Applicant ID"
+                        placeholder="Search Applicant Name / Email / Student"
                         size="small"
                         style={{ width: '450px' }}
                         value={searchQuery}
@@ -1068,7 +1068,7 @@ const tabs1 = [
                                 <Select value={sortBy} onChange={(e) => setSortBy(e.target.value)} displayEmpty>
                                     <MenuItem value="">Select Field</MenuItem>
                                     <MenuItem value="name">Applicant's Name</MenuItem>
-                                    <MenuItem value="id">Applicant ID</MenuItem>
+                                    <MenuItem value="id">Student Number</MenuItem>
                                     <MenuItem value="email">Email Address</MenuItem>
                                 </Select>
                             </FormControl>
@@ -1239,7 +1239,7 @@ const tabs1 = [
                                 Submitted Medical Documents
                             </TableCell>
                             <TableCell sx={{ color: "white", textAlign: "center", width: "4%", py: 0.5, fontSize: "12px", border: "2px solid maroon" }}>
-                                Applicant ID
+                               Student Number
                             </TableCell>
                             <TableCell sx={{ color: "white", textAlign: "center", width: "25%", py: 0.5, fontSize: "12px", border: "2px solid maroon" }}>
                                 Name

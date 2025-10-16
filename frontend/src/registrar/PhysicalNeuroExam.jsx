@@ -95,33 +95,27 @@ const PhysicalNeuroExam = () => {
     useEffect(() => {
         const storedUser = localStorage.getItem("email");
         const storedRole = localStorage.getItem("role");
-        const loggedInPersonId = localStorage.getItem("person_id");
-        const searchedPersonId = sessionStorage.getItem("admin_edit_person_id");
+        const storedID = localStorage.getItem("person_id");
+        const storedStudentNumber = localStorage.getItem("student_number");
 
-        if (!storedUser || !storedRole || !loggedInPersonId) {
+        if (storedUser && storedRole && (storedStudentNumber || storedID)) {
+            setUser(storedUser);
+            setUserRole(storedRole);
+            setUserID(storedStudentNumber || storedID);
+
+            if (storedRole === "applicant" || storedRole === "registrar") {
+                if (storedStudentNumber) {
+                    fetchPersonBySearch(storedStudentNumber);
+                } else {
+                    fetchPersonBySearch(storedID);
+                }
+            } else {
+                window.location.href = "/login";
+            }
+        } else {
             window.location.href = "/login";
-            return;
         }
-
-        setUser(storedUser);
-        setUserRole(storedRole);
-
-        // Roles that can access
-        const allowedRoles = ["registrar", "applicant", "superadmin"];
-        if (allowedRoles.includes(storedRole)) {
-            // ✅ Always take URL param first
-            const targetId = queryPersonId || searchedPersonId || loggedInPersonId;
-
-            // Save it so other pages (ECAT, forms) can use it
-            sessionStorage.setItem("admin_edit_person_id", targetId);
-
-            setUserID(targetId);
-
-            return;
-        }
-
-        window.location.href = "/login";
-    }, [queryPersonId]);
+    }, []);
 
 
     const fetchByPersonId = async (personID) => {
@@ -129,7 +123,7 @@ const PhysicalNeuroExam = () => {
             const res = await axios.get(`http://localhost:5000/api/person_with_applicant/${personID}`);
             setPerson(res.data);
             setSelectedPerson(res.data);
-            if (res.data?.applicant_number) {
+            if (res.data?.student_number) {
             }
         } catch (err) {
             console.error("❌ person_with_applicant failed:", err);
@@ -152,7 +146,7 @@ const PhysicalNeuroExam = () => {
             const tsStr = sessionStorage.getItem("admin_edit_person_id_ts");
             const id = sessionStorage.getItem("admin_edit_person_id");
             const ts = tsStr ? parseInt(tsStr, 10) : 0;
-            const isFresh = source === "applicant_list" && Date.now() - ts < 5 * 60 * 1000;
+            const isFresh = source === "medical_applicant_list" && Date.now() - ts < 5 * 60 * 1000;
 
             if (id && isFresh) {
                 await fetchByPersonId(id);
@@ -279,6 +273,77 @@ const PhysicalNeuroExam = () => {
         navigate(path);
     };
 
+    const [medicalData, setMedicalData] = useState(null);
+
+    const [searchQuery, setSearchQuery] = useState("");
+    const [personResults, setPersonResults] = useState([]);
+
+    const fetchPersonBySearch = async (query) => {
+        try {
+            const res = await axios.get("http://localhost:5000/api/search-person-student", {
+                params: { query }
+            });
+
+            setPersonResults(res.data);
+            if (res.data.length === 1) {
+                setPerson(res.data[0]);
+                fetchMedicalData(res.data[0].student_number);
+            }
+            console.log("✅ Person search results:", res.data);
+        } catch (error) {
+            console.error("❌ Failed to search person:", error);
+            setPersonResults([]);
+        }
+    };
+
+    const fetchMedicalData = async (studentNumber) => {
+        try {
+            const res = await axios.get(`http://localhost:5000/api/medical-requirements/${studentNumber}`);
+            setMedicalData(res.data);
+            console.log("✅ Loaded medical data for:", studentNumber, res.data);
+        } catch (err) {
+            if (err.response?.status === 404) {
+                console.warn(`ℹ️ No medical record found for ${studentNumber}`);
+                setMedicalData(null);
+            } else {
+                console.error("❌ Failed to load medical data:", err);
+            }
+        }
+    };
+
+    const [searchError, setSearchError] = useState("");
+    useEffect(() => {
+        const delayDebounce = setTimeout(async () => {
+            if (searchQuery.trim() === "") return;
+
+            try {
+                const res = await axios.get("http://localhost:5000/api/search-person-student", {
+                    params: { query: searchQuery }
+                });
+
+                console.log("Search result data:", res.data);
+                setPerson(res.data);
+
+                const idToStore = res.data.person_id || res.data.id;
+                if (!idToStore) {
+                    setSearchError("Invalid search result");
+                    return;
+                }
+
+                sessionStorage.setItem("admin_edit_person_id", idToStore);
+                sessionStorage.setItem("admin_edit_person_data", JSON.stringify(res.data));
+                setUserID(idToStore);
+                setSearchError("");
+            } catch (err) {
+                console.error("Search failed:", err);
+                setSearchError("Applicant not found");
+            }
+        }, 500);
+
+        return () => clearTimeout(delayDebounce);
+    }, [searchQuery]);
+
+
     return (
         <Box sx={{ height: "calc(100vh - 150px)", overflowY: "auto", p: 2 }}>
             {/* 🟥 HEADER SECTION */}
@@ -298,6 +363,16 @@ const PhysicalNeuroExam = () => {
                         startAdornment: <SearchIcon sx={{ mr: 1, color: "gray" }} />,
                     }}
                 />
+                <Button
+                    variant="contained"
+                    sx={{
+                        backgroundColor: "#800000",
+                        "&:hover": { backgroundColor: "#600000" },
+                    }}
+                    onClick={() => fetchPersonBySearch(searchQuery)}
+                >
+                    Search
+                </Button>
             </Box>
 
             <hr style={{ border: "1px solid #ccc", width: "100%" }} />
@@ -350,21 +425,20 @@ const PhysicalNeuroExam = () => {
                 <Table>
                     <TableHead sx={{ backgroundColor: '#6D2323' }}>
                         <TableRow>
-                            {/* Left cell: Applicant ID */}
+                            {/* Left cell: Student Number */}
                             <TableCell sx={{ color: 'white', fontSize: '20px', fontFamily: 'Arial Black', border: 'none' }}>
-                                Applicant ID:&nbsp;
+                                Student Number:&nbsp;
                                 <span style={{ fontFamily: "Arial", fontWeight: "normal", textDecoration: "underline" }}>
-                                    {person?.applicant_number || "N/A"}
-
+                                    {person?.student_number || "N/A"}
                                 </span>
                             </TableCell>
 
-                            {/* Right cell: Applicant Name */}
+                            {/* Right cell: Student Name */}
                             <TableCell
                                 align="right"
                                 sx={{ color: 'white', fontSize: '20px', fontFamily: 'Arial Black', border: 'none' }}
                             >
-                                Applicant Name:&nbsp;
+                                Student Name:&nbsp;
                                 <span style={{ fontFamily: "Arial", fontWeight: "normal", textDecoration: "underline" }}>
                                     {person?.last_name?.toUpperCase()}, {person?.first_name?.toUpperCase()}{" "}
                                     {person?.middle_name?.toUpperCase()} {person?.extension?.toUpperCase() || ""}
@@ -388,7 +462,7 @@ const PhysicalNeuroExam = () => {
                     sx={{
                         display: "flex",
                         gap: 2,
-                       
+
                         pb: 1,
                         justifyContent: "flex-end", // ✅ aligns to right
                         pr: 1, // optional padding from right edge
